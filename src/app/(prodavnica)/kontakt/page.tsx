@@ -4,17 +4,15 @@
 // ponavljaju se ovdje.
 
 import type { Metadata } from "next";
+import { metaStranice } from "@/lib/seo";
 import { Mail, MapPin } from "lucide-react";
 
-const SITE_URL = "https://aurelia.ba";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Kontakt | Aurelia.ba",
   description: "Kontaktirajte Aurelia tim emailom za pitanja o proizvodima, narudžbama i zamjenama.",
-  alternates: {
-    canonical: `${SITE_URL}/kontakt/`,
-  },
-};
+  path: "/kontakt/",
+  ogNaslov: "Kontakt — Aurelia",
+});
 
 const KONTAKT_KARTICE = [
   {

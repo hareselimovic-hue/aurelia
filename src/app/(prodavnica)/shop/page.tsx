@@ -12,6 +12,7 @@ import Link from "next/link";
 
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
 import { getAllProducts } from "@/lib/products";
+import { metaStranice } from "@/lib/seo";
 import { VrstaFilter } from "./filters";
 import {
   filtrirajProizvode,
@@ -66,6 +67,14 @@ export async function generateMetadata({ searchParams }: ShopPageProps): Promise
   const robots = izracunajRobots(params);
 
   return {
+    // OG (SEO audit 27.11.2026) — title/description/canonical ispod nadjačavaju iste vrijednosti.
+    ...metaStranice({
+      title: "Posteljina od pamučnog damasta — sve dimenzije | Aurelia.ba",
+      description:
+        "Posteljina od pamučnog damasta u dvije linije, plus čaršafi od glatkog damasta i pamučni peškiri. Dimenzije od 85×45 do 220×240 cm. Dostava po BiH.",
+      path: "/shop/",
+      slika: "/og/kategorije/shop.jpg",
+    }),
     // Naslov usklađen s H1 (SEO odluka 29.08.2026): /shop/ sad ciljano cilja keyword "posteljina",
     // ne dijeli generički "Posteljina" naslov sa početnom (koja je pomjerena na "Pamučni tekstil
     // za hotele i apartmane" da se izbjegne kanibalizacija dva različita ciljna izraza na dvije URL).

@@ -10,20 +10,20 @@ import Link from "next/link";
 
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
 import { getProductsByCategory } from "@/lib/products";
+import { metaStranice } from "@/lib/seo";
 import { VrstaFilter } from "../filters";
 
 const SITE_URL = "https://aurelia.ba";
 
 const LINK = "font-medium text-primary underline-offset-4 hover:underline";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Čaršafi — damast glat hotelska izvedba i na gumu | Aurelia.ba",
   description:
     "Čaršafi od glatkog damasta TC250 za Single i bračni krevet, 150×240 i 220×240 cm, te čaršaf na gumu. Izdržljivi na česta pranja. Dostava po BiH.",
-  alternates: {
-    canonical: `${SITE_URL}/shop/carsafi/`,
-  },
-};
+  path: "/shop/carsafi/",
+  slika: "/og/kategorije/carsafi.jpg",
+});
 
 export default function CarsafiPage() {
   const proizvodi = getProductsByCategory("carsafi");

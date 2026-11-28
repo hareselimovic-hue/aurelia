@@ -4,18 +4,16 @@
 // ne izmišljen pravni tekst. Header/Footer su globalni.
 
 import type { Metadata } from "next";
+import { metaStranice } from "@/lib/seo";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 
-const SITE_URL = "https://aurelia.ba";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Reklamacije i povrat | Aurelia.ba",
   description:
     "Zamjena i povrat u roku od 14 dana od prijema, i postupak reklamacije u slučaju oštećenja ili greške u isporuci.",
-  alternates: {
-    canonical: `${SITE_URL}/reklamacije-i-povrat/`,
-  },
-};
+  path: "/reklamacije-i-povrat/",
+  ogNaslov: "Reklamacije i povrat — Aurelia",
+});
 
 const KORACI_ZAMJENE = [
   {

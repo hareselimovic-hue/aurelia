@@ -30,8 +30,17 @@ const geistMono = Geist_Mono({
 // Fallback samo — svaka ruta definiše svoj metadata export (CLAUDE_aurelia.md §11: "Meta podaci se
 // definišu po ruti, ne globalno").
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aurelia.ba"),
   title: "Aurelia — posteljina",
   description: "Aurelia — online prodaja posteljine u BiH.",
+  // Zadani OG za rute bez vlastitog (404, interne stranice). Javne stranice koriste metaStranice()
+  // iz src/lib/seo.ts, koja daje naslov/opis/sliku po stranici (SEO audit 27.11.2026).
+  openGraph: {
+    siteName: "Aurelia",
+    locale: "bs_BA",
+    type: "website",
+    images: [{ url: "/og/aurelia.jpg", width: 1200, height: 630 }],
+  },
   // Meta (Facebook) potvrda domene aurelia.ba za Aurelia business portfolio (25.11.2026).
   other: { "facebook-domain-verification": "6ol6h8m8m585a1gj3uwg2lhq6p1mn4" },
 };

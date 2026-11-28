@@ -5,18 +5,16 @@
 // bankovni transfer aktivni, kartica/pay-by-link "uskoro dostupno". Header/Footer su globalni.
 
 import type { Metadata } from "next";
+import { metaStranice } from "@/lib/seo";
 import { Banknote, CreditCard, Truck } from "lucide-react";
 
-const SITE_URL = "https://aurelia.ba";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Dostava i plaćanje | Aurelia.ba",
   description:
     "Dostava kurirskom službom po cijeloj BiH i tri načina plaćanja: pouzeće, bankovni transfer i kartica putem pay-by-link linka (uskoro).",
-  alternates: {
-    canonical: `${SITE_URL}/dostava-i-placanje/`,
-  },
-};
+  path: "/dostava-i-placanje/",
+  ogNaslov: "Dostava i plaćanje — Aurelia",
+});
 
 type NacinPlacanjaKartica = {
   naziv: string;

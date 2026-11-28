@@ -21,6 +21,7 @@ import {
   getProductsByCategory,
 } from "@/lib/products";
 import { skratiMetaOpis } from "@/lib/meta-opis";
+import { metaStranice, ogSlikaProizvoda } from "@/lib/seo";
 import { DodajUKorpu } from "./dodaj-u-korpu";
 import { Galerija } from "./galerija";
 import { InfoKupovina } from "./info-kupovina";
@@ -57,13 +58,12 @@ export async function generateMetadata({
       proizvod.opisKratki.trim() ||
       `${proizvod.naziv} — ${proizvod.materijal}, ${proizvod.dimenzije.join(", ")}. Dostava po cijeloj BiH.`
   );
-  const canonical = `${SITE_URL}/shop/${proizvod.slug}/`;
-
-  return {
+  return metaStranice({
     title: `${proizvod.naziv} | Aurelia.ba`,
     description: opis,
-    alternates: { canonical },
-  };
+    path: `/shop/${proizvod.slug}/`,
+    slika: ogSlikaProizvoda(proizvod.slug),
+  });
 }
 
 export default async function ProizvodnaStranica({

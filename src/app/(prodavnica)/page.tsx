@@ -25,18 +25,18 @@ import {
 } from "@/components/ui/accordion";
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
 import { getAllProducts } from "@/lib/products";
+import { metaStranice } from "@/lib/seo";
 
 const SITE_URL = "https://aurelia.ba";
 
 // Metadata — tačno iz CLAUDE_aurelia.md §4 (H1/Title/Meta tabela na vrhu sekcije).
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Aurelia — posteljina, peškiri i čaršafi od pamuka | Dostava po BiH",
   description:
     "Kvalitetna posteljina za bračni i Single krevet. Dostava po cijeloj BiH, plaćanje pouzećem, zamjena u 14 dana.",
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
-};
+  path: "/",
+  ogNaslov: "Aurelia — posteljina, peškiri i čaršafi od pamuka",
+});
 
 // 03 — Kupuj po vrsti: 3 kartice po glavnim vrstama proizvoda (korisnik, 22.08.2026 — pojednostavljeno
 // sa 5 na 3 kartice po tipu proizvoda umjesto tipa/materijala). Kategorije su ASCII slugovi bez

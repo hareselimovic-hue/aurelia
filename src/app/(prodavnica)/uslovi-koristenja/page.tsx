@@ -5,17 +5,15 @@
 // formulacija ograničenja odgovornosti, nije pravni savjet. Header/Footer su globalni.
 
 import type { Metadata } from "next";
+import { metaStranice } from "@/lib/seo";
 
-const SITE_URL = "https://aurelia.ba";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Uslovi korištenja | Aurelia.ba",
   description:
     "Uslovi korištenja sajta Aurelia.ba: kako nastaje narudžba, cijene u KM, ograničenje odgovornosti i mjerodavno pravo.",
-  alternates: {
-    canonical: `${SITE_URL}/uslovi-koristenja/`,
-  },
-};
+  path: "/uslovi-koristenja/",
+  ogNaslov: "Uslovi korištenja — Aurelia",
+});
 
 export default function UsloviKoristenjaPage() {
   return (

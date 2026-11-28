@@ -3,6 +3,7 @@
 // Dinamička stranica jer forma zavisi od trenutnog vremena (prije/tokom/poslije igre).
 
 import type { Metadata } from "next";
+import { metaStranice, ogSlikaProizvoda } from "@/lib/seo";
 import Link from "next/link";
 
 import {
@@ -15,15 +16,15 @@ import { getProductBySlug } from "@/lib/products";
 
 import { NagradnaForma } from "./forma";
 
-const SITE_URL = "https://aurelia.ba";
-
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Nagradna igra — osvojite posteljinu od damasta | Aurelia.ba",
   description: `Osvojite Aurelia posteljinu od pamučnog damasta. Prijava ${NAGRADNA_IGRA.trajanjeTekst} — svaki učesnik odmah dobija kod za 10% popusta.`,
-  alternates: { canonical: `${SITE_URL}/nagradna-igra/` },
-};
+  path: "/nagradna-igra/",
+  // Nagrada je glat bračni set (src/lib/nagradna-igra.ts) — kartica linka pokazuje baš nju.
+  slika: ogSlikaProizvoda("posteljina-od-damasta-glat-bracna"),
+});
 
 export default function NagradnaIgraPage() {
   const status = statusIgre();

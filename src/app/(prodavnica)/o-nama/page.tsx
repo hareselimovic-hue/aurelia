@@ -7,17 +7,15 @@
 // se ovdje.
 
 import type { Metadata } from "next";
+import { metaStranice } from "@/lib/seo";
 
-const SITE_URL = "https://aurelia.ba";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "O nama | Aurelia.ba",
   description:
     "Aurelia je nov brend posteljine izgrađen oko tri stvari: kvaliteta, udobnosti i izdržljivosti. Pročitajte otkud ideja i šta nam je najbitnije.",
-  alternates: {
-    canonical: `${SITE_URL}/o-nama/`,
-  },
-};
+  path: "/o-nama/",
+  ogNaslov: "O nama — Aurelia",
+});
 
 export default function ONamaPage() {
   return (

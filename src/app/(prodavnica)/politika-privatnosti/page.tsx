@@ -4,17 +4,15 @@
 // postoji — ne tvrditi ga. Header/Footer su globalni.
 
 import type { Metadata } from "next";
+import { metaStranice } from "@/lib/seo";
 
-const SITE_URL = "https://aurelia.ba";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Politika privatnosti | Aurelia.ba",
   description:
     "Koje podatke Aurelia.ba prikuplja prilikom narudžbe, zašto ih obrađuje, s kim ih dijeli i kakva su vaša prava.",
-  alternates: {
-    canonical: `${SITE_URL}/politika-privatnosti/`,
-  },
-};
+  path: "/politika-privatnosti/",
+  ogNaslov: "Politika privatnosti — Aurelia",
+});
 
 const PODACI = [
   "ime i prezime",

@@ -10,6 +10,7 @@ import Link from "next/link";
 
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
 import { getProductsByCategory } from "@/lib/products";
+import { metaStranice } from "@/lib/seo";
 import { VrstaFilter } from "../filters";
 
 const SITE_URL = "https://aurelia.ba";
@@ -23,14 +24,13 @@ const TABELA_PESKIRA = [
   { artikal: "Stopa za noge 50×70 cm", href: "/shop/stopa-za-noge/", dimenzija: "50×70 cm", namjena: "Pod ispred kade, tuša ili umivaonika" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = metaStranice({
   title: "Peškiri — 100% pamuk, sve veličine | Aurelia.ba",
   description:
     "Pamučni peškiri za kupatilo: veći za tijelo, manji za lice i ruke, i stopa za noge. Gusto tkanje, dobra upijenost. Dostava po BiH.",
-  alternates: {
-    canonical: `${SITE_URL}/shop/peskiri/`,
-  },
-};
+  path: "/shop/peskiri/",
+  slika: "/og/kategorije/peskiri.jpg",
+});
 
 export default function PeskiriPage() {
   const proizvodi = getProductsByCategory("peskiri");
