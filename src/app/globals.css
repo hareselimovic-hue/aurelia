@@ -229,8 +229,9 @@
   .clanak details > p {
     @apply mt-3 text-muted-foreground;
   }
+  /* Uvijek položen format (i za uspravne fotke proizvoda), da slika ne zauzme cijeli ekran. */
   .clanak figure img {
-    @apply w-full rounded-xl;
+    @apply aspect-[3/2] w-full rounded-xl object-cover;
   }
   .clanak figcaption {
     @apply mt-2 text-center text-sm text-muted-foreground;
