@@ -293,6 +293,17 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 </tbody>
               </table>
             </div>
+            {/* Link na blog (28.11.2026) — interni link s važne stranice na članak. */}
+            <p className="mt-4 text-sm text-muted-foreground">
+              Niste sigurni koja dimenzija vam treba? Pogledajte vodič{" "}
+              <Link
+                href="/blog/dimenzije-posteljine/"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Dimenzije posteljine: koja za koji krevet
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

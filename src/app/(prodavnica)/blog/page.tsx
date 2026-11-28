@@ -7,9 +7,9 @@ import { metaStranice, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...metaStranice({
-    title: "Blog — savjeti o posteljini, peškirima i čaršafima | Aurelia.ba",
+    title: "Blog — vodiči, novosti i ideje za dom i smještaj | Aurelia.ba",
     description:
-      "Praktični savjeti o posteljini, peškirima i čaršafima: dimenzije, materijali, pranje i opremanje apartmana. Iz iskustva s apartmanima za izdavanje.",
+      "Aurelia blog: vodiči za izbor i njegu kućnog tekstila, ideje za opremanje doma i smještaja za izdavanje i novosti iz naše ponude.",
     path: "/blog/",
   }),
   // Prazna lista (nema objavljenih članaka) se ne indeksira — nestaje sama s prvim člankom.
@@ -53,11 +53,11 @@ export default function BlogPage() {
 
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-eyebrow text-primary">Savjeti</p>
+          <p className="text-eyebrow text-primary">Aurelia</p>
           <h1 className="mt-3">Blog</h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Kratki, praktični vodiči o posteljini, peškirima i čaršafima: koje dimenzije uzeti,
-            po čemu se materijali razlikuju i kako ih održavati da duže traju.
+            Vodiči za izbor i njegu kućnog tekstila, ideje za opremanje doma i smještaja za
+            izdavanje i novosti iz naše ponude. Sve što smo naučili radeći s tekstilom svaki dan.
           </p>
         </div>
 

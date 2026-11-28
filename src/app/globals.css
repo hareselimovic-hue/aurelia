@@ -199,14 +199,15 @@
   .clanak thead tr {
     @apply bg-muted;
   }
+  /* Na mobilnom tabela mora stati bez skrolanja (5 kolona): manji padding/tekst, prelom reda. */
   .clanak th {
-    @apply p-3 font-medium text-foreground whitespace-nowrap;
+    @apply px-1.5 py-2.5 align-bottom text-[13px] font-medium leading-snug text-foreground md:p-3 md:text-sm md:whitespace-nowrap;
   }
   .clanak td {
-    @apply border-t border-border p-3 text-muted-foreground;
+    @apply border-t border-border px-1.5 py-2.5 text-[13px] leading-snug text-muted-foreground md:p-3 md:text-sm;
   }
   .clanak td:first-child {
-    @apply font-medium text-foreground whitespace-nowrap;
+    @apply font-medium text-foreground md:whitespace-nowrap;
   }
   /* FAQ — <details> je u HTML-u i zatvoren (Google vidi odgovor), CLAUDE_aurelia.md §4-08. */
   .clanak details {

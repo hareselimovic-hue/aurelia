@@ -197,6 +197,14 @@ export default function CarsafiPage() {
                 </tbody>
               </table>
             </div>
+            {/* Link na blog (28.11.2026) — interni link s kategorije na članak. */}
+            <p className="mt-4 text-sm text-muted-foreground">
+              Sve dimenzije za Slifer, čaršaf i jastučnice na jednom mjestu su u vodiču{" "}
+              <Link href="/blog/dimenzije-posteljine/" className={LINK}>
+                Dimenzije posteljine: koja za koji krevet
+              </Link>
+              .
+            </p>
           </div>
 
           {/* Prošireni SEO tekst ispod grida (SEO audit 27.11.2026: kategorija ~270 → ~650 riječi). */}
