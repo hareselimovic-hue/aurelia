@@ -163,6 +163,78 @@
 }
 
 @layer components {
+  /* Tekst blog članka (src/app/(prodavnica)/blog/[slug]) — projekat nema typography plugin. */
+  .clanak > * + * {
+    @apply mt-5;
+  }
+  .clanak p,
+  .clanak li {
+    @apply text-base leading-[1.75] text-foreground md:text-[1.0625rem];
+  }
+  .clanak h2 {
+    @apply mt-12 scroll-mt-24 text-2xl md:text-3xl;
+  }
+  .clanak h3 {
+    @apply mt-8 scroll-mt-24 text-xl;
+  }
+  .clanak a {
+    @apply font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary;
+  }
+  .clanak ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .clanak ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .clanak strong {
+    @apply font-semibold;
+  }
+  .clanak blockquote {
+    @apply border-l-2 border-primary pl-5 italic text-muted-foreground;
+  }
+  .clanak table {
+    @apply block w-full overflow-x-auto rounded-lg border border-border text-left text-sm md:table;
+    border-collapse: collapse;
+  }
+  .clanak thead tr {
+    @apply bg-muted;
+  }
+  .clanak th {
+    @apply p-3 font-medium text-foreground whitespace-nowrap;
+  }
+  .clanak td {
+    @apply border-t border-border p-3 text-muted-foreground;
+  }
+  .clanak td:first-child {
+    @apply font-medium text-foreground whitespace-nowrap;
+  }
+  /* FAQ — <details> je u HTML-u i zatvoren (Google vidi odgovor), CLAUDE_aurelia.md §4-08. */
+  .clanak details {
+    @apply rounded-lg border border-border bg-card px-5 py-4;
+  }
+  .clanak details + details {
+    @apply mt-3;
+  }
+  .clanak summary {
+    @apply cursor-pointer list-none font-medium text-foreground marker:hidden;
+  }
+  .clanak summary::after {
+    content: "+";
+    @apply float-right text-primary;
+  }
+  .clanak details[open] summary::after {
+    content: "−";
+  }
+  .clanak details > p {
+    @apply mt-3 text-muted-foreground;
+  }
+  .clanak figure img {
+    @apply w-full rounded-xl;
+  }
+  .clanak figcaption {
+    @apply mt-2 text-center text-sm text-muted-foreground;
+  }
+
   /* Eyebrow/label tekst — trust traka, oznake kategorija, "Novo" bedž. */
   .text-eyebrow {
     @apply font-sans text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase;

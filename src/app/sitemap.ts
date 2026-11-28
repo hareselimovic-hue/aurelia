@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { getClanci } from "@/lib/blog";
 import { getAllProducts } from "@/lib/products";
 
 // CLAUDE_aurelia.md §10 (blokirajuće): "XML sitemap generisan". Next.js App Router konvencija —
@@ -42,5 +43,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticneRute, ...proizvodRute];
+  // Blog (od 28.11.2026): /blog/ samo kad postoji bar jedan objavljen članak; nacrti nikad.
+  const clanci = getClanci().filter((c) => c.status === "objavljeno");
+  const blogRute = clanci.length
+    ? [
+        { url: `${SITE_URL}/blog/`, lastModified: new Date(clanci[0].azurirano ?? clanci[0].objavljeno), changeFrequency: "weekly" as const, priority: 0.6 },
+        ...clanci.map((c) => ({
+          url: `${SITE_URL}/blog/${c.slug}/`,
+          lastModified: new Date(c.azurirano ?? c.objavljeno),
+          changeFrequency: "monthly" as const,
+          priority: 0.6,
+        })),
+      ]
+    : [];
+
+  return [...staticneRute, ...proizvodRute, ...blogRute];
 }

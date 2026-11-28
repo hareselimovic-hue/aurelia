@@ -16,6 +16,7 @@ const KATEGORIJE = [
   { naziv: "Posteljina od damasta", href: "/shop/" },
   { naziv: "Peškiri", href: "/shop/peskiri/" },
   { naziv: "Čaršafi", href: "/shop/carsafi/" },
+  { naziv: "Blog", href: "/blog/" },
 ];
 
 const PRAVNE_STRANICE = [

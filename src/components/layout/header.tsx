@@ -26,6 +26,7 @@ const NAVIGACIJA = [
   { naziv: "Početna", href: "/" },
   { naziv: "Shop", href: "/shop/" },
   { naziv: "O nama", href: "/o-nama/" },
+  { naziv: "Blog", href: "/blog/" }, // 5. stavka (blog od 28.11.2026)
   { naziv: "Kontakt", href: "/kontakt/" },
 ];
 
