@@ -810,6 +810,45 @@ Vrijeme: ${new Date().toISOString()}`,
   }
 }
 
+/** Obavještenje vlasniku o novoj recenziji (korisnik, 29.11.2026) — čeka odobrenje u /admin/recenzije/. */
+export async function posaljiObavjestenjeRecenzija(opts: {
+  brojNarudzbe: string;
+  imeKupca: string;
+  email: string;
+  ime: string;
+  ocjene: { naziv: string; ocjena: number; komentar: string | null }[];
+}): Promise<void> {
+  const resend = getResendKlijent();
+  if (!resend) return;
+
+  const zvjezdice = (n: number) => "★".repeat(n) + "☆".repeat(5 - n);
+  const najniza = Math.min(...opts.ocjene.map((o) => o.ocjena));
+  const redovi = opts.ocjene
+    .map((o) => `${zvjezdice(o.ocjena)} (${o.ocjena}/5) — ${o.naziv}${o.komentar ? `\n   "${o.komentar}"` : ""}`)
+    .join("\n");
+
+  const { error } = await resend.emails.send({
+    from: OD_ADRESA,
+    to: VLASNIK_EMAIL,
+    replyTo: opts.email,
+    subject: `Nova recenzija ${najniza <= 3 ? "⚠ " : ""}— ${opts.ime} (${opts.ocjene.map((o) => o.ocjena).join(", ")}★)`,
+    text: `Nova recenzija na aurelia.ba
+
+Kupac: ${opts.imeKupca} (${opts.email})
+Prikazano ime: ${opts.ime}
+Narudžba: ${opts.brojNarudzbe}
+
+${redovi}
+
+Recenzija čeka odobrenje: https://aurelia.ba/admin/recenzije/
+Odgovorom na ovaj mail pišete direktno kupcu.`,
+  });
+
+  if (error) {
+    console.error(`Obavještenje o recenziji ${opts.brojNarudzbe} nije poslano:`, error);
+  }
+}
+
 /**
  * Potvrda prijave u nagradnu igru (/nagradna-igra/, korisnik 21.11.2026) + lični kod za 10% ako ga
  * email još nije iskoristio (`kod` = null → samo potvrda prijave). Vraća false ako slanje nije uspjelo.

@@ -3,6 +3,7 @@
 
 import { NextResponse } from "next/server";
 
+import { posaljiObavjestenjeRecenzija } from "@/app/api/narudzbe/email";
 import type { NarudzbaStavka } from "@/app/api/narudzbe/types";
 import { prisma } from "@/lib/prisma";
 
@@ -39,10 +40,26 @@ export async function POST(request: Request) {
     redovi.push({ slug, ocjena, komentar });
   }
 
-  await prisma.recenzija.createMany({
+  const upisano = await prisma.recenzija.createMany({
     data: redovi.map((r) => ({ ...r, brojNarudzbe: narudzba.brojNarudzbe, ime })),
     skipDuplicates: true,
   });
+
+  // Mail vlasniku samo kad je nešto stvarno upisano (ponovno slanje forme ne šalje duplo).
+  if (upisano.count > 0) {
+    const stavke = narudzba.stavke as unknown as NarudzbaStavka[];
+    await posaljiObavjestenjeRecenzija({
+      brojNarudzbe: narudzba.brojNarudzbe,
+      imeKupca: narudzba.imePrezime,
+      email: narudzba.email,
+      ime,
+      ocjene: redovi.map((r) => ({
+        naziv: stavke.find((s) => s.slug === r.slug)?.naziv ?? r.slug,
+        ocjena: r.ocjena,
+        komentar: r.komentar,
+      })),
+    });
+  }
 
   return NextResponse.json({ ok: true });
 }
