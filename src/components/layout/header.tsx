@@ -8,8 +8,9 @@
 //   rastegne prema dole u karticu (desktop i mobilni isto). Pretraga je prebačena u meni,
 //   email izbačen iz headera (već je u footeru) — odluka korisnika.
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import Form from "next/form";
 import Link from "next/link";
 import { Search, ShoppingBag } from "lucide-react";
 
@@ -43,21 +44,27 @@ function KorpaIkonica() {
   );
 }
 
-function PretragaPolje({ className }: { className?: string }) {
+// Pretraga (od 03.12.2026 radi): GET forma na /shop/?q=… — isti URL koji najavljuje WebSite
+// SearchAction schema na početnoj. next/form = navigacija bez punog reloada; bez JS-a radi kao
+// obična forma. Filtriranje je u shop-filters.ts (pretraziProizvode).
+function PretragaPolje({ className, onSubmit }: { className?: string; onSubmit?: () => void }) {
   return (
-    <div className={className}>
+    <Form action="/shop/" role="search" className={className} onSubmit={onSubmit}>
       <Search
         className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
         aria-hidden="true"
       />
-      {/* UI placeholder — nije još funkcionalna pretraga, dogovoriti se u sljedećem koraku. */}
       <Input
         type="search"
+        name="q"
+        required
+        maxLength={80}
+        enterKeyHint="search"
         placeholder="Pretraži posteljinu…"
         aria-label="Pretraga proizvoda"
         className="h-10 bg-background pl-9"
       />
-    </div>
+    </Form>
   );
 }
 
@@ -66,10 +73,13 @@ const EASE = "cubic-bezier(0.7,0,0.2,1)";
 
 function MorphMeni() {
   const [otvoren, setOtvoren] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // true samo u browseru (portal treba document.body), false pri server renderu.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const panelId = useId();
-
-  useEffect(() => setMounted(true), []);
 
   // Esc zatvara meni.
   useEffect(() => {
@@ -176,7 +186,7 @@ function MorphMeni() {
                   otvoren ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                 }`}
               >
-                <PretragaPolje className="relative" />
+                <PretragaPolje className="relative" onSubmit={() => setOtvoren(false)} />
               </div>
             </div>
           </div>

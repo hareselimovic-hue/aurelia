@@ -18,6 +18,7 @@ import {
   filtrirajProizvode,
   izracunajRobots,
   normalizeSearchParams,
+  pretraziProizvode,
   sortirajProizvode,
   type RawSearchParams,
 } from "./shop-filters";
@@ -95,14 +96,18 @@ export async function generateMetadata({ searchParams }: ShopPageProps): Promise
 export default async function ShopPage({ searchParams }: ShopPageProps) {
   const params = normalizeSearchParams(await searchParams);
   const sviProizvodi = getAllProducts();
-  const filtrirani = filtrirajProizvode(sviProizvodi, params);
+  // Pretraga iz menija (?q=, 03.12.2026) ide prije filtera vrste.
+  const filtrirani = filtrirajProizvode(pretraziProizvode(sviProizvodi, params.q), params);
   // Glat damast setovi (bračni pa Single) prvi u zadanom redoslijedu (korisnik, 03.12.2026).
   // Samo bez ?sort= — sortiranje po cijeni i dalje vrijedi. products.ts se ne mijenja.
   const PRVI = ["posteljina-od-damasta-glat-bracna", "posteljina-od-damasta-glat-single"];
   const rang = (slug: string) => (PRVI.includes(slug) ? PRVI.indexOf(slug) : PRVI.length);
+  // Kod pretrage (?q=) ostaje redoslijed po relevantnosti iz pretraziProizvode.
   const prikazani = params.sort
     ? sortirajProizvode(filtrirani, params.sort)
-    : [...filtrirani].sort((a, b) => rang(a.slug) - rang(b.slug));
+    : params.q
+      ? filtrirani
+      : [...filtrirani].sort((a, b) => rang(a.slug) - rang(b.slug));
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -141,9 +146,13 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           fokus na kvalitetu, izdržljivost i premium poziciju za apartmane/hotele/privatnu upotrebu.
           SEO odluka 29.08.2026: prve dvije rečenice isključivo o posteljini (H1/title cilja taj
           keyword), tek treća spominje peškire i čaršafe s linkovima na njihove kategorije. */}
+      {/* Kod pretrage (?q=, noindex) uvodni tekst se ne prikazuje — rezultati moraju biti odmah
+          vidljivi na mobitelu. Obična /shop/ stranica (indeksirana) je netaknuta. */}
       <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8 md:pb-12">
         <h1>Posteljina od pamučnog damasta</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
+        <p
+          className={`mt-4 max-w-3xl text-lg leading-relaxed text-foreground ${params.q ? "hidden" : ""}`}
+        >
           Posteljina od pamučnog damasta dolazi u dvije linije — užoj za Single krevet i bračnoj sa
           dvije jastučnice — tkana je gusto, sa suptilnim žakardnim uzorkom i blagim prirodnim
           sjajem. Izdržava svakodnevno pranje i korištenje bez gubitka mekoće, što je čini pouzdanim
@@ -171,6 +180,19 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           u shop-filters.ts — sad se kroz UI nikad ne mogu okinuti jer postoji samo 1 vidljivi
           filter, što je namjerno u skladu sa zadatkom. + 04 — Grid (§5-04). */}
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 md:pb-24">
+        {params.q && (
+          <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <p className="font-heading text-xl text-foreground">
+              Rezultati pretrage za „{params.q}“
+            </p>
+            <Link
+              href="/shop/"
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Poništi pretragu
+            </Link>
+          </div>
+        )}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <VrstaFilter current={params} />
           <p className="text-sm text-muted-foreground">
@@ -188,12 +210,14 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           </div>
         ) : (
           <p className="rounded-lg border border-dashed border-border p-8 text-center text-muted-foreground">
-            Nema proizvoda za odabranu vrstu.{" "}
+            {params.q
+              ? `Nismo pronašli proizvod za „${params.q}“. `
+              : "Nema proizvoda za odabranu vrstu. "}
             <Link
               href="/shop/"
               className="font-medium text-primary underline-offset-4 hover:underline"
             >
-              Ukloni filter
+              {params.q ? "Pogledajte cijelu ponudu" : "Ukloni filter"}
             </Link>
             .
           </p>

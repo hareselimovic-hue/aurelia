@@ -24,6 +24,10 @@ export type ShopParams = {
   boja?: string;
   cijena?: string;
   sort?: string;
+  /** Pretraga iz menija u headeru (03.12.2026) — isti URL koji najavljuje WebSite SearchAction
+   * schema na početnoj (`/shop/?q=…`). Nije FilterKey: ne broji se u filtere, a stranica s
+   * rezultatima je uvijek noindex (vidi izracunajRobots). */
+  q?: string;
 };
 
 // Filteri iz CLAUDE_aurelia.md §5-03 (materijal, dimenzija, boja, cijena) + "vrsta" dodan po
@@ -49,7 +53,54 @@ export function normalizeSearchParams(raw: RawSearchParams): ShopParams {
     boja: prviParam(raw.boja),
     cijena: prviParam(raw.cijena),
     sort: prviParam(raw.sort),
+    q: prviParam(raw.q)?.trim().slice(0, 80) || undefined,
   };
+}
+
+/** Mala slova + bez dijakritike, da "carsaf", "Čaršaf" i "čaršaf" daju isti rezultat. */
+function normalizujTekst(tekst: string): string {
+  return tekst
+    .toLowerCase()
+    .replace(/đ/g, "dj")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[×x]/g, "x");
+}
+
+/** Pretraga: svaka upisana riječ mora se pojaviti negdje u proizvodu (naziv, opis, materijal,
+ * boja, dimenzije, kategorije, specifikacije). Bez ovoga "bracna posteljina" bi vratila i peškire. */
+export function pretraziProizvode(products: Proizvod[], upit: string | undefined): Proizvod[] {
+  if (!upit) return products;
+  // Grubi "korijen" riječi: dužim riječima se skida završni samoglasnik, da padeži/množina
+  // ("posteljine", "jastucnice", "peskiri") nađu "posteljina", "jastucnica", "peskir".
+  const rijeci = normalizujTekst(upit)
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((r) => (r.length > 4 ? r.replace(/[aeiou]$/, "") : r));
+  if (rijeci.length === 0) return products;
+  // Relevantnost: prvo proizvodi kojima su sve riječi u NAZIVU (npr. "peškir" → Peškir 140×70),
+  // pa oni gdje se riječ nalazi samo u opisu/sastavu (npr. puni set koji sadrži peškire).
+  const uNazivu = (p: Proizvod) => {
+    const naziv = normalizujTekst(p.naziv);
+    return rijeci.every((r) => naziv.includes(r)) ? 0 : 1;
+  };
+  return products
+    .filter((p) => {
+      const tekst = normalizujTekst(
+        [
+          p.naziv,
+          p.opisKratki,
+          p.materijal,
+          p.boja,
+          ...p.dimenzije,
+          ...p.kategorije,
+          vrstaProizvoda(p),
+          ...p.specifikacije.map((s) => `${s.kljuc} ${s.vrijednost}`),
+        ].join(" ")
+      );
+      return rijeci.every((r) => tekst.includes(r));
+    })
+    .sort((a, b) => uNazivu(a) - uNazivu(b));
 }
 
 /** Broj istovremeno aktivnih filtera (BEZ sort-a — sort ima sopstveno, strože pravilo ispod). */
@@ -71,7 +122,9 @@ export function brojAktivnihFiltera(params: ShopParams): number {
 export function izracunajRobots(params: ShopParams): { index: boolean; follow: boolean } {
   const sortAktivan = Boolean(params.sort);
   const dvaPlusFiltera = brojAktivnihFiltera(params) >= 2;
-  return { index: !sortAktivan && !dvaPlusFiltera, follow: true };
+  // Rezultati pretrage se nikad ne indeksiraju (beskonačno mnogo ?q= varijanti iste stranice).
+  const pretraga = Boolean(params.q);
+  return { index: !sortAktivan && !dvaPlusFiltera && !pretraga, follow: true };
 }
 
 /** Izvodi "vrstu" proizvoda iz `kategorije` polja (products.ts) — koristi se za filter i za
