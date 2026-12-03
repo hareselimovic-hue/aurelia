@@ -102,10 +102,12 @@ function MorphMeni() {
 
       <nav
         aria-label="Glavna navigacija"
-        className={`absolute left-1/2 top-3 z-50 -translate-x-1/2 overflow-hidden border motion-reduce:transition-none ${
+        // Suptilna pilula (03.12.2026, korisnik: navy "previše odskače" i takmiči se s CTA dugmadima):
+        // blijedi pijesak + tanki rub + tamni tekst; na mobitelu manja (h-9, w-24).
+        className={`absolute left-1/2 top-3.5 z-50 -translate-x-1/2 overflow-hidden border border-border bg-muted motion-reduce:transition-none sm:top-3 ${
           otvoren
-            ? "w-[min(92vw,22rem)] rounded-3xl border-border bg-muted shadow-xl"
-            : "w-28 rounded-[1.25rem] border-transparent bg-cta sm:w-32"
+            ? "w-[min(92vw,22rem)] rounded-3xl shadow-xl"
+            : "w-24 rounded-[1.125rem] sm:w-28 sm:rounded-[1.25rem]"
         }`}
         style={{
           transition: `width .5s ${EASE}, border-radius .5s ${EASE}, background-color .4s ease, box-shadow .4s ease, border-color .4s ease`,
@@ -118,7 +120,9 @@ function MorphMeni() {
             onClick={() => setOtvoren((o) => !o)}
             aria-expanded={otvoren}
             aria-controls={panelId}
-            className="flex h-10 w-full items-center justify-center gap-2.5 rounded-[1.25rem] bg-cta px-4 text-sm font-medium text-cta-foreground"
+            className={`flex h-[2.125rem] w-full items-center justify-center gap-2 rounded-[1.125rem] px-3 text-[13px] font-medium text-foreground transition-colors duration-400 hover:text-primary sm:h-[2.375rem] sm:gap-2.5 sm:rounded-[1.25rem] sm:px-4 sm:text-sm ${
+              otvoren ? "bg-background" : "bg-transparent"
+            }`}
           >
             <span className="relative block h-2.5 w-3.5" aria-hidden="true">
               <span
