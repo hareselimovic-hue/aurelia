@@ -96,7 +96,13 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const params = normalizeSearchParams(await searchParams);
   const sviProizvodi = getAllProducts();
   const filtrirani = filtrirajProizvode(sviProizvodi, params);
-  const prikazani = sortirajProizvode(filtrirani, params.sort);
+  // Glat damast setovi (bračni pa Single) prvi u zadanom redoslijedu (korisnik, 03.12.2026).
+  // Samo bez ?sort= — sortiranje po cijeni i dalje vrijedi. products.ts se ne mijenja.
+  const PRVI = ["posteljina-od-damasta-glat-bracna", "posteljina-od-damasta-glat-single"];
+  const rang = (slug: string) => (PRVI.includes(slug) ? PRVI.indexOf(slug) : PRVI.length);
+  const prikazani = params.sort
+    ? sortirajProizvode(filtrirani, params.sort)
+    : [...filtrirani].sort((a, b) => rang(a.slug) - rang(b.slug));
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

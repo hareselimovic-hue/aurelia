@@ -46,8 +46,8 @@ const KUPUJ_PO_VRSTI = [
   {
     naziv: "Posteljine",
     href: "/shop/",
-    alt: "Posteljina od pamučnog damasta",
-    slika: "/images/products/bracna-1-hotel.webp",
+    alt: "Bračna posteljina od glatkog bijelog damasta",
+    slika: "/images/products/glat-bracna-1-hotel.webp",
   },
   {
     naziv: "Peškiri",
