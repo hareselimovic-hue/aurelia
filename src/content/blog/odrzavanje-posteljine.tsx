@@ -77,7 +77,12 @@ export function Sadrzaj() {
         Viša temperatura bolje uklanja nečistoću, ali stalno pranje na vrlo vrućoj vodi brže troši
         pamučna vlakna. Posteljina se tada brže skuplja i blijedi. Za redovno pranje birajte nižu
         temperaturu koju deklaracija dozvoljava, a višu ostavite za povremeno temeljno pranje, na
-        primjer poslije bolesti u kući.
+        primjer poslije bolesti u kući. Za bijelu pamučnu posteljinu to je najčešće 60°C. Više o
+        tome u članku{" "}
+        <Link href="/blog/kako-bijela-posteljina-ostaje-bijela/">
+          Kako bijela posteljina ostaje bijela
+        </Link>
+        .
       </p>
 
       <h3>Deterdžent i omekšivač</h3>

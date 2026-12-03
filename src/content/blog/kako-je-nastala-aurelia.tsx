@@ -13,7 +13,7 @@ export const clanak: ClanakMeta = {
   slug: "kako-je-nastala-aurelia",
   naslov: "Nastala u apartmanima, birana po izdržljivosti",
   metaNaslov: "Kako je nastala Aurelia — iz apartmana",
-  opis: "Aurelia posteljina nije nastala u kancelariji, nego u apartmanima za izdavanje. Priča o tome zašto biramo kvalitet, udobnost i izdržljivost.",
+  opis: "Aurelia posteljina je nastala u apartmanima za izdavanje, pranje za pranjem. Priča o tome zašto biramo kvalitet, udobnost i izdržljivost.",
   ukratko:
     "Aurelia je nastala iz iskustva s izdavanjem i upravljanjem apartmanima, gdje se posteljina mijenja i pere mnogo češće nego kod kuće. Nakon desetina pranja vidjelo se šta izdrži, a šta ne. Ono što je izdržalo danas je Aurelia: posteljina, čaršafi i peškiri birani po kvalitetu, udobnosti i izdržljivosti.",
   kategorija: "Priča",
@@ -43,8 +43,8 @@ export function Sadrzaj() {
   return (
     <>
       <p>
-        Aurelia nije nastala za stolom, nego iz svakodnevnog posla. Ideja nije došla iz kancelarije,
-        nego iz apartmana u kojima se krevet presvlači nakon svakog gosta. Tamo se vrlo brzo vidi
+        Aurelia je nastala iz svakodnevnog posla, u apartmanima u kojima se krevet presvlači nakon
+        svakog gosta. Tamo se vrlo brzo vidi
         koja posteljina vrijedi, a koja samo lijepo izgleda na fotografiji.
       </p>
       <p>
@@ -60,8 +60,7 @@ export function Sadrzaj() {
       </p>
       <p>
         U takvom poslu posteljina se mijenja i pere mnogo češće nego u prosječnom domaćinstvu. Zato
-        smo posteljinu počeli gledati drugačije: ne samo kako izgleda na dan kupovine, nego kako
-        izgleda nakon mnogo pranja.
+        smo posteljinu počeli procjenjivati po tome kako izgleda nakon mnogo pranja.
       </p>
 
       <h2 id="izazov">Problem koji se vidi tek nakon desetina pranja</h2>
@@ -81,8 +80,7 @@ export function Sadrzaj() {
       </p>
       <ul>
         <li>
-          <strong>Kvalitet:</strong> tkanina koja izgleda dobro i nakon mnogo pranja, ne samo kad je
-          nova.
+          <strong>Kvalitet:</strong> tkanina koja izgleda dobro i nakon mnogo pranja.
         </li>
         <li>
           <strong>Udobnost:</strong> posteljina u kojoj se ugodno spava, i gostu i nama.
@@ -93,8 +91,8 @@ export function Sadrzaj() {
         </li>
       </ul>
       <p>
-        Materijal ne biramo po tome šta je najjeftinije nabaviti, nego po tome šta stvarno izdrži. To
-        je, čini nam se, jedina razlika koja se na kraju i osjeti.
+        Materijal biramo po tome šta stvarno izdrži. To je, čini nam se, razlika koja se na kraju i
+        osjeti.
       </p>
 
       <h2 id="testirano">Testirano u našim apartmanima</h2>
@@ -139,7 +137,7 @@ export function Sadrzaj() {
       <details>
         <summary>Je li Aurelia posteljina samo za apartmane?</summary>
         <p>
-          Nije. Posteljina koja izdrži učestalo pranje u apartmanu dobro služi i kod kuće. Nudimo je
+          Posteljina koja izdrži učestalo pranje u apartmanu dobro služi i kod kuće. Nudimo je
           za dom, apartmane i hotele.
         </p>
       </details>
@@ -154,7 +152,7 @@ export function Sadrzaj() {
 
       <h2 id="zakljucak">Zaključak</h2>
       <p>
-        Aurelia je nastala iz apartmana, ne iz kancelarije. Iz pranja za pranjem i gosta za gostom
+        Aurelia je nastala u apartmanima. Iz pranja za pranjem i gosta za gostom
         ostale su tri stvari: kvalitet, udobnost i izdržljivost. Po njima biramo svaki artikal. Ako
         želite vidjeti šta je izdržalo, pogledajte{" "}
         <Link href="/shop/">cijelu ponudu</Link>.

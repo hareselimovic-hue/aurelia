@@ -10,6 +10,7 @@ import type { ComponentType } from "react";
 import * as damastRanforSatenPerkal from "@/content/blog/damast-ranfor-saten-perkal";
 import * as dimenzijePosteljine from "@/content/blog/dimenzije-posteljine";
 import * as odrzavanjePosteljine from "@/content/blog/odrzavanje-posteljine";
+import * as kakoBijelaPosteljina from "@/content/blog/kako-bijela-posteljina-ostaje-bijela";
 import * as kakoJeNastalaAurelia from "@/content/blog/kako-je-nastala-aurelia";
 
 export type ClanakMeta = {
@@ -37,7 +38,7 @@ export type ClanakMeta = {
 
 export type Clanak = ClanakMeta & { Sadrzaj: ComponentType };
 
-const svi: Clanak[] = [dimenzijePosteljine, odrzavanjePosteljine, damastRanforSatenPerkal, kakoJeNastalaAurelia].map((m) => ({ ...m.clanak, Sadrzaj: m.Sadrzaj }));
+const svi: Clanak[] = [dimenzijePosteljine, odrzavanjePosteljine, damastRanforSatenPerkal, kakoJeNastalaAurelia, kakoBijelaPosteljina].map((m) => ({ ...m.clanak, Sadrzaj: m.Sadrzaj }));
 
 const prikaziNacrte = process.env.NODE_ENV !== "production";
 
