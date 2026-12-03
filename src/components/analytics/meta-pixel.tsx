@@ -41,15 +41,23 @@ export function MetaPixel() {
 
   return (
     <>
+      {/* Brzina (03.12.2026): standardni Meta snippet podijeljen na dva dijela.
+          1) Odmah: mali fbq red čekanja + init + PageView (bez ikakvog preuzimanja), pa svi
+             događaji (PageView, ViewContent, AddToCart, Purchase…) odmah ulaze u red.
+          2) fbevents.js (~200 KB) tek kad se stranica učita (lazyOnload) — obradi sve iz reda,
+             isto kao kod standardnog snippeta, ali ne odgađa hero sliku (LCP). */}
       <Script id="meta-pixel" strategy="afterInteractive">
-        {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        {`!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
 fbq('init', '${META_PIXEL_ID}');
 fbq('track', 'PageView');`}
       </Script>
+      <Script
+        id="meta-pixel-lib"
+        strategy="lazyOnload"
+        src="https://connect.facebook.net/en_US/fbevents.js"
+      />
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element -- standardni Meta noscript piksel */}
         <img

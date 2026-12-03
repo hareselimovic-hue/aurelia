@@ -16,9 +16,12 @@ window.gtag = gtag;
 gtag('js', new Date());
 dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
       </Script>
+      {/* Brzina (03.12.2026): gtm.js (~160 KB) se preuzima tek kad se stranica učita (lazyOnload),
+          da ne odgađa hero sliku (LCP). dataLayer iznad postoji odmah, pa se nijedan push
+          (konverzije, gtm.js event) ne gubi — GTM ih obradi čim se učita. */}
       <Script
         id="gtm-script"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
       />
       <noscript>
