@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
   // kao običnu Node.js zavisnost razrješenu u runtime-u (23.08.2026, upozorenje pri prvom buildu
   // nakon dodavanja baze).
   serverExternalPackages: ["@prisma/client"],
+  // Keš za slike (brzina 03.12.2026, PageSpeed "Use efficient cache lifetimes"): Vercel zadano
+  // šalje max-age=0, pa preglednik provjerava svaku sliku pri svakoj posjeti. 7 dana + SWR.
+  // VAŽNO: zamijenjena slika s ISTIM imenom kod povratnika može ostati stara do 7 dana — za novu
+  // fotografiju koristiti novo ime fajla.
+  async headers() {
+    const kes = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }];
+    return [
+      { source: "/images/:path*", headers: kes },
+      { source: "/og/:path*", headers: kes },
+      { source: "/logo-:ime.webp", headers: kes },
+    ];
+  },
   // "standalone" izlaz — samodovoljan build (minimalan node_modules + server.js) namijenjen
   // pokretanju na pravom Node.js serveru (cPanel "Setup Node.js App" / Passenger, isto tako i
   // Railway/Docker). Bez ovoga bi trebao pun `next start` sa cijelim dev node_modules na serveru.

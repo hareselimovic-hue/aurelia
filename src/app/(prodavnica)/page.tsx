@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/accordion";
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
 import { getAllProducts } from "@/lib/products";
+import { srcSetZa } from "@/lib/slike";
 import { metaStranice } from "@/lib/seo";
 
 const SITE_URL = "https://aurelia.ba";
@@ -238,6 +239,8 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element -- hero mora imati fetchPriority="high" bez next/image domain configa */}
         <img
           src="/images/hero/hero-cover.webp"
+          srcSet={srcSetZa("/images/hero/hero-cover.webp")}
+          sizes="100vw"
           alt="Topla, uredno namještena posteljina u sunčanoj spavaćoj sobi"
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
@@ -303,6 +306,8 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- lokalne slike, bez next/image domain configa */}
                 <img
                   src={stavka.slika}
+                  srcSet={srcSetZa(stavka.slika)}
+                  sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 100vw"
                   alt={stavka.alt}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -330,7 +335,9 @@ export default function Home() {
         <h2>Naša posteljina</h2>
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-4 md:gap-8">
           {proizvodi.map((proizvod) => (
-            <KarticaProizvoda key={proizvod.slug} proizvod={proizvod} prioritet />
+            // Bez prioritet (brzina 03.12.2026): grid je ispod hero sekcije (70–80vh), pa se
+            // slike učitavaju tek pri skrolanju i ne bore se s hero slikom (LCP).
+            <KarticaProizvoda key={proizvod.slug} proizvod={proizvod} />
           ))}
         </div>
       </section>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { formatDatum, getClanci } from "@/lib/blog";
+import { srcSetZa } from "@/lib/slike";
 import { metaStranice, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -72,6 +73,8 @@ export default function BlogPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element -- lokalna slika, isti obrazac kao ostatak sajta */}
                     <img
                       src={c.slika.url}
+                      srcSet={srcSetZa(c.slika.url)}
+                      sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                       alt={c.slika.alt}
                       loading={i < 3 ? "eager" : "lazy"}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"

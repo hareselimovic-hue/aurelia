@@ -177,7 +177,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           // CLAUDE_aurelia.md §5-04 — vidi napomenu u kartica-proizvoda.tsx).
           <div className="grid grid-cols-1 gap-6 md:grid-cols-4 md:gap-8">
             {prikazani.map((proizvod, indeks) => (
-              <KarticaProizvoda key={proizvod.slug} proizvod={proizvod} prioritet={indeks < 8} />
+              <KarticaProizvoda key={proizvod.slug} proizvod={proizvod} prioritet={indeks < 4} />
             ))}
           </div>
         ) : (

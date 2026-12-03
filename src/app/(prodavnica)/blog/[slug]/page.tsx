@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
 import { formatDatum, getClanak, getClanci } from "@/lib/blog";
 import { getProductBySlug } from "@/lib/products";
+import { srcSetZa } from "@/lib/slike";
 import { metaStranice, OG_ZADANA, ogSlikaProizvoda, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -129,6 +130,8 @@ export default async function ClanakPage({ params }: PageProps<"/blog/[slug]">) 
             {/* eslint-disable-next-line @next/next/no-img-element -- LCP slika članka, isti obrazac kao hero na početnoj */}
             <img
               src={c.slika.url}
+              srcSet={srcSetZa(c.slika.url)}
+              sizes="(min-width: 1024px) 1024px, 100vw"
               alt={c.slika.alt}
               fetchPriority="high"
               className="aspect-[16/9] w-full object-cover"

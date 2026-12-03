@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { useCart } from "@/lib/cart-context";
 import { metaVrijednost, pratiMeta } from "@/lib/meta-pixel";
 import { PLACEHOLDER_IMAGE, cijenaStavke, type Proizvod } from "@/lib/products";
+import { SIZES_KARTICA, srcSetZa } from "@/lib/slike";
 
 /**
  * Dijeljena kartica proizvoda — koristi se na početnoj, shopu i "slični proizvodi"
@@ -58,8 +59,13 @@ export function KarticaProizvoda({
           // Napomena: <img> umjesto next/image je namjerno dok izvor pravih fotografija (CDN/CMS)
           // nije poznat — next/image zahtijeva unaprijed poznat domain config. Alt dolazi iz
           // atributa proizvoda (generisiAlt u products.ts), nikad iz imena fajla.
+          // srcSet/sizes (brzina 03.12.2026): preglednik bira 480/800/1200 px umjesto originala
+          // od 1600 px (scripts/slike-varijante.ts).
+          // eslint-disable-next-line @next/next/no-img-element -- lokalne slike, vlastiti srcSet
           <img
             src={glavnaSlika.url}
+            srcSet={srcSetZa(glavnaSlika.url)}
+            sizes={SIZES_KARTICA}
             alt={glavnaSlika.alt}
             loading={prioritet ? undefined : "lazy"}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

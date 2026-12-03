@@ -12,6 +12,7 @@ import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 import { PlaceholderImage } from "@/components/placeholder-image";
 import { cn } from "@/lib/utils";
 import { PLACEHOLDER_IMAGE } from "@/lib/products";
+import { srcSetZa } from "@/lib/slike";
 
 type Slika = { url: string; alt: string };
 
@@ -46,6 +47,8 @@ export function Galerija({ slike }: { slike: Slika[] }) {
                 {/* eslint-disable-next-line @next/next/no-img-element -- lokalne slike, bez next/image domain configa */}
                 <img
                   src={slika.url}
+                  srcSet={srcSetZa(slika.url)}
+                  sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                   alt={slika.alt}
                   loading={i === 0 ? undefined : "lazy"}
                   fetchPriority={i === 0 ? "high" : undefined}
