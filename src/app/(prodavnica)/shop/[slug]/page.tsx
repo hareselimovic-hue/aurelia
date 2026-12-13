@@ -76,19 +76,12 @@ export default async function ProizvodnaStranica({
     notFound();
   }
 
-  // Galerija — min 4 slike. Trenutni podaci (src/lib/products.ts, generisiSlike) već garantuju
-  // tačno 4 placeholder unosa po proizvodu, ali odbrana ostaje ovdje za slučaj da neki proizvod u
-  // budućnosti ima manje od 4 stvarne fotografije.
+  // Galerija — samo prave fotografije (korisnik, 13.12.2026): pločica "Fotografija uskoro" je
+  // stranicu činila nedovršenom. Placeholder samo kad proizvod nema nijednu pravu sliku.
+  // (Cilj ostaje min 4 prave fotografije po proizvodu — CLAUDE_aurelia.md §3.)
+  const praveSlike = proizvod.slike.filter((s) => s.url !== PLACEHOLDER_IMAGE);
   const galerija =
-    proizvod.slike.length >= 4
-      ? proizvod.slike.slice(0, Math.max(4, proizvod.slike.length))
-      : [
-          ...proizvod.slike,
-          ...Array.from({ length: 4 - proizvod.slike.length }, () => ({
-            url: PLACEHOLDER_IMAGE,
-            alt: proizvod.naziv,
-          })),
-        ];
+    praveSlike.length > 0 ? praveSlike : [{ url: PLACEHOLDER_IMAGE, alt: proizvod.naziv }];
 
   // Slični proizvodi — 4 iz iste (primarne) kategorije, CLAUDE_aurelia.md §7.
   const kategorijaPrimarna = proizvod.kategorije[0];

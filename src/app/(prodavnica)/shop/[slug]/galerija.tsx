@@ -28,7 +28,9 @@ export function Galerija({ slike }: { slike: Slika[] }) {
   const slicice = useRef<HTMLDivElement>(null);
 
   const pomjeri = (korak: number) =>
-    setOtvorena((i) => (i === null ? i : (i + korak + prave.length) % prave.length));
+    setOtvorena((i) =>
+      i === null ? i : (i + korak + prave.length) % prave.length,
+    );
 
   // Sličica aktivne slike uvijek vidljiva u redu sličica (horizontalno, bez pomjeranja stranice).
   const pokaziSlicicu = useCallback((i: number) => {
@@ -36,9 +38,13 @@ export function Galerija({ slike }: { slike: Slika[] }) {
     const el = red?.children[i] as HTMLElement | undefined;
     if (!red || !el) return;
     const lijevo = el.offsetLeft - red.offsetLeft;
-    if (lijevo < red.scrollLeft) red.scrollTo({ left: lijevo - 8, behavior: "smooth" });
+    if (lijevo < red.scrollLeft)
+      red.scrollTo({ left: lijevo - 8, behavior: "smooth" });
     else if (lijevo + el.offsetWidth > red.scrollLeft + red.clientWidth)
-      red.scrollTo({ left: lijevo + el.offsetWidth - red.clientWidth + 8, behavior: "smooth" });
+      red.scrollTo({
+        left: lijevo + el.offsetWidth - red.clientWidth + 8,
+        behavior: "smooth",
+      });
   }, []);
 
   const naSkrol = () => {
@@ -54,7 +60,10 @@ export function Galerija({ slike }: { slike: Slika[] }) {
   const idiNa = (i: number, glatko = true) => {
     const el = traka.current;
     if (!el) return;
-    el.scrollTo({ left: i * el.clientWidth, behavior: glatko ? "smooth" : "auto" });
+    el.scrollTo({
+      left: i * el.clientWidth,
+      behavior: glatko ? "smooth" : "auto",
+    });
   };
 
   return (
@@ -66,42 +75,52 @@ export function Galerija({ slike }: { slike: Slika[] }) {
           className={cn(
             "flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-lg",
             "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-            "md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:rounded-none md:snap-none"
+            "md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:rounded-none md:snap-none",
           )}
         >
-          {slike.map((slika, i) => (
-            <div
-              key={`${slika.url}-${i}`}
-              className={cn(
-                "relative aspect-square w-full shrink-0 snap-center snap-always overflow-hidden bg-muted",
-                "md:aspect-[3/4] md:w-auto md:rounded-lg",
-                i === 0 && "md:col-span-2"
-              )}
-            >
-              {slika.url === PLACEHOLDER_IMAGE ? (
-                <PlaceholderImage alt={slika.alt} />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setOtvorena(prave.indexOf(slika))}
-                  className="block h-full w-full cursor-zoom-in"
-                  aria-label={`Uvećaj sliku: ${slika.alt}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- lokalne slike, bez next/image domain configa */}
-                  <img
-                    src={slika.url}
-                    srcSet={srcSetZa(slika.url)}
-                    sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 100vw"}
-                    alt={slika.alt}
-                    loading={i === 0 ? undefined : "lazy"}
-                    fetchPriority={i === 0 ? "high" : undefined}
-                    draggable={false}
-                    className="h-full w-full object-cover transition-transform duration-300 md:hover:scale-[1.02]"
-                  />
-                </button>
-              )}
-            </div>
-          ))}
+          {slike.map((slika, i) => {
+            // Desktop mreža: prva slika preko cijele širine; kod parnog broja i zadnja, da u
+            // mreži od 2 kolone ne ostane prazno polje.
+            const siroka =
+              i === 0 || (slike.length % 2 === 0 && i === slike.length - 1);
+            return (
+              <div
+                key={`${slika.url}-${i}`}
+                className={cn(
+                  "relative aspect-square w-full shrink-0 snap-center snap-always overflow-hidden bg-muted",
+                  "md:aspect-[3/4] md:w-auto md:rounded-lg",
+                  siroka && "md:col-span-2",
+                )}
+              >
+                {slika.url === PLACEHOLDER_IMAGE ? (
+                  <PlaceholderImage alt={slika.alt} />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setOtvorena(prave.indexOf(slika))}
+                    className="block h-full w-full cursor-zoom-in"
+                    aria-label={`Uvećaj sliku: ${slika.alt}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- lokalne slike, bez next/image domain configa */}
+                    <img
+                      src={slika.url}
+                      srcSet={srcSetZa(slika.url)}
+                      sizes={
+                        siroka
+                          ? "(min-width: 768px) 50vw, 100vw"
+                          : "(min-width: 768px) 25vw, 100vw"
+                      }
+                      alt={slika.alt}
+                      loading={i === 0 ? undefined : "lazy"}
+                      fetchPriority={i === 0 ? "high" : undefined}
+                      draggable={false}
+                      className="h-full w-full object-cover transition-transform duration-300 md:hover:scale-[1.02]"
+                    />
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {slike.length > 1 && (
@@ -130,7 +149,9 @@ export function Galerija({ slike }: { slike: Slika[] }) {
               aria-current={i === aktivna ? "true" : undefined}
               className={cn(
                 "relative aspect-square w-16 shrink-0 overflow-hidden rounded-md border-2 bg-muted transition-[border-color,opacity]",
-                i === aktivna ? "border-foreground" : "border-transparent opacity-70"
+                i === aktivna
+                  ? "border-foreground"
+                  : "border-transparent opacity-70",
               )}
             >
               {slika.url === PLACEHOLDER_IMAGE ? (
