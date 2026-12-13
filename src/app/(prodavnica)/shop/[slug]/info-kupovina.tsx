@@ -6,8 +6,7 @@ import { Banknote, Truck } from "lucide-react";
 
 import { CIJENA_DOSTAVE } from "@/lib/dostava";
 import { formatPrice } from "@/lib/format";
-
-const ROK_SLANJA = "48 sati";
+import { Dolazak } from "./dolazak";
 
 export function InfoKupovina({ naStanju }: { naStanju: boolean }) {
   return (
@@ -18,8 +17,7 @@ export function InfoKupovina({ naStanju }: { naStanju: boolean }) {
             <span className="size-2 rounded-full bg-[#3E8E5A] shadow-[0_0_0_3px_rgba(62,142,90,0.18)]" />
           </span>
           <span>
-            <strong className="font-semibold text-[#2F6E45]">Na stanju</strong> — šaljemo u roku od{" "}
-            {ROK_SLANJA}
+            <strong className="font-semibold text-[#2F6E45]">Na stanju</strong> — <Dolazak />
           </span>
         </li>
       )}

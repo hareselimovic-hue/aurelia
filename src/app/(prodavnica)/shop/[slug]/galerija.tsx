@@ -1,11 +1,14 @@
 "use client";
 
-// Galerija proizvodne stranice (src/app/shop/[slug]/page.tsx) — mreža slika ostaje ista kao prije,
-// ali klik na sliku otvara prikaz preko cijelog ekrana (korisnik, 07.11.2026: "ne otvara sliku kad
-// kliknem"). Strelice/tastatura (← →, Esc) i swipe na telefonu za listanje. Placeholder slike se
-// ne otvaraju — nema šta uvećati.
+// Galerija proizvodne stranice (src/app/shop/[slug]/page.tsx).
+// - Mobitel (13.12.2026, korisnik): jedna kvadratna slika koja se lista prstom (scroll-snap) + red
+//   sličica ispod + brojač "1 / 6". Kvadrat (ne 3:4) da naslov i cijena stanu na prvi ekran.
+// - Desktop (md+): ista mreža kao prije (prva slika preko cijele širine, ostale 2 u redu).
+//   Isti <img> elementi služe za oba prikaza (samo CSS), da se slike ne učitavaju duplo.
+// - Klik na sliku otvara prikaz preko cijelog ekrana (07.11.2026): strelice/tastatura (← →, Esc)
+//   i swipe. Placeholder slike se ne otvaraju — nema šta uvećati.
 
-import { useState, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 
@@ -19,50 +22,147 @@ type Slika = { url: string; alt: string };
 export function Galerija({ slike }: { slike: Slika[] }) {
   const prave = slike.filter((s) => s.url !== PLACEHOLDER_IMAGE);
   const [otvorena, setOtvorena] = useState<number | null>(null);
+  const [aktivna, setAktivna] = useState(0);
   const dodirX = useRef<number | null>(null);
+  const traka = useRef<HTMLDivElement>(null);
+  const slicice = useRef<HTMLDivElement>(null);
 
   const pomjeri = (korak: number) =>
     setOtvorena((i) => (i === null ? i : (i + korak + prave.length) % prave.length));
 
+  // Sličica aktivne slike uvijek vidljiva u redu sličica (horizontalno, bez pomjeranja stranice).
+  const pokaziSlicicu = useCallback((i: number) => {
+    const red = slicice.current;
+    const el = red?.children[i] as HTMLElement | undefined;
+    if (!red || !el) return;
+    const lijevo = el.offsetLeft - red.offsetLeft;
+    if (lijevo < red.scrollLeft) red.scrollTo({ left: lijevo - 8, behavior: "smooth" });
+    else if (lijevo + el.offsetWidth > red.scrollLeft + red.clientWidth)
+      red.scrollTo({ left: lijevo + el.offsetWidth - red.clientWidth + 8, behavior: "smooth" });
+  }, []);
+
+  const naSkrol = () => {
+    const el = traka.current;
+    if (!el || el.clientWidth === 0) return;
+    const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (i !== aktivna) {
+      setAktivna(i);
+      pokaziSlicicu(i);
+    }
+  };
+
+  const idiNa = (i: number, glatko = true) => {
+    const el = traka.current;
+    if (!el) return;
+    el.scrollTo({ left: i * el.clientWidth, behavior: glatko ? "smooth" : "auto" });
+  };
+
   return (
-    <>
-      <div className="grid grid-cols-2 gap-3">
-        {slike.map((slika, i) => (
-          <div
-            key={`${slika.url}-${i}`}
-            className={cn(
-              "relative aspect-[3/4] overflow-hidden rounded-lg bg-muted",
-              i === 0 && "col-span-2"
-            )}
+    <div className="min-w-0">
+      <div className="relative">
+        <div
+          ref={traka}
+          onScroll={naSkrol}
+          className={cn(
+            "flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-lg",
+            "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            "md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:rounded-none md:snap-none"
+          )}
+        >
+          {slike.map((slika, i) => (
+            <div
+              key={`${slika.url}-${i}`}
+              className={cn(
+                "relative aspect-square w-full shrink-0 snap-center snap-always overflow-hidden bg-muted",
+                "md:aspect-[3/4] md:w-auto md:rounded-lg",
+                i === 0 && "md:col-span-2"
+              )}
+            >
+              {slika.url === PLACEHOLDER_IMAGE ? (
+                <PlaceholderImage alt={slika.alt} />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setOtvorena(prave.indexOf(slika))}
+                  className="block h-full w-full cursor-zoom-in"
+                  aria-label={`Uvećaj sliku: ${slika.alt}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- lokalne slike, bez next/image domain configa */}
+                  <img
+                    src={slika.url}
+                    srcSet={srcSetZa(slika.url)}
+                    sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 100vw"}
+                    alt={slika.alt}
+                    loading={i === 0 ? undefined : "lazy"}
+                    fetchPriority={i === 0 ? "high" : undefined}
+                    draggable={false}
+                    className="h-full w-full object-cover transition-transform duration-300 md:hover:scale-[1.02]"
+                  />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {slike.length > 1 && (
+          <span
+            className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-foreground/75 px-2.5 py-1 text-xs font-semibold tabular-nums text-background md:hidden"
+            aria-live="polite"
           >
-            {slika.url === PLACEHOLDER_IMAGE ? (
-              <PlaceholderImage alt={slika.alt} />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setOtvorena(prave.indexOf(slika))}
-                className="block h-full w-full cursor-zoom-in"
-                aria-label={`Uvećaj sliku: ${slika.alt}`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- lokalne slike, bez next/image domain configa */}
+            {aktivna + 1} / {slike.length}
+          </span>
+        )}
+      </div>
+
+      {/* Sličice — samo mobitel. loading="lazy" + display:none na desktopu = desktop ih ne skida. */}
+      {slike.length > 1 && (
+        <div
+          ref={slicice}
+          className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+          aria-label="Slike proizvoda"
+        >
+          {slike.map((slika, i) => (
+            <button
+              key={`mini-${slika.url}-${i}`}
+              type="button"
+              onClick={() => idiNa(i)}
+              aria-label={`Slika ${i + 1} od ${slike.length}`}
+              aria-current={i === aktivna ? "true" : undefined}
+              className={cn(
+                "relative aspect-square w-16 shrink-0 overflow-hidden rounded-md border-2 bg-muted transition-[border-color,opacity]",
+                i === aktivna ? "border-foreground" : "border-transparent opacity-70"
+              )}
+            >
+              {slika.url === PLACEHOLDER_IMAGE ? (
+                <PlaceholderImage alt="" />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={slika.url}
                   srcSet={srcSetZa(slika.url)}
-                  sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                  alt={slika.alt}
-                  loading={i === 0 ? undefined : "lazy"}
-                  fetchPriority={i === 0 ? "high" : undefined}
-                  className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                  sizes="64px"
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                  className="h-full w-full object-cover"
                 />
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
 
       <DialogPrimitive.Root
         open={otvorena !== null}
-        onOpenChange={(open) => !open && setOtvorena(null)}
+        onOpenChange={(open) => {
+          if (open) return;
+          // Galerija ostaje na slici koju je kupac zadnju gledao preko cijelog ekrana.
+          if (otvorena !== null) {
+            const i = slike.indexOf(prave[otvorena]);
+            if (i >= 0) idiNa(i, false);
+          }
+          setOtvorena(null);
+        }}
       >
         <DialogPrimitive.Portal>
           <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/90" />
@@ -126,6 +226,6 @@ export function Galerija({ slike }: { slike: Slika[] }) {
           </DialogPrimitive.Popup>
         </DialogPrimitive.Portal>
       </DialogPrimitive.Root>
-    </>
+    </div>
   );
 }

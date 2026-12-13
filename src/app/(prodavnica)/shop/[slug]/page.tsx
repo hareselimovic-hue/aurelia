@@ -171,7 +171,7 @@ export default async function ProizvodnaStranica({
           },
           // GSC poteškoća "Nedostaje shippingDetails" — dvije zone iz src/lib/dostava.ts (jedan
           // izvor istine, isti kao checkout): besplatno za 71000, inače CIJENA_DOSTAVE. Rok
-          // dostave 2-4 radna dana (korisnik potvrdio 27.08.2026) — handlingTime se namjerno
+          // dostave 3-5 radnih dana (korisnik 13.12.2026, ranije 2-4; isto kao dolazak.tsx) — handlingTime se namjerno
           // izostavlja jer taj broj nigdje nije potvrđen.
           shippingDetails: [
             {
@@ -186,8 +186,8 @@ export default async function ProizvodnaStranica({
                 "@type": "ShippingDeliveryTime",
                 transitTime: {
                   "@type": "QuantitativeValue",
-                  minValue: 2,
-                  maxValue: 4,
+                  minValue: 3,
+                  maxValue: 5,
                   unitCode: "DAY",
                 },
               },
@@ -204,8 +204,8 @@ export default async function ProizvodnaStranica({
                 "@type": "ShippingDeliveryTime",
                 transitTime: {
                   "@type": "QuantitativeValue",
-                  minValue: 2,
-                  maxValue: 4,
+                  minValue: 3,
+                  maxValue: 5,
                   unitCode: "DAY",
                 },
               },
@@ -246,8 +246,10 @@ export default async function ProizvodnaStranica({
                 Shop
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-foreground" aria-current="page">
+            {/* Na mobitelu bez naziva (13.12.2026) — isti tekst je odmah ispod kao <h1>, a puni
+                naziv se prelamao u drugi red. BreadcrumbList schema i dalje ima sva 3 nivoa. */}
+            <li aria-hidden="true" className="hidden md:block">/</li>
+            <li className="hidden text-foreground md:block" aria-current="page">
               {proizvod.naziv}
             </li>
           </ol>
