@@ -13,6 +13,9 @@ export type NarudzbaStavka = {
   dimenzija?: string;
   kolicina: number;
   cijenaPoKomadu: number;
+  /** Nabavna po komadu u trenutku kupovine — postavlja ISKLJUČIVO server (/api/narudzbe), iz
+   *  tabele NabavnaCijena (src/lib/nabavna.ts). null = nabavna tada nije bila unesena. */
+  nabavnaPoKomadu?: number | null;
 };
 
 export type NarudzbaKupac = {

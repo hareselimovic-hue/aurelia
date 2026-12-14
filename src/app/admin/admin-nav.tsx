@@ -11,6 +11,7 @@ const TABOVI = [
   { kljuc: "dashboard", naziv: "Dashboard", href: "/admin/" },
   { kljuc: "narudzbe", naziv: "Narudžbe", href: "/admin/narudzbe/" },
   { kljuc: "zaliha", naziv: "Zaliha", href: "/admin/zaliha/" },
+  { kljuc: "nabavne", naziv: "Nabavne cijene", href: "/admin/nabavne/" },
   {
     kljuc: "nagradna-igra",
     naziv: "Nagradna igra",
@@ -25,7 +26,7 @@ export function AdminNav({
   aktivno: (typeof TABOVI)[number]["kljuc"];
 }) {
   return (
-    <nav className="flex gap-1 border-b border-border">
+    <nav className="flex gap-1 overflow-x-auto whitespace-nowrap border-b border-border">
       {TABOVI.map((tab) => (
         <Link
           key={tab.kljuc}

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/format";
+import { izracunajZaradu, ucitajNabavne, type ZaradaNarudzbe } from "@/lib/nabavna";
 import { prisma } from "@/lib/prisma";
 
 import { AdminNav } from "../admin-nav";
@@ -43,6 +44,49 @@ function formatirajDatum(datum: Date): string {
   }).format(datum);
 }
 
+// Zarada po narudžbi (korisnik, 05.12.2026, src/lib/nabavna.ts): prihod od robe (bez dostave,
+// popust već oduzet) minus nabavna iz dana kupovine. "≈" = starija narudžba bez zamrznute nabavne.
+function ZaradaPrikaz({ z, vraceno }: { z: ZaradaNarudzbe; vraceno: boolean }) {
+  if (z.nepotpuno) {
+    return (
+      <span className="text-xs text-muted-foreground" title="Unesi nabavne u Nabavne cijene">
+        fali nabavna
+      </span>
+    );
+  }
+  return (
+    <span className={vraceno ? "text-muted-foreground line-through" : undefined}>
+      <span className={z.zarada < 0 ? "font-medium text-destructive" : "font-medium text-foreground"}>
+        {z.procjena ? "≈ " : ""}
+        {formatPrice(z.zarada)}
+      </span>
+      {z.marza !== null && (
+        <span className="ml-1 text-xs text-muted-foreground">{Math.round(z.marza * 100)}%</span>
+      )}
+    </span>
+  );
+}
+
+function StavkeDetalji({ z }: { z: ZaradaNarudzbe }) {
+  return (
+    <details className="mt-1 text-xs text-muted-foreground">
+      <summary className="cursor-pointer select-none">Stavke i nabavna</summary>
+      <ul className="mt-1 space-y-0.5">
+        {z.stavke.map((s, i) => (
+          <li key={i}>
+            {s.kolicina}× {s.naziv} — {formatPrice(s.cijena)}
+            {" · nabavna "}
+            {s.nabavna === null ? "nije unesena" : formatPrice(s.nabavna)}
+          </li>
+        ))}
+        <li className="pt-1 text-foreground">
+          Roba {formatPrice(z.prihod)} − nabavna {formatPrice(z.nabavna)} = {formatPrice(z.zarada)}
+        </li>
+      </ul>
+    </details>
+  );
+}
+
 type AdminNarudzbePageProps = {
   searchParams: Promise<{ status?: string; placanje?: string; q?: string }>;
 };
@@ -62,6 +106,29 @@ export default async function AdminNarudzbePage({ searchParams }: AdminNarudzbeP
   });
 
   const brojNovih = sveNarudzbe.filter((n) => n.status === "nova").length;
+
+  const mapaNabavnih = await ucitajNabavne();
+  const zarade = new Map(sveNarudzbe.map((n) => [n.id, izracunajZaradu(n, mapaNabavnih)]));
+  // Zbir po mjesecu: bez vraćenih i bez narudžbi kojima fali nabavna.
+  const sada = new Date();
+  function zaradaZaMjesec(godina: number, mjesec: number) {
+    const uMjesecu = sveNarudzbe.filter(
+      (n) =>
+        n.status !== "vraceno" &&
+        n.createdAt.getFullYear() === godina &&
+        n.createdAt.getMonth() === mjesec
+    );
+    return {
+      iznos: uMjesecu.reduce((zbir, n) => {
+        const z = zarade.get(n.id)!;
+        return z.nepotpuno ? zbir : zbir + z.zarada;
+      }, 0),
+      faliNabavna: uMjesecu.some((n) => zarade.get(n.id)!.nepotpuno),
+    };
+  }
+  const ovajMjesec = zaradaZaMjesec(sada.getFullYear(), sada.getMonth());
+  const prosliDatum = new Date(sada.getFullYear(), sada.getMonth() - 1, 1);
+  const prosliMjesec = zaradaZaMjesec(prosliDatum.getFullYear(), prosliDatum.getMonth());
 
   // Filtriranje u aplikaciji (ne u bazi) — obim narudžbi za jednu malu prodavnicu je dovoljno mali
   // da nema potrebe za odvojenim upitom u bazu po filteru; "sve" i brojevi gore uvijek računaju iz
@@ -99,6 +166,14 @@ export default async function AdminNarudzbePage({ searchParams }: AdminNarudzbeP
             <p className="font-heading text-2xl font-medium text-foreground">Narudžbe</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {sveNarudzbe.length} ukupno · {brojNovih} {brojNovih === 1 ? "nova" : "novih"}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Zarada ovaj mjesec:{" "}
+              <span className="font-medium text-foreground">{formatPrice(ovajMjesec.iznos)}</span>
+              {" · prošli mjesec: "}
+              <span className="font-medium text-foreground">{formatPrice(prosliMjesec.iznos)}</span>
+              {(ovajMjesec.faliNabavna || prosliMjesec.faliNabavna) &&
+                " (bez narudžbi kojima fali nabavna)"}
             </p>
           </div>
           <OdjaviSeDugme />
@@ -213,6 +288,11 @@ export default async function AdminNarudzbePage({ searchParams }: AdminNarudzbeP
                       {formatPrice(Number(n.ukupnaCijena))}
                     </span>
                   </div>
+                  <div className="mt-1 flex items-center justify-between gap-3 text-sm">
+                    <span className="text-muted-foreground">Zarada</span>
+                    <ZaradaPrikaz z={zarade.get(n.id)!} vraceno={n.status === "vraceno"} />
+                  </div>
+                  <StavkeDetalji z={zarade.get(n.id)!} />
                   {n.status === "nova" && (
                     <form action={oznaciPoslano} className="mt-3">
                       <input type="hidden" name="id" value={n.id} />
@@ -242,6 +322,7 @@ export default async function AdminNarudzbePage({ searchParams }: AdminNarudzbeP
                     <th className="px-4 py-3 font-medium">Kupac</th>
                     <th className="px-4 py-3 font-medium">Plaćanje</th>
                     <th className="px-4 py-3 text-right font-medium">Iznos</th>
+                    <th className="px-4 py-3 text-right font-medium">Zarada</th>
                     <th className="px-4 py-3 font-medium">Datum</th>
                     <th className="px-4 py-3 font-medium">Status</th>
                     <th className="px-4 py-3"></th>
@@ -261,12 +342,16 @@ export default async function AdminNarudzbePage({ searchParams }: AdminNarudzbeP
                         <div className="text-xs text-muted-foreground">
                           {n.adresa}, {n.postanskiBroj} {n.grad}
                         </div>
+                        <StavkeDetalji z={zarade.get(n.id)!} />
                       </td>
                       <td className="px-4 py-3 text-foreground">
                         {NAZIVI_NACINA_PLACANJA[n.nacinPlacanja] ?? n.nacinPlacanja}
                       </td>
                       <td className="px-4 py-3 text-right font-medium text-foreground">
                         {formatPrice(Number(n.ukupnaCijena))}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <ZaradaPrikaz z={zarade.get(n.id)!} vraceno={n.status === "vraceno"} />
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-xs text-muted-foreground">
                         {formatirajDatum(n.createdAt)}

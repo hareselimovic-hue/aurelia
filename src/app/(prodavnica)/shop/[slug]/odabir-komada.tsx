@@ -31,10 +31,14 @@ export function OdabirKomada({ proizvod }: { proizvod: Proizvod }) {
     setKolicine((prev) => prev.map((k, j) => (j === i ? ispravna : k)));
   }
 
+  // Veličine istog artikla (jastuk Medico, 14.12.2026): nema seta, svaka opcija (i prva) ide u
+  // korpu s nazivom veličine, da se u korpi, mailu i adminu vidi koja je naručena.
+  const velicine = proizvod.opcijeSuVelicine === true;
+
   function handleDodaj() {
     opcije.forEach((o, i) => {
       const k = kolicine[i] ?? 0;
-      if (k > 0) addItem(proizvod, i === 0 ? undefined : o.naziv, k);
+      if (k > 0) addItem(proizvod, i === 0 && !velicine ? undefined : o.naziv, k);
     });
     if (ukupnoKomada > 0) {
       pratiMeta("AddToCart", {
@@ -89,6 +93,47 @@ export function OdabirKomada({ proizvod }: { proizvod: Proizvod }) {
     );
   }
 
+  const dno = (
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <p className="text-base text-foreground" aria-live="polite">
+        Ukupno: <span className="font-semibold">{formatPrice(ukupno)}</span>
+      </p>
+      <Button
+        type="button"
+        variant="cta"
+        disabled={!proizvod.naStanju || ukupnoKomada === 0}
+        onClick={handleDodaj}
+        className="h-11 w-full px-8 text-sm font-medium tracking-[0.02em] sm:w-auto"
+      >
+        {proizvod.naStanju ? "Dodaj u korpu" : "Nema na stanju"}
+      </Button>
+    </div>
+  );
+
+  if (velicine) {
+    return (
+      <div className="space-y-5">
+        <p className="font-sans text-2xl font-semibold text-foreground">
+          <span className="mr-2 text-base font-normal text-muted-foreground">od</span>
+          {formatPrice(Math.min(...opcije.map((o) => o.cijena)))}
+        </p>
+
+        <div>
+          <p className="text-base font-medium text-foreground">Odaberite veličinu</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Upišite koliko komada želite od svake veličine.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-border bg-card px-4 sm:px-5">
+          <div className="divide-y divide-border">{opcije.map((_, i) => red(i))}</div>
+        </div>
+
+        {dno}
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <p className="font-sans text-2xl font-semibold text-foreground">
@@ -114,20 +159,7 @@ export function OdabirKomada({ proizvod }: { proizvod: Proizvod }) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-base text-foreground" aria-live="polite">
-          Ukupno: <span className="font-semibold">{formatPrice(ukupno)}</span>
-        </p>
-        <Button
-          type="button"
-          variant="cta"
-          disabled={!proizvod.naStanju || ukupnoKomada === 0}
-          onClick={handleDodaj}
-          className="h-11 w-full px-8 text-sm font-medium tracking-[0.02em] sm:w-auto"
-        >
-          {proizvod.naStanju ? "Dodaj u korpu" : "Nema na stanju"}
-        </Button>
-      </div>
+      {dno}
     </div>
   );
 }

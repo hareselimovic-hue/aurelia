@@ -61,6 +61,13 @@ export type Proizvod = {
    * (prazno/nedefinisano = ništa, jer taj komad nema vlastiti red na zalihi).
    */
   opcije?: { naziv: string; cijena: number; komponente?: { slug: string; kolicina: number }[] }[];
+  /**
+   * `opcije` su VELIČINE istog artikla, ne set + komadi (korisnik, 14.12.2026 — jastuk Medico
+   * 50×70 / 60×80). Tada nema "Kompletan set": SVAKA opcija ide u korpu s `dimenzija` = naziv
+   * opcije (i prva), nabavna i zaliha se vode po veličini (ključ `slug::naziv`, vidi
+   * kljucOpcije u src/lib/nabavna.ts), a `cijena` proizvoda = cijena najmanje veličine ("od").
+   */
+  opcijeSuVelicine?: boolean;
 };
 
 /**
@@ -83,6 +90,8 @@ const BOJA_PRIVREMENA = "Prema dogovoru";
 function vrstaZaAlt(kategorije: string[]): string {
   if (kategorije.includes("peskiri")) return "peškir";
   if (kategorije.includes("carsafi")) return "čaršaf";
+  if (kategorije.includes("jastuci")) return "jastuk";
+  if (kategorije.includes("jorgani")) return "jorgan";
   return "posteljina";
 }
 
@@ -126,7 +135,9 @@ export const PROIZVODI: Proizvod[] = [
     slug: "posteljina-od-damasta-uska-linija",
     naziv: "Posteljina od damasta — uska linija (Slifer + 1 jastučnica)",
     // Cijena (korisnik, 26.11.2026): 34,90 → 39,90 KM (nabavna 18 KM, Word avgust 2026).
-    cijena: 39.9,
+    // 05.12.2026: 39,90 → 43,90 KM (korisnik) — nova nabavna Damast Stripe 34,69 KM s PDV-om;
+    // prvi korak, kasnije moguće 49,90 KM.
+    cijena: 43.9,
     materijal: "pamučni damast",
     dimenzije: ["140x200 cm"],
     boja: BOJA_PRIVREMENA,
@@ -199,13 +210,15 @@ export const PROIZVODI: Proizvod[] = [
     // Damast GLAT, hotelska izvedba (dobavljač 5.TB Company, ponuda 05/13/10/2026, stavka 1).
     // Cijena (korisnik, 06.11.2026): nabavna 72,00 KM bez PDV-a − 10% rabata = 64,80 KM + 30%
     // marže = 84,24 → 84,90 KM (prvobitno 125,90 KM uz ~1,94 kao ostali damast, korisnik smanjio).
+    // 05.12.2026: 84,90 → 92,90 KM (korisnik, nakon poređenja s tržištem — Daphne glat TC210
+    // ekvivalent ~105 KM na akciji). Marža 31% → 43%.
     naziv: "Posteljina od damasta glat — bračna (Slifer + čaršaf + 2 jastučnice)",
-    cijena: 84.9,
+    cijena: 92.9,
     // Pojedinačni komadi (korisnik, 17.11.2026): ista formula kao set (nabavna − 10% + 30%),
     // zaokruženo na ,90 — navlaka 200×200 37,70 → 44,90; plahta 220×240 20,90 → 24,90;
     // jastučnica 7,00 → 8,90 (ponuda 05/13/10/2026, stavke 3, 5, 7).
     opcije: [
-      { naziv: "Kompletan set", cijena: 84.9 },
+      { naziv: "Kompletan set", cijena: 92.9 },
       { naziv: "Slifer 200×200 cm", cijena: 44.9 },
       {
         naziv: "Čaršaf 220×240 cm",
@@ -257,12 +270,14 @@ export const PROIZVODI: Proizvod[] = [
     // Damast GLAT, hotelska izvedba (5.TB Company, ponuda 05/13/10/2026, stavka 2 "SINGLE SET/plus").
     // Cijena (korisnik, 06.11.2026): nabavna 47,50 KM bez PDV-a − 10% rabata = 42,75 KM + 30%
     // marže = 55,58 → 55,90 KM (prvobitno 82,90 KM, korisnik smanjio).
+    // 05.12.2026: 55,90 → 59,90 KM (korisnik, nakon poređenja s tržištem — Daphne glat TC210
+    // ekvivalent ~69 KM na akciji). Marža 31% → 40%.
     naziv: "Posteljina od damasta glat — Single (Slifer + čaršaf + 1 jastučnica)",
-    cijena: 55.9,
+    cijena: 59.9,
     // Pojedinačni komadi (korisnik, 17.11.2026): navlaka 140×200 26,50 → 31,90; plahta 150×240
     // 14,40 → 16,90; jastučnica 7,00 → 8,90 (ponuda 05/13/10/2026, stavke 4, 5, 6).
     opcije: [
-      { naziv: "Kompletan set", cijena: 55.9 },
+      { naziv: "Kompletan set", cijena: 59.9 },
       { naziv: "Slifer 140×200 cm", cijena: 31.9 },
       {
         naziv: "Čaršaf 150×240 cm",
@@ -317,9 +332,10 @@ export const PROIZVODI: Proizvod[] = [
     // pojedinačnih cijena (125,66 KM) uz 15% popusta = 106,81 KM. `cijenaStara` nosi zbir (postojeći
     // mehanizam za precrtanu cijenu, KarticaProizvoda već to renderuje), `bedz` nosi traku "Ušteda 15%".
     // 26.11.2026: uska linija 34,90 → 39,90 pa set 115,66/98,31 → 125,66/106,81 (korisnik odobrio).
+    // 05.12.2026: uska linija 39,90 → 43,90 pa set 125,66/106,81 → 133,66/113,61 (korisnik).
     naziv: "Puni set posteljine — Single krevet",
-    cijena: 106.81,
-    cijenaStara: 125.66,
+    cijena: 113.61,
+    cijenaStara: 133.66,
     bedz: "Ušteda 15%",
     // Zaliha (korisnik, 10.10.2026): set nema vlastiti red u zalihi — kad se pošalje, ovo su
     // stvarne komponente koje se skidaju (src/lib/zaliha.ts).
@@ -342,7 +358,7 @@ export const PROIZVODI: Proizvod[] = [
     metaOpis:
       "Set za dva Single kreveta 15% jeftiniji: 2 posteljine od damasta, 4 pamučna peškira i stopa za noge. Idealno za apartmane. Dostava po cijeloj BiH.",
     opisDugi:
-      "Ovaj set je sastavljen za sve koji odjednom opremaju dva Single kreveta — bilo da je riječ o gostinjskoj sobi, apartmanu za iznajmljivanje ili jednostavno želji da se ne naručuje deset puta zaredom. Sadrži dvije posteljine od pamučnog damasta (svaka Slifer 140×200 cm + 1 jastučnica), dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nKupljeno pojedinačno, ovih osam komada koštalo bi 125,66 KM — u ovom setu je 106,81 KM, 15% jeftinije. Materijal je isti kao i kod pojedinačnih artikala: pamučni damast za posteljine, 100% pamuk za peškire i stopu, pa nema kompromisa u kvalitetu zarad cijene. Posebno je praktičan za vlasnike apartmana i kratkoročni najam — jedna narudžba pokriva kompletnu smjenu tekstila za dva kreveta i kupatilo, umjesto sastavljanja iz više zasebnih artikala.",
+      "Ovaj set je sastavljen za sve koji odjednom opremaju dva Single kreveta — bilo da je riječ o gostinjskoj sobi, apartmanu za iznajmljivanje ili jednostavno želji da se ne naručuje deset puta zaredom. Sadrži dvije posteljine od pamučnog damasta (svaka Slifer 140×200 cm + 1 jastučnica), dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nKupljeno pojedinačno, ovih osam komada koštalo bi 133,66 KM — u ovom setu je 113,61 KM, 15% jeftinije. Materijal je isti kao i kod pojedinačnih artikala: pamučni damast za posteljine, 100% pamuk za peškire i stopu, pa nema kompromisa u kvalitetu zarad cijene. Posebno je praktičan za vlasnike apartmana i kratkoročni najam — jedna narudžba pokriva kompletnu smjenu tekstila za dva kreveta i kupatilo, umjesto sastavljanja iz više zasebnih artikala.",
     specifikacije: [
       { kljuc: "Materijal", vrijednost: "100% pamučni damast + 100% pamuk (peškiri/stopa)" },
       {
@@ -350,7 +366,7 @@ export const PROIZVODI: Proizvod[] = [
         vrijednost:
           "2× posteljina uska linija (Slifer 140×200 + jastučnica), 2× peškir 140×70, 2× peškir 85×45, stopa za noge 50×70",
       },
-      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (125,66 → 106,81 KM)" },
+      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (133,66 → 113,61 KM)" },
     ],
     slike: generisiSlike(
       "pamučni damast",
@@ -416,6 +432,120 @@ export const PROIZVODI: Proizvod[] = [
       [
         "/images/products/bracni-peskiri-na-krevetu.webp",
         "/images/products/bracna-1-hotel.webp",
+      ]
+    ),
+    naStanju: true,
+    kategorije: ["posteljina", "damast", "set", "bracna"],
+  },
+  {
+    slug: "puni-set-posteljine-glat-single",
+    // Set proizvod (korisnik, 01.12.2026): isti princip kao "puni-set-posteljine-single", ali s
+    // glat damastom — 2× glat Single set (Slifer + čaršaf + jastučnica) + 2× veliki + 2× mali
+    // peškir + stopa za noge. Zbir pojedinačnih 165,66 KM, 15% popusta = 140,81 KM (05.12.2026 nakon glat single 55,90 → 59,90).
+    // Nabavna 111,50 KM → zarada 29,31 KM (26%).
+    naziv: "Puni set posteljine glat — Single krevet",
+    cijena: 140.81,
+    cijenaStara: 165.66,
+    bedz: "Ušteda 15%",
+    komponente: [
+      { slug: "posteljina-od-damasta-glat-single", kolicina: 2 },
+      { slug: "peskir-140x70", kolicina: 2 },
+      { slug: "peskir-85x45", kolicina: 2 },
+      { slug: "stopa-za-noge", kolicina: 1 },
+    ],
+    materijal: "pamučni damast",
+    dimenzije: [
+      "Slifer 140×200 cm (2×)",
+      "Čaršaf 150×240 cm (2×)",
+      "Jastučnica 50×70 cm (2×)",
+      "Peškir 140×70 cm (2×)",
+      "Peškir 85×45 cm (2×)",
+      "Stopa za noge 50×70 cm",
+    ],
+    boja: "Bijela",
+    opisKratki:
+      "Kompletan hotelski set za dva Single kreveta 90×200 po cijeni nižoj 15% od pojedinačne kupovine: 2 seta posteljine od glatkog bijelog damasta (Slifer + čaršaf + jastučnica), 2 velika i 2 mala peškira i stopa za noge. Krevete i kupatilo opremate jednom narudžbom.",
+    metaOpis:
+      "Hotelski set za dva Single kreveta 15% jeftiniji: 2 seta glat damasta TC250, 4 pamučna peškira i stopa za noge. Dostava po cijeloj BiH.",
+    opisDugi:
+      "Ovaj set je za sobe s dva odvojena Single kreveta koje treba opremiti odjednom i u hotelskom izgledu: apartmane za izdavanje, gostinjske sobe ili hostelske i hotelske sobe. Sadrži dva kompletna seta posteljine od glatkog bijelog damasta (svaki Slifer 140×200 cm s preklopom, čaršaf 150×240 cm i jastučnica 50×70 cm), dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nKupljeno pojedinačno, sve ovo koštalo bi 165,66 KM. U setu je 140,81 KM, 15% jeftinije. Posteljina je ista hotelska izvedba kao i zasebni glat Single set: gustoća tkanja TC250, 180 g/m², bez pruga i uzorka, s mekim sjajem i bijelom bojom koja ostaje svježa i poslije čestog pranja. Peškiri i stopa su od 100% pamuka.\n\nZa vlasnike apartmana ovo je jedna kompletna smjena tekstila za dva kreveta i kupatilo, spremna za prvog gosta, bez sastavljanja narudžbe iz više artikala.",
+    specifikacije: [
+      { kljuc: "Materijal", vrijednost: "Damast glat TC250, 180 g/m² + 100% pamuk (peškiri/stopa)" },
+      {
+        kljuc: "Set sadrži",
+        vrijednost:
+          "2× glat Single set (Slifer 140×200 + čaršaf 150×240 + jastučnica 50×70), 2× peškir 140×70, 2× peškir 85×45, stopa za noge 50×70",
+      },
+      { kljuc: "Za krevet", vrijednost: "2× 90×200 cm" },
+      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (165,66 → 140,81 KM)" },
+    ],
+    slike: generisiSlike(
+      "pamučni damast",
+      ["posteljina", "damast", "set"],
+      "Bijela",
+      "90x200 cm",
+      [
+        "/images/products/glat-single-1-hotel.webp",
+        "/images/products/peskiri-veliki.webp",
+        "/images/products/glat-single-2-stol.webp",
+        "/images/products/glat-single-5-detalj.webp",
+      ]
+    ),
+    naStanju: true,
+    kategorije: ["posteljina", "damast", "set"],
+  },
+  {
+    slug: "puni-set-posteljine-glat-bracni",
+    // Set proizvod (korisnik, 01.12.2026): isti princip kao "puni-set-posteljine-bracni", ali s
+    // glat damastom — glat bračni set (Slifer + čaršaf + 2 jastučnice; čaršaf je već u setu, pa
+    // bez čaršafa na gumu) + 2× veliki + 2× mali peškir + stopa za noge. Zbir pojedinačnih
+    // 138,76 KM, 15% popusta = 117,95 KM (05.12.2026 nakon glat bračni 84,90 → 92,90). Nabavna 90,80 KM → zarada 27,15 KM (30%).
+    naziv: "Puni set posteljine glat — bračni krevet",
+    cijena: 117.95,
+    cijenaStara: 138.76,
+    bedz: "Ušteda 15%",
+    komponente: [
+      { slug: "posteljina-od-damasta-glat-bracna", kolicina: 1 },
+      { slug: "peskir-140x70", kolicina: 2 },
+      { slug: "peskir-85x45", kolicina: 2 },
+      { slug: "stopa-za-noge", kolicina: 1 },
+    ],
+    materijal: "pamučni damast",
+    dimenzije: [
+      "Slifer 200×200 cm",
+      "Čaršaf 220×240 cm",
+      "Jastučnica 50×70 cm (2 kom)",
+      "Peškir 140×70 cm (2×)",
+      "Peškir 85×45 cm (2×)",
+      "Stopa za noge 50×70 cm",
+    ],
+    boja: "Bijela",
+    opisKratki:
+      "Kompletan hotelski set za bračni krevet 160×200 po cijeni nižoj 15% od pojedinačne kupovine: posteljina od glatkog bijelog damasta (Slifer + čaršaf + 2 jastučnice), 2 velika i 2 mala peškira i stopa za noge. Spavaća soba i kupatilo u jednoj narudžbi.",
+    metaOpis:
+      "Hotelski set za bračni krevet 15% jeftiniji: glat damast TC250 (Slifer, čaršaf, 2 jastučnice), 4 peškira i stopa za noge. Dostava po BiH.",
+    opisDugi:
+      "Set je složen za bračnu spavaću sobu i kupatilo uz nju, u izvedbi koju hoteli biraju za svoje sobe. Sadrži bračnu posteljinu od glatkog bijelog damasta (Slifer 200×200 cm s preklopom, čaršaf 220×240 cm i dvije jastučnice 50×70 cm), dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nPojedinačno, sve ovo koštalo bi 138,76 KM. U setu je 117,95 KM, 15% jeftinije. Posteljina je ista kao zasebni glat bračni set: gustoća TC250, 180 g/m², glatka tkanina s mekim sjajem koja podnosi učestalo pranje i zadržava oblik i bjelinu. Peškiri i stopa su od 100% pamuka.\n\nOvakav set je posebno koristan vlasnicima apartmana koji žele hotelski izgled kreveta: jedna narudžba pokriva krevet, čaršaf i kupatilski tekstil, spremno za useljenje ili prvog gosta.",
+    specifikacije: [
+      { kljuc: "Materijal", vrijednost: "Damast glat TC250, 180 g/m² + 100% pamuk (peškiri/stopa)" },
+      {
+        kljuc: "Set sadrži",
+        vrijednost:
+          "Glat bračni set (Slifer 200×200 + čaršaf 220×240 + 2 jastučnice 50×70), 2× peškir 140×70, 2× peškir 85×45, stopa za noge 50×70",
+      },
+      { kljuc: "Za krevet", vrijednost: "160×200 cm" },
+      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (138,76 → 117,95 KM)" },
+    ],
+    slike: generisiSlike(
+      "pamučni damast",
+      ["posteljina", "damast", "set", "bracna"],
+      "Bijela",
+      "160x200 cm",
+      [
+        "/images/products/glat-bracna-1-hotel.webp",
+        "/images/products/peskiri-veliki.webp",
+        "/images/products/glat-bracna-2-stol.webp",
+        "/images/products/glat-bracna-5-odozgo.webp",
       ]
     ),
     naStanju: true,
@@ -583,6 +713,72 @@ export const PROIZVODI: Proizvod[] = [
     ]),
     naStanju: true,
     kategorije: ["carsafi"],
+  },
+  {
+    slug: "jastuk-medico",
+    // Novi proizvod (korisnik, 14.12.2026): nabavna 50×70 6,55 + PDV 17% = 7,66 KM, 60×80 8,65
+    // + PDV = 10,12 KM; prodajna 10,80 / 13,80 KM. Prva kategorija "jastuci-i-jorgani" (stižu još
+    // jedan jastuk i 2 jorgana — tada vlastita stranica /shop/jastuci-i-jorgani/, §12: 4+ artikla).
+    naziv: "Jastuk Medico",
+    cijena: 10.8,
+    opcijeSuVelicine: true,
+    opcije: [
+      { naziv: "50×70 cm", cijena: 10.8 },
+      { naziv: "60×80 cm", cijena: 13.8 },
+    ],
+    materijal: "mikrofiber",
+    dimenzije: ["50x70 cm", "60x80 cm"],
+    boja: "Bijela",
+    opisKratki:
+      "Prošiveni jastuk od mekanog mikrofibera, punjen silikoniziranim poliesterskim kuglicama koje zadržavaju oblik i daju ravnomjernu potporu glavi i vratu cijelu noć. Dvije veličine: 50×70 cm i 60×80 cm.",
+    metaOpis:
+      "Jastuk Medico od mikrofibera s punjenjem od silikoniziranih kuglica koje drže oblik. Veličine 50×70 i 60×80 cm. Dostava po cijeloj BiH.",
+    opisDugi:
+      "Jastuk Medico napravljen je za one kojima je važno da se ujutro probude odmornog vrata. Punjenje čine silikonizirane poliesterske kuglice: sitne, lagane loptice vlakana koje se pod težinom glave ravnomjerno rasporede, a zatim se vrate u prvobitni oblik. Jastuk tako ostaje pun i jednako udoban iz noći u noć, i kad svake večeri spavate na istoj strani.\n\nNavlaka je od mekanog mikrofibera, prošivena u rombove. Prošivanje drži punjenje ravnomjerno raspoređenim po cijelom jastuku, a rub završen paspulom daje mu uredan, pravilan oblik na krevetu. Mikrofiber je lagan i prijatan na dodir, pa jastuk dobro podnosi svakodnevnu upotrebu.\n\nNa raspolaganju su dvije veličine. 50×70 cm je standardna mjera i odgovara jastučnicama iz naših setova posteljine od damasta. 60×80 cm je veći format, za one koji vole više prostora pod glavom ili čitaju naslonjeni na uzglavlje.\n\nBijela boja i jednostavan izgled uklapaju se uz svaku posteljinu. Vlasnicima apartmana Medico je praktičan izbor kad opremaju više kreveta istim jastucima: na stranici odaberete količinu za svaku veličinu i sve dodate u korpu odjednom.",
+    specifikacije: [
+      { kljuc: "Navlaka", vrijednost: "Mikrofiber, prošivena (romb), rub s paspulom" },
+      { kljuc: "Punjenje", vrijednost: "Silikonizirane poliesterske kuglice" },
+    ],
+    slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jastuci"], "Bijela", "50x70 cm", [
+      "/images/products/jastuk-medico-1-krevet.webp",
+      "/images/products/jastuk-medico-2-klupa.webp",
+      "/images/products/jastuk-medico-3-ruka.webp",
+    ]),
+    naStanju: true,
+    kategorije: ["jastuci-i-jorgani", "jastuci"],
+  },
+  {
+    slug: "jastuk-exclusive",
+    // Novi proizvod (korisnik, 14.12.2026): nabavna 50×70 8,40 + PDV 17% = 9,83 KM, 60×80 10,80
+    // + PDV = 12,64 KM; prodajna 13,80 / 16,80 KM. Isto punjenje kao Medico, valovito prošivanje.
+    naziv: "Jastuk Exclusive",
+    cijena: 13.8,
+    opcijeSuVelicine: true,
+    opcije: [
+      { naziv: "50×70 cm", cijena: 13.8 },
+      { naziv: "60×80 cm", cijena: 16.8 },
+    ],
+    materijal: "mikrofiber",
+    dimenzije: ["50x70 cm", "60x80 cm"],
+    boja: "Bijela",
+    opisKratki:
+      "Jastuk od mekanog mikrofibera s valovitim prošivanjem i paspulom po rubu. Punjenje od silikoniziranih poliesterskih kuglica vraća se u puni oblik poslije svake noći. Dvije veličine: 50×70 cm i 60×80 cm.",
+    metaOpis:
+      "Jastuk Exclusive od mikrofibera s valovitim prošivanjem i punjenjem od silikoniziranih kuglica. Veličine 50×70 i 60×80 cm. Dostava po BiH.",
+    opisDugi:
+      "Jastuk Exclusive prepoznaje se po mekim, valovitim linijama prošivanja koje se protežu cijelom dužinom jastuka. Uz paspul koji prati rub, daju mu uredan i elegantan izgled, pa lijepo stoji na krevetu i kad je u jastučnici i kad je bez nje.\n\nPunjenje čine silikonizirane poliesterske kuglice, lagane loptice vlakana koje se slobodno pomjeraju i prilagođavaju položaju glave. Kad ustanete, jastuk se brzo vrati u pun, ravnomjeran oblik, a prošivanje drži kuglice raspoređene po cijeloj površini. Navlaka od mikrofibera je glatka i mekana na dodir.\n\nVeličina 50×70 cm odgovara jastučnicama iz naših setova posteljine od damasta, pa se jastuk i posteljina mogu naručiti zajedno, u istoj narudžbi. Veličina 60×80 cm je za one koji spavaju na širem jastuku ili ga koriste kao oslonac za leđa dok čitaju u krevetu.\n\nZa apartmane i sobe za izdavanje, Exclusive daje krevetu dotjeran izgled koji gosti primijete od prvog ulaska u sobu. Na stranici proizvoda za svaku veličinu upišete potreban broj komada i sve dodate u korpu jednim klikom.",
+    specifikacije: [
+      { kljuc: "Navlaka", vrijednost: "Mikrofiber, valovito prošivanje, rub s paspulom" },
+      { kljuc: "Punjenje", vrijednost: "Silikonizirane poliesterske kuglice" },
+    ],
+    slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jastuci"], "Bijela", "50x70 cm", [
+      "/images/products/jastuk-exclusive-1-krevet.webp",
+      "/images/products/jastuk-exclusive-2-klupa.webp",
+      "/images/products/jastuk-exclusive-3-jastucnica.webp",
+      "/images/products/jastuk-exclusive-4-ruka.webp",
+    ]),
+    naStanju: true,
+    kategorije: ["jastuci-i-jorgani", "jastuci"],
   },
 ];
 

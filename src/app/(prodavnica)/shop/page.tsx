@@ -38,7 +38,8 @@ type ShopPageProps = {
 // §5-05: "dobar kandidat za featured snippet, mora biti pravi <table>". Sortirano rastuće po
 // prvoj brojci dimenzije.
 const TABELA_DIMENZIJA: { dimenzija: string; vrsta: string; odgovaraZa: string }[] = [
-  { dimenzija: "50×70 cm", vrsta: "Jastučnica", odgovaraZa: "Standardni jastuk" },
+  { dimenzija: "50×70 cm", vrsta: "Jastučnica / jastuk", odgovaraZa: "Standardni jastuk" },
+  { dimenzija: "60×80 cm", vrsta: "Jastuk (veći format)", odgovaraZa: "Više prostora pod glavom" },
   { dimenzija: "85×45 cm", vrsta: "Peškir (ručni)", odgovaraZa: "Umivaonik, ruke" },
   { dimenzija: "140×70 cm", vrsta: "Peškir (za tijelo)", odgovaraZa: "Kupatilo, poslije tuširanja" },
   {
@@ -165,7 +166,14 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           <Link href="/shop/carsafi/" className="font-medium text-primary underline-offset-4 hover:underline">
             čaršafi
           </Link>{" "}
-          od 100% pamuka, za kompletno opremanje kreveta i kupatila.
+          od 100% pamuka te{" "}
+          <Link
+            href="/shop/?vrsta=jastuci-i-jorgani"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            jastuci
+          </Link>
+          , za kompletno opremanje kreveta i kupatila.
         </p>
       </div>
 

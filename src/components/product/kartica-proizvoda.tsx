@@ -46,7 +46,14 @@ export function KarticaProizvoda({
   // izgleda kao nepotpun/nasumičan izbor umjesto punog sadržaja seta (korisnički feedback
   // 23.08.2026). Isto pravilo kao DodajUKorpu na proizvodnoj stranici (shop/[slug]/dodaj-u-korpu.tsx).
   const jeBundleBezIzbora = proizvod.dimenzije.length > 1 && proizvod.dimenzijeSuIzbor !== true;
-  const dimenzijaZaKorpu = jeBundleBezIzbora ? undefined : dimenzija || undefined;
+  // Veličine istog artikla (jastuk Medico, 14.12.2026): s kartice ide najmanja (prva) veličina,
+  // uz njen naziv — veća se bira na proizvodnoj stranici.
+  const velicine = proizvod.opcijeSuVelicine === true && Boolean(proizvod.opcije?.length);
+  const dimenzijaZaKorpu = velicine
+    ? proizvod.opcije?.[0]?.naziv
+    : jeBundleBezIzbora
+      ? undefined
+      : dimenzija || undefined;
   const href = `/shop/${proizvod.slug}/`;
 
   return (
@@ -107,11 +114,13 @@ export function KarticaProizvoda({
           <p className="text-xs text-muted-foreground">{proizvod.dimenzije.join(" · ")}</p>
         ) : (
           <p className="text-sm text-muted-foreground">
-            {proizvod.materijal} · {dimenzija}
+            {proizvod.materijal} ·{" "}
+            {velicine ? proizvod.opcije?.map((o) => o.naziv.replace(/ cm$/, "")).join(" / ") + " cm" : dimenzija}
           </p>
         )}
 
         <div className="mt-1 flex items-baseline gap-2">
+          {velicine && <span className="text-sm text-muted-foreground">od</span>}
           <span className="font-sans text-lg font-semibold text-foreground">
             {formatPrice(proizvod.cijena)}
           </span>

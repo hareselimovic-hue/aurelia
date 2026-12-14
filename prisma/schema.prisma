@@ -87,6 +87,17 @@ model NagradnaPrijava {
   @@index([igra, createdAt])
 }
 
+// Nabavne cijene (korisnik, 05.12.2026) — za zaradu po narudžbi u /admin/narudzbe/. Uređuju se u
+// /admin/nabavne/. `kljuc` = slug proizvoda, ili "slug::naziv opcije" za pojedinačni komad iz
+// seta (damast glat opcije). Setovi s `komponente` nemaju svoj red — nabavna im je zbir komponenti.
+// Narudžba u trenutku kupovine kopira nabavnu u svoje stavke (`nabavnaPoKomadu`), pa promjena ovdje
+// ne mijenja zaradu već postojećih narudžbi.
+model NabavnaCijena {
+  kljuc        String   @id
+  cijena       Decimal  @db.Decimal(10, 2)
+  azuriranoAt  DateTime @updatedAt
+}
+
 model Zaliha {
   slug          String   @id
   kolicina      Int      @default(0)

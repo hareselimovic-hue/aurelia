@@ -10,6 +10,7 @@ import { posaljiObavjestenjeVlasniku, posaljiPotvrduKupcu } from "./email";
 import { prisma } from "@/lib/prisma";
 import { izracunajDostavu } from "@/lib/dostava";
 import { formatPrice } from "@/lib/format";
+import { nabavnaStavke, ucitajNabavne } from "@/lib/nabavna";
 import { iskoristiKod, izracunajPopust, provjeriKod } from "@/lib/promo";
 import { provjeriPrijatelja } from "@/lib/preporuke";
 import type {
@@ -201,6 +202,19 @@ export async function POST(request: Request) {
   const napomenaZaBazu =
     [popustNapomena, payload.kupac.napomena].filter(Boolean).join(" ") || undefined;
 
+  // Nabavna u trenutku kupovine (src/lib/nabavna.ts) — za zaradu u /admin/narudzbe/. Vrijednost od
+  // klijenta se uvijek pregazi. Greška pri čitanju nabavnih NE smije srušiti narudžbu.
+  let mapaNabavnih: Awaited<ReturnType<typeof ucitajNabavne>> | null = null;
+  try {
+    mapaNabavnih = await ucitajNabavne();
+  } catch (e) {
+    console.error("Nabavne cijene nisu učitane:", e);
+  }
+  const stavkeZaBazu: NarudzbaStavka[] = payload.stavke.map((s) => ({
+    ...s,
+    nabavnaPoKomadu: mapaNabavnih ? nabavnaStavke(s.slug, s.dimenzija, mapaNabavnih) : null,
+  }));
+
   await prisma.narudzba.create({
     data: {
       brojNarudzbe,
@@ -212,7 +226,7 @@ export async function POST(request: Request) {
       postanskiBroj: payload.kupac.postanskiBroj,
       napomena: napomenaZaBazu,
       nacinPlacanja: payload.nacinPlacanja,
-      stavke: payload.stavke,
+      stavke: stavkeZaBazu,
       ukupnaCijena: ukupnaCijenaSaDostavom,
       cijenaDostave,
     },

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { prisma } from "@/lib/prisma";
-import { getAllProducts } from "@/lib/products";
+import { redoviZalihe } from "@/lib/zaliha";
 
 import { AdminNav } from "../admin-nav";
 import { OdjaviSeDugme } from "../narudzbe/odjavi-se-dugme";
@@ -10,7 +10,8 @@ import { azurirajZalihu } from "./actions";
 export const dynamic = "force-dynamic";
 
 export default async function AdminZalihaPage() {
-  const proizvodi = getAllProducts();
+  // Artikli s veličinama (jastuk Medico) imaju red po veličini, ključ `slug::veličina`.
+  const proizvodi = redoviZalihe();
   const redovi = await prisma.zaliha.findMany();
   const kolicinaPoSlugu = new Map(redovi.map((r) => [r.slug, r.kolicina]));
 
@@ -36,10 +37,10 @@ export default async function AdminZalihaPage() {
             jedno pored drugog bez odsijecanja. */}
         <div className="mt-6 flex flex-col gap-3 md:hidden">
           {proizvodi.map((proizvod) => {
-            const trenutno = kolicinaPoSlugu.get(proizvod.slug) ?? 0;
-            const jeBundle = Boolean(proizvod.komponente && proizvod.komponente.length > 0);
+            const trenutno = kolicinaPoSlugu.get(proizvod.kljuc) ?? 0;
+            const jeBundle = proizvod.jeBundle;
             return (
-              <div key={proizvod.slug} className="rounded-xl bg-card p-4 ring-1 ring-border">
+              <div key={proizvod.kljuc} className="rounded-xl bg-card p-4 ring-1 ring-border">
                 <p className="text-foreground">{proizvod.naziv}</p>
                 {jeBundle && (
                   <p className="mt-0.5 text-xs text-muted-foreground">
@@ -55,7 +56,7 @@ export default async function AdminZalihaPage() {
                   </span>
                 </p>
                 <form action={azurirajZalihu} className="mt-3 flex items-center gap-2">
-                  <input type="hidden" name="slug" value={proizvod.slug} />
+                  <input type="hidden" name="slug" value={proizvod.kljuc} />
                   <Input
                     type="number"
                     name="kolicina"
@@ -85,10 +86,10 @@ export default async function AdminZalihaPage() {
             </thead>
             <tbody>
               {proizvodi.map((proizvod) => {
-                const trenutno = kolicinaPoSlugu.get(proizvod.slug) ?? 0;
-                const jeBundle = Boolean(proizvod.komponente && proizvod.komponente.length > 0);
+                const trenutno = kolicinaPoSlugu.get(proizvod.kljuc) ?? 0;
+                const jeBundle = proizvod.jeBundle;
                 return (
-                  <tr key={proizvod.slug} className="border-b border-border last:border-0">
+                  <tr key={proizvod.kljuc} className="border-b border-border last:border-0">
                     <td className="px-4 py-3 text-foreground">
                       {proizvod.naziv}
                       {jeBundle && (
@@ -106,7 +107,7 @@ export default async function AdminZalihaPage() {
                     </td>
                     <td className="px-4 py-3">
                       <form action={azurirajZalihu} className="flex items-center gap-2">
-                        <input type="hidden" name="slug" value={proizvod.slug} />
+                        <input type="hidden" name="slug" value={proizvod.kljuc} />
                         <Input
                           type="number"
                           name="kolicina"

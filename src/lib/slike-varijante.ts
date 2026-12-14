@@ -152,6 +152,59 @@ export const VARIJANTE: Record<string, { sirine: number[]; original: number }> =
     ],
     "original": 1600
   },
+  "/images/products/jastuk-exclusive-1-krevet.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jastuk-exclusive-2-klupa.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jastuk-exclusive-3-jastucnica.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jastuk-exclusive-4-ruka.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jastuk-medico-1-krevet.webp": {
+    "sirine": [
+      480,
+      800
+    ],
+    "original": 1024
+  },
+  "/images/products/jastuk-medico-2-klupa.webp": {
+    "sirine": [
+      480,
+      800
+    ],
+    "original": 1024
+  },
+  "/images/products/jastuk-medico-3-ruka.webp": {
+    "sirine": [
+      480,
+      800
+    ],
+    "original": 1024
+  },
   "/images/products/peskir-detalj.webp": {
     "sirine": [
       480,

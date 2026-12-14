@@ -130,9 +130,12 @@ export function izracunajRobots(params: ShopParams): { index: boolean; follow: b
 /** Izvodi "vrstu" proizvoda iz `kategorije` polja (products.ts) — koristi se za filter i za
  * grupisanje u SEO tabeli. Redoslijed provjera je namjeran: "damast"/"bracna" su pod-kategorije
  * posteljine, pa padaju u "posteljina" granu preko `return` na kraju. */
-export function vrstaProizvoda(p: Proizvod): "posteljina" | "peskiri" | "carsafi" {
+export function vrstaProizvoda(
+  p: Proizvod
+): "posteljina" | "peskiri" | "carsafi" | "jastuci-i-jorgani" {
   if (p.kategorije.includes("peskiri")) return "peskiri";
   if (p.kategorije.includes("carsafi")) return "carsafi";
+  if (p.kategorije.includes("jastuci-i-jorgani")) return "jastuci-i-jorgani";
   return "posteljina";
 }
 
@@ -144,6 +147,9 @@ export function vrstaProizvoda(p: Proizvod): "posteljina" | "peskiri" | "carsafi
 export const VRSTA_OPCIJE: { value: string; label: string }[] = [
   { value: "peskiri", label: "Peškiri" },
   { value: "carsafi", label: "Čaršafi" },
+  // 14.12.2026: jastuk Medico prvi artikal. Za sada filter `/shop/?vrsta=jastuci-i-jorgani`
+  // (1 filter = index, canonical /shop/); vlastita stranica kad budu 4+ artikla (§12).
+  { value: "jastuci-i-jorgani", label: "Jastuci i jorgani" },
 ];
 
 // Cijena kao opisni raspon (bucket) umjesto slobodnog min/max unosa — jednostavnije za URL i
