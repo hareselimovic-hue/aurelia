@@ -130,6 +130,22 @@ function generisiSlike(
   return slike;
 }
 
+/**
+ * Slike za "puni set" proizvode (korisnik, 15.12.2026: "iste slike na svim punim setovima") —
+ * isti raspored za sva 4 seta: set na krevetu s peškirima, posteljina na krevetu, detalj
+ * posteljine, (dodatni komad seta, npr. čaršaf na gumu), veliki peškiri, mali peškiri, stopa.
+ */
+function slikeSeta(glavna: string, posteljina: string[], dodatno: string[] = []): string[] {
+  return [
+    glavna,
+    ...posteljina,
+    ...dodatno,
+    "/images/products/peskiri-veliki.webp",
+    "/images/products/peskiri-mali-85x45.webp",
+    "/images/products/stopa-za-noge-1.webp",
+  ];
+}
+
 export const PROIZVODI: Proizvod[] = [
   {
     slug: "posteljina-od-damasta-uska-linija",
@@ -373,10 +389,10 @@ export const PROIZVODI: Proizvod[] = [
       ["posteljina", "damast", "set"],
       BOJA_PRIVREMENA,
       "140x200 cm",
-      [
-        "/images/products/single-peskiri-na-krevetu.webp",
+      slikeSeta("/images/products/single-peskiri-na-krevetu.webp", [
         "/images/products/single-1-hotel.webp",
-      ]
+        "/images/products/single-3-detalj.webp",
+      ])
     ),
     naStanju: true,
     kategorije: ["posteljina", "damast", "set"],
@@ -429,10 +445,11 @@ export const PROIZVODI: Proizvod[] = [
       ["posteljina", "damast", "set", "bracna"],
       BOJA_PRIVREMENA,
       "200x200 cm",
-      [
+      slikeSeta(
         "/images/products/bracni-peskiri-na-krevetu.webp",
-        "/images/products/bracna-1-hotel.webp",
-      ]
+        ["/images/products/bracna-1-hotel.webp", "/images/products/bracna-3-detalj.webp"],
+        ["/images/products/carsaf-na-gumu.webp"]
+      )
     ),
     naStanju: true,
     kategorije: ["posteljina", "damast", "set", "bracna"],
@@ -484,14 +501,11 @@ export const PROIZVODI: Proizvod[] = [
       ["posteljina", "damast", "set"],
       "Bijela",
       "90x200 cm",
-      [
-        // 15.12.2026 (korisnik): glavna slika — dva Single kreveta s peškirima.
-        "/images/products/puni-set-glat-single-peskiri.webp",
+      // 15.12.2026 (korisnik): glavna slika — dva Single kreveta s peškirima.
+      slikeSeta("/images/products/puni-set-glat-single-peskiri.webp", [
         "/images/products/glat-single-1-hotel.webp",
-        "/images/products/peskiri-veliki.webp",
-        "/images/products/glat-single-2-stol.webp",
         "/images/products/glat-single-5-detalj.webp",
-      ]
+      ])
     ),
     naStanju: true,
     kategorije: ["posteljina", "damast", "set"],
@@ -543,14 +557,11 @@ export const PROIZVODI: Proizvod[] = [
       ["posteljina", "damast", "set", "bracna"],
       "Bijela",
       "160x200 cm",
-      [
-        // 15.12.2026 (korisnik): glavna slika — bračni krevet s peškirima.
-        "/images/products/puni-set-glat-bracni-peskiri.webp",
+      // 15.12.2026 (korisnik): glavna slika — bračni krevet s peškirima.
+      slikeSeta("/images/products/puni-set-glat-bracni-peskiri.webp", [
         "/images/products/glat-bracna-1-hotel.webp",
-        "/images/products/peskiri-veliki.webp",
-        "/images/products/glat-bracna-2-stol.webp",
         "/images/products/glat-bracna-5-odozgo.webp",
-      ]
+      ])
     ),
     naStanju: true,
     kategorije: ["posteljina", "damast", "set", "bracna"],

@@ -3,8 +3,9 @@
 // Galerija proizvodne stranice (src/app/shop/[slug]/page.tsx).
 // - Mobitel (13.12.2026, korisnik): jedna kvadratna slika koja se lista prstom (scroll-snap) + red
 //   sličica ispod + brojač "1 / 6". Kvadrat (ne 3:4) da naslov i cijena stanu na prvi ekran.
-// - Desktop (md+): ista mreža kao prije (prva slika preko cijele širine, ostale 2 u redu).
-//   Isti <img> elementi služe za oba prikaza (samo CSS), da se slike ne učitavaju duplo.
+// - Desktop (15.12.2026, korisnik: "galerija preko desktopa ružna"): isti prikaz kao mobitel —
+//   jedna kvadratna slika + strelice + brojač + red sličica, a galerija ostaje vidljiva (sticky)
+//   dok se skrola opis desno. Ranije: mreža svih slika (3:4) jedna ispod druge, predugačka.
 // - Klik na sliku otvara prikaz preko cijelog ekrana (07.11.2026): strelice/tastatura (← →, Esc)
 //   i swipe. Placeholder slike se ne otvaraju — nema šta uvećati.
 
@@ -67,30 +68,21 @@ export function Galerija({ slike }: { slike: Slika[] }) {
   };
 
   return (
-    <div className="min-w-0">
-      <div className="relative">
+    <div className="min-w-0 md:sticky md:top-24 md:self-start">
+      <div className="group/galerija relative">
         <div
           ref={traka}
           onScroll={naSkrol}
           className={cn(
             "flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-lg",
             "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-            "md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:rounded-none md:snap-none",
           )}
         >
           {slike.map((slika, i) => {
-            // Desktop mreža: prva slika preko cijele širine; kod parnog broja i zadnja, da u
-            // mreži od 2 kolone ne ostane prazno polje.
-            const siroka =
-              i === 0 || (slike.length % 2 === 0 && i === slike.length - 1);
             return (
               <div
                 key={`${slika.url}-${i}`}
-                className={cn(
-                  "relative aspect-square w-full shrink-0 snap-center snap-always overflow-hidden bg-muted",
-                  "md:aspect-[3/4] md:w-auto md:rounded-lg",
-                  siroka && "md:col-span-2",
-                )}
+                className="relative aspect-square w-full shrink-0 snap-center snap-always overflow-hidden bg-muted"
               >
                 {slika.url === PLACEHOLDER_IMAGE ? (
                   <PlaceholderImage alt={slika.alt} />
@@ -105,16 +97,12 @@ export function Galerija({ slike }: { slike: Slika[] }) {
                     <img
                       src={slika.url}
                       srcSet={srcSetZa(slika.url)}
-                      sizes={
-                        siroka
-                          ? "(min-width: 768px) 50vw, 100vw"
-                          : "(min-width: 768px) 25vw, 100vw"
-                      }
+                      sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, 100vw"
                       alt={slika.alt}
                       loading={i === 0 ? undefined : "lazy"}
                       fetchPriority={i === 0 ? "high" : undefined}
                       draggable={false}
-                      className="h-full w-full object-cover transition-transform duration-300 md:hover:scale-[1.02]"
+                      className="h-full w-full object-cover"
                     />
                   </button>
                 )}
@@ -125,19 +113,41 @@ export function Galerija({ slike }: { slike: Slika[] }) {
 
         {slike.length > 1 && (
           <span
-            className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-foreground/75 px-2.5 py-1 text-xs font-semibold tabular-nums text-background md:hidden"
+            className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-foreground/75 px-2.5 py-1 text-xs font-semibold tabular-nums text-background"
             aria-live="polite"
           >
             {aktivna + 1} / {slike.length}
           </span>
         )}
+
+        {/* Strelice — desktop (mišem se ne može "povući" slika kao prstom). */}
+        {slike.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => idiNa((aktivna - 1 + slike.length) % slike.length)}
+              className="absolute top-1/2 left-3 hidden -translate-y-1/2 rounded-full bg-background/85 p-2 text-foreground shadow-sm transition-opacity hover:bg-background md:flex md:opacity-0 md:group-hover/galerija:opacity-100 md:focus-visible:opacity-100"
+              aria-label="Prethodna slika"
+            >
+              <ChevronLeftIcon className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => idiNa((aktivna + 1) % slike.length)}
+              className="absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-full bg-background/85 p-2 text-foreground shadow-sm transition-opacity hover:bg-background md:flex md:opacity-0 md:group-hover/galerija:opacity-100 md:focus-visible:opacity-100"
+              aria-label="Sljedeća slika"
+            >
+              <ChevronRightIcon className="size-5" />
+            </button>
+          </>
+        )}
       </div>
 
-      {/* Sličice — samo mobitel. loading="lazy" + display:none na desktopu = desktop ih ne skida. */}
+      {/* Sličice — mobitel i desktop. */}
       {slike.length > 1 && (
         <div
           ref={slicice}
-          className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+          className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-3"
           aria-label="Slike proizvoda"
         >
           {slike.map((slika, i) => (
@@ -148,7 +158,7 @@ export function Galerija({ slike }: { slike: Slika[] }) {
               aria-label={`Slika ${i + 1} od ${slike.length}`}
               aria-current={i === aktivna ? "true" : undefined}
               className={cn(
-                "relative aspect-square w-16 shrink-0 overflow-hidden rounded-md border-2 bg-muted transition-[border-color,opacity]",
+                "relative aspect-square w-16 shrink-0 overflow-hidden rounded-md border-2 bg-muted transition-[border-color,opacity] md:w-20 md:hover:opacity-100",
                 i === aktivna
                   ? "border-foreground"
                   : "border-transparent opacity-70",
@@ -161,7 +171,7 @@ export function Galerija({ slike }: { slike: Slika[] }) {
                 <img
                   src={slika.url}
                   srcSet={srcSetZa(slika.url)}
-                  sizes="64px"
+                  sizes="80px"
                   alt=""
                   loading="lazy"
                   draggable={false}
