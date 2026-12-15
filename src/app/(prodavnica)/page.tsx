@@ -62,6 +62,14 @@ const KUPUJ_PO_VRSTI = [
     alt: "Čaršafi i čaršafi na gumu",
     slika: "/images/products/carsaf-na-gumu.webp",
   },
+  // 15.12.2026 (korisnik): jastuci Medico i Exclusive. Filter dok ne stignu jorgani (4+ artikla →
+  // vlastita stranica /shop/jastuci-i-jorgani/, tada i naziv "Jastuci i jorgani").
+  {
+    naziv: "Jastuci",
+    href: "/shop/?vrsta=jastuci-i-jorgani",
+    alt: "Bijeli prošiveni jastuk na krevetu",
+    slika: "/images/products/jastuk-exclusive-1-krevet.webp",
+  },
 ] as const;
 
 // 05 — Naša posteljina po grupama (korisnik, 14.12.2026): na mobitelu je 16 kartica jedna ispod
@@ -325,7 +333,7 @@ export default function Home() {
       {/* 04 — Kupuj po vrsti: kartice na stvarne kategorije, anchor tekst = keyword fraza. */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <h2>Kupuj po vrsti</h2>
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-6">
           {KUPUJ_PO_VRSTI.map((stavka) => (
             <Link
               key={stavka.href}
@@ -337,7 +345,7 @@ export default function Home() {
                 <img
                   src={stavka.slika}
                   srcSet={srcSetZa(stavka.slika)}
-                  sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 100vw"
+                  sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw"
                   alt={stavka.alt}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
