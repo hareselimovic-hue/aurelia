@@ -485,6 +485,8 @@ export const PROIZVODI: Proizvod[] = [
       "Bijela",
       "90x200 cm",
       [
+        // 15.12.2026 (korisnik): glavna slika — dva Single kreveta s peškirima.
+        "/images/products/puni-set-glat-single-peskiri.webp",
         "/images/products/glat-single-1-hotel.webp",
         "/images/products/peskiri-veliki.webp",
         "/images/products/glat-single-2-stol.webp",
@@ -542,6 +544,8 @@ export const PROIZVODI: Proizvod[] = [
       "Bijela",
       "160x200 cm",
       [
+        // 15.12.2026 (korisnik): glavna slika — bračni krevet s peškirima.
+        "/images/products/puni-set-glat-bracni-peskiri.webp",
         "/images/products/glat-bracna-1-hotel.webp",
         "/images/products/peskiri-veliki.webp",
         "/images/products/glat-bracna-2-stol.webp",

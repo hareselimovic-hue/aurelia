@@ -253,6 +253,22 @@ export const VARIJANTE: Record<string, { sirine: number[]; original: number }> =
     ],
     "original": 1600
   },
+  "/images/products/puni-set-glat-bracni-peskiri.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/puni-set-glat-single-peskiri.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
   "/images/products/single-1-hotel.webp": {
     "sirine": [
       480,
