@@ -15,5 +15,7 @@ export const OG_PROIZVODI: ReadonlySet<string> = new Set([
   "carsaf-220x240",
   "carsaf-na-gumu-bracni-220x240",
   "jastuk-medico",
-  "jastuk-exclusive"
+  "jastuk-exclusive",
+  "jorgan-light-100g",
+  "jorgan-standard-200g"
 ]);

@@ -26,6 +26,11 @@ const POCETNE: Record<string, number> = {
   // Jastuk Exclusive (14.12.2026): 8,40 / 10,80 bez PDV-a + 17% PDV.
   [kljucOpcije("jastuk-exclusive", "50×70 cm")]: 9.83,
   [kljucOpcije("jastuk-exclusive", "60×80 cm")]: 12.64,
+  // Jorgani (15.12.2026): cijena dobavljača + 17% PDV.
+  [kljucOpcije("jorgan-light-100g", "140×200 cm")]: 19.11,
+  [kljucOpcije("jorgan-light-100g", "200×200 cm")]: 26.68,
+  [kljucOpcije("jorgan-standard-200g", "140×200 cm")]: 21.42,
+  [kljucOpcije("jorgan-standard-200g", "200×200 cm")]: 31.37,
   // Izbačen iz kataloga, ali postoji u starim narudžbama (Word: čaršaf 240×260 = 19 KM).
   "carsaf-240x260": 19,
 };

@@ -205,6 +205,70 @@ export const VARIJANTE: Record<string, { sirine: number[]; original: number }> =
     ],
     "original": 1024
   },
+  "/images/products/jorgan-light-1-bracni.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jorgan-light-2-single.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jorgan-light-3-slozen.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jorgan-light-4-ruka.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jorgan-standard-1-bracni.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jorgan-standard-2-single.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jorgan-standard-3-slozen.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/jorgan-standard-4-ruka.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
   "/images/products/peskir-detalj.webp": {
     "sirine": [
       480,

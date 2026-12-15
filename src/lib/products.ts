@@ -795,6 +795,80 @@ export const PROIZVODI: Proizvod[] = [
     naStanju: true,
     kategorije: ["jastuci-i-jorgani", "jastuci"],
   },
+  {
+    slug: "jorgan-light-100g",
+    // Novi proizvod (korisnik, 15.12.2026): dobavljač "Štep prekrivač Light 100g". Nabavna (cijena
+    // dobavljača + PDV 17%): 140×200 16,33 → 19,11 KM; 200×200 22,80 → 26,68 KM. 200×240 nema
+    // nabavne pa nije u ponudi. Prodajna potvrđena 15.12.2026 (nabavna + ~30%, ,90; Odiseja maloprodaja
+    // 200×200 35,90).
+    naziv: "Jorgan Light 100 g — ljetni",
+    cijena: 24.9,
+    opcijeSuVelicine: true,
+    opcije: [
+      { naziv: "140×200 cm", cijena: 24.9 },
+      { naziv: "200×200 cm", cijena: 34.9 },
+    ],
+    materijal: "mikrofiber",
+    dimenzije: ["140x200 cm", "200x200 cm"],
+    boja: "Bijela",
+    opisKratki:
+      "Lagani prošiveni jorgan od mikrofibera s 100 g punjenja od silikoniziranih poliesterskih vlakana — za ljeto i toplije sobe. Dvije veličine: 140×200 cm za Single i 200×200 cm za bračni krevet, iste mjere kao naši Sliferi.",
+    metaOpis:
+      "Lagani ljetni jorgan Light 100 g od mikrofibera, valovito prošiven. Veličine 140×200 i 200×200 cm, za naše Slifere. Dostava po cijeloj BiH.",
+    opisDugi:
+      "Jorgan Light je najtanji jorgan u našoj ponudi, napravljen za noći kad je debeli jorgan previše: ljeto, stanovi s dobrim grijanjem i sobe okrenute jugu. Sa 100 g punjenja od silikoniziranih poliesterskih vlakana grije taman toliko da se pod njim ne preznojava, a lagan je i lako se presavije i spremi.\n\nNavlaka je od mekanog mikrofibera, prošivena u široke valove. Prošivanje drži punjenje ravnomjerno raspoređenim, pa jorgan ostaje ravan i nakon pranja, a rub je završen paspulom.\n\nVeličine su usklađene s našom posteljinom. Jorgan 140×200 cm ide u Slifer 140×200 cm iz Single setova, a jorgan 200×200 cm u Slifer 200×200 cm iz bračnih setova, pa jorgan i navlaka mogu stići u istoj narudžbi.\n\nZa apartmane i sobe za izdavanje Light je praktičan izbor za ljetnu sezonu: brzo se pere, brzo suši i zauzima malo mjesta u ormaru. Za hladnije mjesece ili hladnije sobe pogledajte deblji Jorgan Standard 200 g.",
+    specifikacije: [
+      { kljuc: "Navlaka", vrijednost: "Mikrofiber, valovito prošivanje, rub s paspulom" },
+      { kljuc: "Punjenje", vrijednost: "Silikonizirana poliesterska vlakna, 100 g" },
+      { kljuc: "Toplina", vrijednost: "Ljetni (lagani)" },
+      { kljuc: "Pranje", vrijednost: "Mašinski do 40 °C, nježni program, bez omekšivača" },
+    ],
+    slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jorgani"], "Bijela", "200x200 cm", [
+      "/images/products/jorgan-light-1-bracni.webp",
+      "/images/products/jorgan-light-2-single.webp",
+      "/images/products/jorgan-light-3-slozen.webp",
+      "/images/products/jorgan-light-4-ruka.webp",
+    ]),
+    naStanju: true,
+    kategorije: ["jastuci-i-jorgani", "jorgani"],
+  },
+  {
+    slug: "jorgan-standard-200g",
+    // Novi proizvod (korisnik, 15.12.2026): dobavljač "Štep jorgan Standard 200g". Nabavna (cijena
+    // dobavljača + PDV 17%): 140×200 18,31 → 21,42 KM; 200×200 26,81 → 31,37 KM. 200×240 nema
+    // nabavne pa nije u ponudi. Prodajna potvrđena 15.12.2026 (nabavna + ~30%, ,90; Odiseja maloprodaja
+    // 28,90 / 41,90).
+    naziv: "Jorgan Standard 200 g — cjelogodišnji",
+    cijena: 27.9,
+    opcijeSuVelicine: true,
+    opcije: [
+      { naziv: "140×200 cm", cijena: 27.9 },
+      { naziv: "200×200 cm", cijena: 39.9 },
+    ],
+    materijal: "mikrofiber",
+    dimenzije: ["140x200 cm", "200x200 cm"],
+    boja: "Bijela",
+    opisKratki:
+      "Puniji prošiveni jorgan od mikrofibera s 200 g punjenja od silikoniziranih poliesterskih vlakana — topao za jesen i zimu, a dovoljno prozračan za cijelu godinu. Veličine 140×200 i 200×200 cm, iste mjere kao naši Sliferi.",
+    metaOpis:
+      "Cjelogodišnji jorgan Standard 200 g od mikrofibera, mekan i pun. Veličine 140×200 i 200×200 cm, za naše Slifere. Dostava po cijeloj BiH.",
+    opisDugi:
+      "Jorgan Standard je jorgan za cijelu godinu. Sa 200 g punjenja od silikoniziranih poliesterskih vlakana dvostruko je puniji od ljetnog modela Light: grije kroz jesen i zimu, a vlakna propuštaju zrak pa se ni u proljeće pod njim nije vruće.\n\nNavlaka je od mekanog mikrofibera, prošivena u velike, meke valove. Između šavova punjenje se lijepo napuše, pa jorgan izgleda bogato i pun na krevetu, a prošivanje sprječava da se vlakna skupe u jedan kraj. Rub je završen paspulom.\n\nVeličine prate našu posteljinu: jorgan 140×200 cm ulazi u Slifer 140×200 cm iz Single setova, a 200×200 cm u Slifer 200×200 cm iz bračnih setova. Jorgan i Slifer zato možete naručiti zajedno i biti sigurni da odgovaraju jedan drugom.\n\nZa apartmane je Standard najsigurniji izbor kad ne znate kakve goste očekujete i u kojem dijelu godine: jedan jorgan pokriva većinu sezone, a mikrofiber se lako pere i brzo suši između dva gosta.",
+    specifikacije: [
+      { kljuc: "Navlaka", vrijednost: "Mikrofiber, valovito prošivanje, rub s paspulom" },
+      { kljuc: "Punjenje", vrijednost: "Silikonizirana poliesterska vlakna, 200 g" },
+      { kljuc: "Toplina", vrijednost: "Cjelogodišnji" },
+      { kljuc: "Pranje", vrijednost: "Mašinski do 40 °C, nježni program, bez omekšivača" },
+    ],
+    slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jorgani"], "Bijela", "200x200 cm", [
+      "/images/products/jorgan-standard-1-bracni.webp",
+      "/images/products/jorgan-standard-2-single.webp",
+      "/images/products/jorgan-standard-3-slozen.webp",
+      "/images/products/jorgan-standard-4-ruka.webp",
+    ]),
+    naStanju: true,
+    kategorije: ["jastuci-i-jorgani", "jorgani"],
+  },
 ];
 
 export function getAllProducts(): Proizvod[] {

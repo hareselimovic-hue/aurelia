@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "shop",
     "shop/peskiri",
     "shop/carsafi",
+    "shop/jastuci-i-jorgani",
     "o-nama",
     "kontakt",
     "dostava-i-placanje",

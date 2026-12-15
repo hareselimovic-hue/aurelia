@@ -147,8 +147,7 @@ export function vrstaProizvoda(
 export const VRSTA_OPCIJE: { value: string; label: string }[] = [
   { value: "peskiri", label: "Peškiri" },
   { value: "carsafi", label: "Čaršafi" },
-  // 14.12.2026: jastuk Medico prvi artikal. Za sada filter `/shop/?vrsta=jastuci-i-jorgani`
-  // (1 filter = index, canonical /shop/); vlastita stranica kad budu 4+ artikla (§12).
+  // 15.12.2026: 2 jastuka + 2 jorgana → vlastita stranica /shop/jastuci-i-jorgani/ (filters.tsx).
   { value: "jastuci-i-jorgani", label: "Jastuci i jorgani" },
 ];
 

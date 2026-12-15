@@ -36,6 +36,7 @@ const SHOP_REDIREKCIJE: Record<string, string> = {
   posteljina: "/shop/",
   peskiri: "/shop/peskiri/",
   carsafi: "/shop/carsafi/",
+  "jastuci-i-jorgani": "/shop/jastuci-i-jorgani/",
 };
 
 // Preimenovani slugovi proizvoda (06.11.2026: damast glat usklađen s formatom prugastog damasta,

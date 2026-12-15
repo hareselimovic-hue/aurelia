@@ -62,11 +62,10 @@ const KUPUJ_PO_VRSTI = [
     alt: "Čaršafi i čaršafi na gumu",
     slika: "/images/products/carsaf-na-gumu.webp",
   },
-  // 15.12.2026 (korisnik): jastuci Medico i Exclusive. Filter dok ne stignu jorgani (4+ artikla →
-  // vlastita stranica /shop/jastuci-i-jorgani/, tada i naziv "Jastuci i jorgani").
+  // 15.12.2026 (korisnik): jastuci Medico i Exclusive + jorgani Light i Standard.
   {
-    naziv: "Jastuci",
-    href: "/shop/?vrsta=jastuci-i-jorgani",
+    naziv: "Jastuci i jorgani",
+    href: "/shop/jastuci-i-jorgani/",
     alt: "Bijeli prošiveni jastuk na krevetu",
     slika: "/images/products/jastuk-exclusive-1-krevet.webp",
   },
@@ -81,8 +80,8 @@ const GRUPE_PROIZVODA: { naziv: string; href?: string; uGrupi: (p: Proizvod) => 
   { naziv: "Setovi za cijeli krevet", uGrupi: (p) => Boolean(p.bedz) },
   { naziv: "Posteljina", href: "/shop/", uGrupi: (p) => vrstaProizvoda(p) === "posteljina" },
   {
-    naziv: "Jastuci",
-    href: "/shop/?vrsta=jastuci-i-jorgani",
+    naziv: "Jastuci i jorgani",
+    href: "/shop/jastuci-i-jorgani/",
     uGrupi: (p) => vrstaProizvoda(p) === "jastuci-i-jorgani",
   },
   { naziv: "Peškiri", href: "/shop/peskiri/", uGrupi: (p) => vrstaProizvoda(p) === "peskiri" },

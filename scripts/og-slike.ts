@@ -26,6 +26,7 @@ export const KATEGORIJE: Record<string, string> = {
   shop: "/images/products/bracna-1-hotel.webp",
   peskiri: "/images/products/peskiri-veliki.webp",
   carsafi: "/images/products/carsaf-1.webp",
+  "jastuci-i-jorgani": "/images/products/jorgan-standard-1-bracni.webp",
 };
 
 async function napravi(izvor: string, izlaz: string) {

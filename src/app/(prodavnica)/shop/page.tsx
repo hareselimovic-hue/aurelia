@@ -44,7 +44,7 @@ const TABELA_DIMENZIJA: { dimenzija: string; vrsta: string; odgovaraZa: string }
   { dimenzija: "140×70 cm", vrsta: "Peškir (za tijelo)", odgovaraZa: "Kupatilo, poslije tuširanja" },
   {
     dimenzija: "140×200 cm",
-    vrsta: "Posteljina (Slifer, uska linija)",
+    vrsta: "Posteljina (Slifer, uska linija) / jorgan",
     odgovaraZa: "Single krevet",
   },
   {
@@ -54,7 +54,7 @@ const TABELA_DIMENZIJA: { dimenzija: string; vrsta: string; odgovaraZa: string }
   },
   {
     dimenzija: "200×200 cm",
-    vrsta: "Posteljina (Slifer, bračna linija)",
+    vrsta: "Posteljina (Slifer, bračna linija) / jorgan",
     odgovaraZa: "Bračni krevet",
   },
   {
@@ -168,10 +168,10 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           </Link>{" "}
           od 100% pamuka te{" "}
           <Link
-            href="/shop/?vrsta=jastuci-i-jorgani"
+            href="/shop/jastuci-i-jorgani/"
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
-            jastuci
+            jastuci i jorgani
           </Link>
           , za kompletno opremanje kreveta i kupatila.
         </p>

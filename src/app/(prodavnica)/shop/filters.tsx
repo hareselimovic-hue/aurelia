@@ -51,6 +51,7 @@ function pillKlasa(aktivno: boolean): string {
 function vrstaHref(opcijaValue: string, jeAktivno: boolean, current: ShopParams): string {
   if (opcijaValue === "peskiri") return "/shop/peskiri/";
   if (opcijaValue === "carsafi") return "/shop/carsafi/";
+  if (opcijaValue === "jastuci-i-jorgani") return "/shop/jastuci-i-jorgani/";
   return hrefSaIzmjenom(current, "vrsta", jeAktivno ? undefined : opcijaValue);
 }
 
