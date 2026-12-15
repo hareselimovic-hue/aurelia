@@ -24,7 +24,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
-import { getAllProducts } from "@/lib/products";
+import { getAllProducts, type Proizvod } from "@/lib/products";
+import { vrstaProizvoda } from "./shop/shop-filters";
 import { srcSetZa } from "@/lib/slike";
 import { metaStranice } from "@/lib/seo";
 
@@ -62,6 +63,35 @@ const KUPUJ_PO_VRSTI = [
     slika: "/images/products/carsaf-na-gumu.webp",
   },
 ] as const;
+
+// 05 — Naša posteljina po grupama (korisnik, 14.12.2026): na mobitelu je 16 kartica jedna ispod
+// druge bilo predugo za skrolanje, pa je svaka grupa red koji se povlači u stranu (CSS scroll-snap,
+// bez JS-a). Svi proizvodi i dalje su u HTML-u (§4-05). Na desktopu je svaka grupa grid od 4 kolone.
+// Setovi prvi (korisnički feedback 23.08.2026 — najbolja ponuda za apartmane). Proizvod koji ne
+// upada ni u jednu grupu ide u "Ostalo", da novi artikal nikad ne nestane s početne.
+const GRUPE_PROIZVODA: { naziv: string; href?: string; uGrupi: (p: Proizvod) => boolean }[] = [
+  { naziv: "Setovi za cijeli krevet", uGrupi: (p) => Boolean(p.bedz) },
+  { naziv: "Posteljina", href: "/shop/", uGrupi: (p) => vrstaProizvoda(p) === "posteljina" },
+  {
+    naziv: "Jastuci",
+    href: "/shop/?vrsta=jastuci-i-jorgani",
+    uGrupi: (p) => vrstaProizvoda(p) === "jastuci-i-jorgani",
+  },
+  { naziv: "Peškiri", href: "/shop/peskiri/", uGrupi: (p) => vrstaProizvoda(p) === "peskiri" },
+  { naziv: "Čaršafi", href: "/shop/carsafi/", uGrupi: (p) => vrstaProizvoda(p) === "carsafi" },
+];
+
+function grupisiProizvode(proizvodi: Proizvod[]) {
+  const iskoristeni = new Set<string>();
+  const grupe = GRUPE_PROIZVODA.map((g) => {
+    const clanovi = proizvodi.filter((p) => !iskoristeni.has(p.slug) && g.uGrupi(p));
+    clanovi.forEach((p) => iskoristeni.add(p.slug));
+    return { naziv: g.naziv, href: g.href, proizvodi: clanovi };
+  });
+  const ostalo = proizvodi.filter((p) => !iskoristeni.has(p.slug));
+  if (ostalo.length > 0) grupe.push({ naziv: "Ostalo", href: "/shop/", proizvodi: ostalo });
+  return grupe.filter((g) => g.proizvodi.length > 0);
+}
 
 // 08 — FAQ: teme tačno iz CLAUDE_aurelia.md §4-08. Pitanja su stvarna, odgovori su TODO placeholder
 // (copy čeka aurelia-copywriter) — vidi napomenu na aurelia-frontend agentu "Kad tekst nedostaje".
@@ -327,17 +357,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 — Svih 8 proizvoda (faza 1 ima 8/15, vidi napomenu na vrhu src/lib/products.ts) — svi
-          renderovani direktno u HTML-u, bez "učitaj još" i bez client-fetcha. Grid grid-cols-1
-          md:grid-cols-4 je namjerno odstupanje od CLAUDE_aurelia.md, vidi komentar na vrhu ovog
-          fajla i u kartica-proizvoda.tsx. Svih 8 slika bez lazy-load (prioritet=true). */}
+      {/* 05 — Svi proizvodi, po grupama (vidi GRUPE_PROIZVODA) — svi renderovani direktno u
+          HTML-u, bez "učitaj još" i bez client-fetcha. Mobitel: red po grupi koji se povlači u
+          stranu (kartica 66% širine, vidi se dio sljedeće); desktop: grid od 4 kolone po grupi. */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <h2>Naša posteljina</h2>
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-4 md:gap-8">
-          {proizvodi.map((proizvod) => (
-            // Bez prioritet (brzina 03.12.2026): grid je ispod hero sekcije (70–80vh), pa se
-            // slike učitavaju tek pri skrolanju i ne bore se s hero slikom (LCP).
-            <KarticaProizvoda key={proizvod.slug} proizvod={proizvod} />
+        <div className="mt-8 space-y-10 md:space-y-14">
+          {grupisiProizvode(proizvodi).map((grupa) => (
+            <div key={grupa.naziv}>
+              <div className="mb-4 flex items-baseline justify-between gap-4">
+                <h3>{grupa.naziv}</h3>
+                {grupa.href && (
+                  <Link
+                    href={grupa.href}
+                    className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    Pogledaj sve
+                    <ArrowRight
+                      className="size-4 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                )}
+              </div>
+              <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-4 md:gap-8 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+                {grupa.proizvodi.map((proizvod) => (
+                  // Bez prioritet (brzina 03.12.2026): grid je ispod hero sekcije (70–80vh), pa se
+                  // slike učitavaju tek pri skrolanju i ne bore se s hero slikom (LCP).
+                  <div
+                    key={proizvod.slug}
+                    className="w-[66%] shrink-0 snap-start sm:w-[45%] md:w-auto [&>article]:h-full"
+                  >
+                    <KarticaProizvoda proizvod={proizvod} />
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
