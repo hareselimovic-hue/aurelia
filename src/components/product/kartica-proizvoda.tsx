@@ -58,8 +58,8 @@ export function KarticaProizvoda({
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg bg-card ring-1 ring-border transition-shadow hover:shadow-md hover:ring-primary/30">
-      {/* slika 3:4, IKEA/White Company standard */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-muted">
+      {/* slika 1:1 (korisnik, 15.12.2026): 38 od 40 fotografija je kvadratno, 3:4 ih je sjeklo sa strane */}
+      <div className="relative aspect-square overflow-hidden bg-muted">
         {jePlaceholder ? (
           <PlaceholderImage alt={glavnaSlika?.alt ?? proizvod.naziv} />
         ) : (

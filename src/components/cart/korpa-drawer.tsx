@@ -38,7 +38,7 @@ function RedStavke({ stavka }: { stavka: StavkaKorpe }) {
     <li className="flex gap-3 border-b border-border py-4 first:pt-0 last:border-0 last:pb-0">
       <Link
         href={href}
-        className="relative aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-lg bg-muted"
+        className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-lg bg-muted"
       >
         {jePlaceholder ? (
           <PlaceholderImage alt={glavnaSlika?.alt ?? proizvod.naziv} />

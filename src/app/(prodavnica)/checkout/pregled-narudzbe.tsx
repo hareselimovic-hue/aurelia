@@ -35,7 +35,7 @@ export function PregledNarudzbe({
 
           return (
             <li key={`${stavka.proizvod.slug}__${stavka.dimenzija ?? ""}`} className="flex gap-3">
-              <div className="relative aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-lg bg-muted">
+              <div className="relative aspect-square w-14 shrink-0 overflow-hidden rounded-lg bg-muted">
                 {jePlaceholder ? (
                   <PlaceholderImage alt={glavnaSlika?.alt ?? stavka.proizvod.naziv} />
                 ) : (
