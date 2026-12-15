@@ -34,9 +34,9 @@ Stanje: 05.12.2026 (glat setovi podignuti na 59,90 i 92,90 KM). Marža = zarada 
 | 15 | Jastuk Exclusive 50×70 (14.12.2026) | 8,40 + PDV | 9,83 | 13,80 | 3,97 | 40% |
 | 16 | Jastuk Exclusive 60×80 (14.12.2026) | 10,80 + PDV | 12,64 | 16,80 | 4,16 | 33% |
 | 17 | Jorgan Light 100 g 140×200 (15.12.2026) | 16,33 + PDV | 19,11 | 24,90 | 5,79 | 30% |
-| 18 | Jorgan Light 100 g 200×200 (15.12.2026) | 22,80 + PDV | 26,68 | 34,90 | 8,22 | 31% |
-| 19 | Jorgan Standard 200 g 140×200 (15.12.2026) | 18,31 + PDV | 21,42 | 27,90 | 6,48 | 30% |
-| 20 | Jorgan Standard 200 g 200×200 (15.12.2026) | 26,81 + PDV | 31,37 | 39,90 | 8,53 | 27% |
+| 18 | Jorgan Light 100 g 200×200 (15.12.2026) | 22,80 + PDV | 26,68 | 35,70 | 9,02 | 34% |
+| 19 | Jorgan Standard 200 g 140×200 (15.12.2026) | 18,31 + PDV | 21,42 | 28,70 | 7,28 | 34% |
+| 20 | Jorgan Standard 200 g 200×200 (15.12.2026) | 26,81 + PDV | 31,37 | 41,70 | 10,33 | 33% |
 
 \*\* Od 12/2026 (korisnik, 05.12.2026): stara Word nabavna (41 KM) bila je "ispod ruke" i više ne
 važi. Nova nabavna Damast Stripe, + PDV 17%: navlaka 200×200 35,40 · jastučnica 50×70 5,00 ·

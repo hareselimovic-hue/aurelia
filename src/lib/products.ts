@@ -800,13 +800,13 @@ export const PROIZVODI: Proizvod[] = [
     // Novi proizvod (korisnik, 15.12.2026): dobavljač "Štep prekrivač Light 100g". Nabavna (cijena
     // dobavljača + PDV 17%): 140×200 16,33 → 19,11 KM; 200×200 22,80 → 26,68 KM. 200×240 nema
     // nabavne pa nije u ponudi. Prodajna potvrđena 15.12.2026 (nabavna + ~30%, ,90; Odiseja maloprodaja
-    // 200×200 35,90).
+    // 200×200 35,90). 15.12.: 200×200 34,90 → 35,70 (Odiseja − 0,20; korisnik), 140×200 ostaje 24,90 (Odiseja ga nema).
     naziv: "Jorgan Light 100 g — ljetni",
     cijena: 24.9,
     opcijeSuVelicine: true,
     opcije: [
       { naziv: "140×200 cm", cijena: 24.9 },
-      { naziv: "200×200 cm", cijena: 34.9 },
+      { naziv: "200×200 cm", cijena: 35.7 },
     ],
     materijal: "mikrofiber",
     dimenzije: ["140x200 cm", "200x200 cm"],
@@ -837,13 +837,13 @@ export const PROIZVODI: Proizvod[] = [
     // Novi proizvod (korisnik, 15.12.2026): dobavljač "Štep jorgan Standard 200g". Nabavna (cijena
     // dobavljača + PDV 17%): 140×200 18,31 → 21,42 KM; 200×200 26,81 → 31,37 KM. 200×240 nema
     // nabavne pa nije u ponudi. Prodajna potvrđena 15.12.2026 (nabavna + ~30%, ,90; Odiseja maloprodaja
-    // 28,90 / 41,90).
+    // 28,90 / 41,90). 15.12.: 27,90/39,90 → 28,70/41,70 (Odiseja − 0,20; korisnik).
     naziv: "Jorgan Standard 200 g — cjelogodišnji",
-    cijena: 27.9,
+    cijena: 28.7,
     opcijeSuVelicine: true,
     opcije: [
-      { naziv: "140×200 cm", cijena: 27.9 },
-      { naziv: "200×200 cm", cijena: 39.9 },
+      { naziv: "140×200 cm", cijena: 28.7 },
+      { naziv: "200×200 cm", cijena: 41.7 },
     ],
     materijal: "mikrofiber",
     dimenzije: ["140x200 cm", "200x200 cm"],
