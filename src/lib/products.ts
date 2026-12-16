@@ -722,9 +722,9 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Tip", vrijednost: "Čaršaf na gumu (bračni)" },
     ],
     slike: generisiSlike("pamuk", ["carsafi"], "Bijela", "220x240 cm", [
+      "/images/products/carsaf-na-gumu-pakovanje.webp",
       "/images/products/carsaf-na-gumu.webp",
       "/images/products/carsaf-na-gumu-detalj.webp",
-      "/images/products/carsaf-na-gumu-pakovanje.webp",
     ]),
     naStanju: true,
     kategorije: ["carsafi"],
@@ -801,7 +801,7 @@ export const PROIZVODI: Proizvod[] = [
     // dobavljača + PDV 17%): 140×200 16,33 → 19,11 KM; 200×200 22,80 → 26,68 KM. 200×240 nema
     // nabavne pa nije u ponudi. Prodajna potvrđena 15.12.2026 (nabavna + ~30%, ,90; Odiseja maloprodaja
     // 200×200 35,90). 15.12.: 200×200 34,90 → 35,70 (Odiseja − 0,20; korisnik), 140×200 ostaje 24,90 (Odiseja ga nema).
-    naziv: "Jorgan Light 100 g — ljetni",
+    naziv: "Jorgan Light 100 g",
     cijena: 24.9,
     opcijeSuVelicine: true,
     opcije: [
@@ -838,7 +838,7 @@ export const PROIZVODI: Proizvod[] = [
     // dobavljača + PDV 17%): 140×200 18,31 → 21,42 KM; 200×200 26,81 → 31,37 KM. 200×240 nema
     // nabavne pa nije u ponudi. Prodajna potvrđena 15.12.2026 (nabavna + ~30%, ,90; Odiseja maloprodaja
     // 28,90 / 41,90). 15.12.: 27,90/39,90 → 28,70/41,70 (Odiseja − 0,20; korisnik).
-    naziv: "Jorgan Standard 200 g — cjelogodišnji",
+    naziv: "Jorgan Standard 200 g",
     cijena: 28.7,
     opcijeSuVelicine: true,
     opcije: [

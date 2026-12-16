@@ -60,7 +60,7 @@ const KUPUJ_PO_VRSTI = [
     naziv: "Čaršafi i gume",
     href: "/shop/carsafi/",
     alt: "Čaršafi i čaršafi na gumu",
-    slika: "/images/products/carsaf-na-gumu.webp",
+    slika: "/images/products/carsaf-na-gumu-pakovanje.webp",
   },
   // 15.12.2026 (korisnik): jastuci Medico i Exclusive + jorgani Light i Standard.
   {

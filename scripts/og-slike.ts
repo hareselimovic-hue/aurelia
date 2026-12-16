@@ -25,7 +25,7 @@ const POZADINA = { r: 250, g: 248, b: 242 }; // ista krem kao pozadina logo-full
 export const KATEGORIJE: Record<string, string> = {
   shop: "/images/products/bracna-1-hotel.webp",
   peskiri: "/images/products/peskiri-veliki.webp",
-  carsafi: "/images/products/carsaf-1.webp",
+  carsafi: "/images/products/carsaf-na-gumu-pakovanje.webp",
   "jastuci-i-jorgani": "/images/products/jorgan-standard-1-bracni.webp",
 };
 
