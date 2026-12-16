@@ -98,7 +98,10 @@ export function KarticaProizvoda({
         )}
       </div>
 
-      <div className="flex flex-col gap-1.5 p-4">
+      {/* flex-1 + mt-auto na dugmetu (korisnik, 16.12.2026): "Dodaj u korpu" u istoj ravni u
+          cijelom redu, i kad je naziv u 2 reda a susjedni u 1 (grid/red rasteže kartice na
+          istu visinu, dugme ide na dno). */}
+      <div className="flex flex-1 flex-col gap-1.5 p-4">
         <h3 className="font-heading text-base font-medium leading-snug text-foreground line-clamp-2 group-hover:text-primary">
           <Link href={href}>{proizvod.naziv}</Link>
         </h3>
@@ -119,7 +122,7 @@ export function KarticaProizvoda({
           </p>
         )}
 
-        <div className="mt-1 flex items-baseline gap-2">
+        <div className="mb-2 mt-1 flex items-baseline gap-2">
           {velicine && <span className="text-sm text-muted-foreground">od</span>}
           <span className="font-sans text-lg font-semibold text-foreground">
             {formatPrice(proizvod.cijena)}
@@ -147,7 +150,7 @@ export function KarticaProizvoda({
           // (eksterni dizajn review 23.08.2026, ui-ux-pro-max touch-target pravilo).
           // active: ponavlja hover: (23.08.2026, korisnički feedback: dodir na mobilnom nije davao
           // nikakav vizuelni signal) — :hover se ne okida pouzdano na dodir, :active da.
-          className="mt-2 h-11 w-full rounded-lg bg-cta text-sm font-medium text-cta-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--cta),var(--foreground)_12%)] active:bg-[color-mix(in_oklch,var(--cta),var(--foreground)_12%)] disabled:pointer-events-none disabled:opacity-50"
+          className="mt-auto h-11 w-full shrink-0 rounded-lg bg-cta text-sm font-medium text-cta-foreground transition-colors hover:bg-[color-mix(in_oklch,var(--cta),var(--foreground)_12%)] active:bg-[color-mix(in_oklch,var(--cta),var(--foreground)_12%)] disabled:pointer-events-none disabled:opacity-50"
         >
           Dodaj u korpu
         </button>
