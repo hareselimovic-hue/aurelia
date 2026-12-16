@@ -19,8 +19,8 @@ const LINK = "font-medium text-primary underline-offset-4 hover:underline";
 
 // Činjenična tabela (pravi <table>, kandidat za featured snippet) — dimenzije iz products.ts.
 const TABELA_PESKIRA = [
-  { artikal: "Peškir 140×70 cm", href: "/shop/peskir-140x70/", dimenzija: "140×70 cm", namjena: "Tijelo, poslije tuširanja ili kupanja" },
-  { artikal: "Peškir 85×45 cm", href: "/shop/peskir-85x45/", dimenzija: "85×45 cm", namjena: "Lice i ruke, uz umivaonik" },
+  { artikal: "Peškir 65×130 cm", href: "/shop/peskir-140x70/", dimenzija: "65×130 cm", namjena: "Tijelo, poslije tuširanja ili kupanja" },
+  { artikal: "Peškir 50×100 cm", href: "/shop/peskir-85x45/", dimenzija: "50×100 cm", namjena: "Lice i ruke, uz umivaonik" },
   { artikal: "Stopa za noge 50×70 cm", href: "/shop/stopa-za-noge/", dimenzija: "50×70 cm", namjena: "Pod ispred kade, tuša ili umivaonika" },
 ];
 
@@ -136,7 +136,7 @@ export default function PeskiriPage() {
                   href="/shop/peskir-140x70/"
                   className="font-medium text-primary underline-offset-4 hover:underline"
                 >
-                  Peškir 140×70 cm
+                  Peškir 65×130 cm
                 </Link>
                 , namijenjen je tijelu poslije tuširanja ili kupanja — dovoljno velik da se njime
                 omota cijelo tijelo, uz gusto tkanje koje brzo upija vodu bez da ostane mokar
@@ -145,7 +145,7 @@ export default function PeskiriPage() {
                   href="/shop/peskir-85x45/"
                   className="font-medium text-primary underline-offset-4 hover:underline"
                 >
-                  Peškir 85×45 cm
+                  Peškir 50×100 cm
                 </Link>
                 , praktičniji je za svakodnevno pranje lica i ruku uz umivaonik — kompaktna
                 veličina znači i brže sušenje između dvije upotrebe, što je važno kad u kupatilu

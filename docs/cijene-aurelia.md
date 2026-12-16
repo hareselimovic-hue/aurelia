@@ -19,12 +19,12 @@ Stanje: 05.12.2026 (glat setovi podignuti na 59,90 i 92,90 KM). Marža = zarada 
 | | – Slifer 140×200 | 5.TB | 23,85 | 31,90 | 8,05 | 34% |
 | | – Čaršaf 150×240 | 5.TB | 12,96 | 16,90 | 3,94 | 30% |
 | | – Jastučnica 50×70 | 5.TB | 6,30 | 8,90 | 2,60 | 41% |
-| 5 | Puni set single (2× uska + 2× veliki + 2× mali peškir + stopa) | Stripe + Word | 95,38 | 113,61 | 18,23 | 19% |
-| 6 | Puni set bračni (bračna + guma + 2× veliki + 2× mali peškir + stopa) | Stripe + Word | 93,12 | 122,20 | 29,08 | 31% |
-| 6a | Puni set glat single (2× glat single set + 2× veliki + 2× mali peškir + stopa) | 5.TB + Word | 111,50 | 140,81 | 29,31 | 26% |
-| 6b | Puni set glat bračni (glat bračni set + 2× veliki + 2× mali peškir + stopa) | 5.TB + Word | 90,80 | 117,95 | 27,15 | 30% |
-| 7 | Peškir 140×70 | Word | 7,00 | 12,99 | 5,99 | 86% |
-| 8 | Peškir 85×45 | Word | 3,00 | 5,99 | 2,99 | 100% |
+| 5 | Puni set single (2× uska + 2× veliki + 2× mali peškir + stopa) | Stripe + Odiseja | 110,48 | 123,17 | 12,69 | 11% |
+| 6 | Puni set bračni (bračna + guma + 2× veliki + 2× mali peškir + stopa) | Stripe + Odiseja | 108,22 | 131,75 | 23,53 | 22% |
+| 6a | Puni set glat single (2× glat single set + 2× veliki + 2× mali peškir + stopa) | 5.TB + Odiseja | 126,60 | 150,37 | 23,77 | 19% |
+| 6b | Puni set glat bračni (glat bračni set + 2× veliki + 2× mali peškir + stopa) | 5.TB + Odiseja | 105,90 | 127,50 | 21,60 | 20% |
+| 7 | Peškir 65×130 (Odiseja CAM 500 g/m², 16.12.2026) | 9,70 + PDV | 11,35 | 15,90 | 4,55 | 40% |
+| 8 | Peškir 50×100 (Odiseja CAM 500 g/m², 16.12.2026) | 5,30 + PDV | 6,20 | 8,70 | 2,50 | 40% |
 | 9 | Stopa za noge 50×70 | korisnik | 6,00 | 7,90 | 1,90 | 32% |
 | 10 | Čaršaf 150×240 | 5.TB | 12,96 | 16,90 | 3,94 | 30% |
 | 11 | Čaršaf 220×240 | 5.TB | 18,81 | 24,90 | 6,09 | 32% |

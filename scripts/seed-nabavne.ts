@@ -14,8 +14,8 @@ const POCETNE: Record<string, number> = {
   "posteljina-od-damasta-glat-single": 42.75,
   [kljucOpcije("posteljina-od-damasta-glat-single", "Slifer 140×200 cm")]: 23.85,
   [kljucOpcije("posteljina-od-damasta-glat-single", "Jastučnica 50×70 cm")]: 6.3,
-  "peskir-140x70": 7,
-  "peskir-85x45": 3,
+  "peskir-140x70": 11.35, // 65×130 Odiseja od 16.12.2026
+  "peskir-85x45": 6.2, // 50×100 Odiseja od 16.12.2026
   "stopa-za-noge": 6,
   "carsaf-150x240": 12.96,
   "carsaf-220x240": 18.81,

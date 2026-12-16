@@ -350,8 +350,8 @@ export const PROIZVODI: Proizvod[] = [
     // 26.11.2026: uska linija 34,90 → 39,90 pa set 115,66/98,31 → 125,66/106,81 (korisnik odobrio).
     // 05.12.2026: uska linija 39,90 → 43,90 pa set 125,66/106,81 → 133,66/113,61 (korisnik).
     naziv: "Puni set posteljine — Single krevet",
-    cijena: 113.61,
-    cijenaStara: 133.66,
+    cijena: 123.17,
+    cijenaStara: 144.9,
     bedz: "Ušteda 15%",
     // Zaliha (korisnik, 10.10.2026): set nema vlastiti red u zalihi — kad se pošalje, ovo su
     // stvarne komponente koje se skidaju (src/lib/zaliha.ts).
@@ -364,8 +364,8 @@ export const PROIZVODI: Proizvod[] = [
     materijal: "pamučni damast",
     dimenzije: [
       "Slifer 140×200 cm (2×)",
-      "Peškir 140×70 cm (2×)",
-      "Peškir 85×45 cm (2×)",
+      "Peškir 65×130 cm (2×)",
+      "Peškir 50×100 cm (2×)",
       "Stopa za noge 50×70 cm",
     ],
     boja: BOJA_PRIVREMENA,
@@ -374,13 +374,13 @@ export const PROIZVODI: Proizvod[] = [
     metaOpis:
       "Set za dva Single kreveta 15% jeftiniji: 2 posteljine od damasta, 4 pamučna peškira i stopa za noge. Idealno za apartmane. Dostava po cijeloj BiH.",
     opisDugi:
-      "Ovaj set je sastavljen za sve koji odjednom opremaju dva Single kreveta — bilo da je riječ o gostinjskoj sobi, apartmanu za iznajmljivanje ili jednostavno želji da se ne naručuje deset puta zaredom. Sadrži dvije posteljine od pamučnog damasta (svaka Slifer 140×200 cm + 1 jastučnica), dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nKupljeno pojedinačno, ovih osam komada koštalo bi 133,66 KM — u ovom setu je 113,61 KM, 15% jeftinije. Materijal je isti kao i kod pojedinačnih artikala: pamučni damast za posteljine, 100% pamuk za peškire i stopu, pa nema kompromisa u kvalitetu zarad cijene. Posebno je praktičan za vlasnike apartmana i kratkoročni najam — jedna narudžba pokriva kompletnu smjenu tekstila za dva kreveta i kupatilo, umjesto sastavljanja iz više zasebnih artikala.",
+      "Ovaj set je sastavljen za sve koji odjednom opremaju dva Single kreveta — bilo da je riječ o gostinjskoj sobi, apartmanu za iznajmljivanje ili jednostavno želji da se ne naručuje deset puta zaredom. Sadrži dvije posteljine od pamučnog damasta (svaka Slifer 140×200 cm + 1 jastučnica), dva velika peškira 65×130 cm, dva mala peškira 50×100 cm i jednu stopu za noge 50×70 cm.\n\nKupljeno pojedinačno, ovih osam komada koštalo bi 144,90 KM — u ovom setu je 123,17 KM, 15% jeftinije. Materijal je isti kao i kod pojedinačnih artikala: pamučni damast za posteljine, 100% pamuk za peškire i stopu, pa nema kompromisa u kvalitetu zarad cijene. Posebno je praktičan za vlasnike apartmana i kratkoročni najam — jedna narudžba pokriva kompletnu smjenu tekstila za dva kreveta i kupatilo, umjesto sastavljanja iz više zasebnih artikala.",
     specifikacije: [
       { kljuc: "Materijal", vrijednost: "100% pamučni damast + 100% pamuk (peškiri/stopa)" },
       {
         kljuc: "Set sadrži",
         vrijednost:
-          "2× posteljina uska linija (Slifer 140×200 + jastučnica), 2× peškir 140×70, 2× peškir 85×45, stopa za noge 50×70",
+          "2× posteljina uska linija (Slifer 140×200 + jastučnica), 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
       { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (133,66 → 113,61 KM)" },
     ],
@@ -402,8 +402,8 @@ export const PROIZVODI: Proizvod[] = [
     // Set proizvod (korisnik, 23.08.2026): bračna posteljina + guma + 2× veliki peškir + 2× mali
     // peškir + stopa za noge. Zbir pojedinačnih cijena 143,76 KM, 15% popusta = 122,20 KM.
     naziv: "Puni set posteljine — bračni krevet",
-    cijena: 122.2,
-    cijenaStara: 143.76,
+    cijena: 131.75,
+    cijenaStara: 155,
     bedz: "Ušteda 15%",
     // Zaliha (korisnik, 10.10.2026): set nema vlastiti red u zalihi — kad se pošalje, ovo su
     // stvarne komponente koje se skidaju (src/lib/zaliha.ts). "posteljina-od-damasta-bracna" već
@@ -420,8 +420,8 @@ export const PROIZVODI: Proizvod[] = [
       "Slifer 200×200 cm",
       "Jastučnica 50×70 cm (2 kom)",
       "Čaršaf na gumu 220×240 cm",
-      "Peškir 140×70 cm (2×)",
-      "Peškir 85×45 cm (2×)",
+      "Peškir 65×130 cm (2×)",
+      "Peškir 50×100 cm (2×)",
       "Stopa za noge 50×70 cm",
     ],
     boja: BOJA_PRIVREMENA,
@@ -430,13 +430,13 @@ export const PROIZVODI: Proizvod[] = [
     metaOpis:
       "Set za bračni krevet 15% jeftiniji: posteljina od damasta, čaršaf na gumu, 4 pamučna peškira i stopa za noge. Idealno za apartmane. Dostava po BiH.",
     opisDugi:
-      "Set je sastavljen za bračni krevet i kupatilo uz njega, bez potrebe da se svaki komad naručuje posebno. Sadrži bračnu posteljinu od pamučnog damasta (Slifer 200×200 cm + 2 jastučnice 50×70 cm), čaršaf na gumu 220×240 cm koji drži dušek prekriven cijelu noć, dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nPojedinačno, ovih sedam komada koštalo bi 143,76 KM — u setu je 122,20 KM, 15% jeftinije. Isti materijal kao i zasebni artikli: pamučni damast za posteljinu, 100% pamuk za ostatak seta. Ovakav set je posebno koristan vlasnicima apartmana i kratkoročnog najma koji opremaju bračnu spavaću sobu odjednom — pokriva krevet, čaršaf i kupatilski tekstil u jednoj narudžbi, spreman za useljenje ili prvog gosta.",
+      "Set je sastavljen za bračni krevet i kupatilo uz njega, bez potrebe da se svaki komad naručuje posebno. Sadrži bračnu posteljinu od pamučnog damasta (Slifer 200×200 cm + 2 jastučnice 50×70 cm), čaršaf na gumu 220×240 cm koji drži dušek prekriven cijelu noć, dva velika peškira 65×130 cm, dva mala peškira 50×100 cm i jednu stopu za noge 50×70 cm.\n\nPojedinačno, ovih sedam komada koštalo bi 155,00 KM — u setu je 131,75 KM, 15% jeftinije. Isti materijal kao i zasebni artikli: pamučni damast za posteljinu, 100% pamuk za ostatak seta. Ovakav set je posebno koristan vlasnicima apartmana i kratkoročnog najma koji opremaju bračnu spavaću sobu odjednom — pokriva krevet, čaršaf i kupatilski tekstil u jednoj narudžbi, spreman za useljenje ili prvog gosta.",
     specifikacije: [
       { kljuc: "Materijal", vrijednost: "100% pamučni damast + 100% pamuk (čaršaf/peškiri/stopa)" },
       {
         kljuc: "Set sadrži",
         vrijednost:
-          "Posteljina bračna (Slifer 200×200 + 2 jastučnice), čaršaf na gumu 220×240, 2× peškir 140×70, 2× peškir 85×45, stopa za noge 50×70",
+          "Posteljina bračna (Slifer 200×200 + 2 jastučnice), čaršaf na gumu 220×240, 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
       { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (143,76 → 122,20 KM)" },
     ],
@@ -461,8 +461,8 @@ export const PROIZVODI: Proizvod[] = [
     // peškir + stopa za noge. Zbir pojedinačnih 165,66 KM, 15% popusta = 140,81 KM (05.12.2026 nakon glat single 55,90 → 59,90).
     // Nabavna 111,50 KM → zarada 29,31 KM (26%).
     naziv: "Puni set posteljine glat — Single krevet",
-    cijena: 140.81,
-    cijenaStara: 165.66,
+    cijena: 150.37,
+    cijenaStara: 176.9,
     bedz: "Ušteda 15%",
     komponente: [
       { slug: "posteljina-od-damasta-glat-single", kolicina: 2 },
@@ -475,8 +475,8 @@ export const PROIZVODI: Proizvod[] = [
       "Slifer 140×200 cm (2×)",
       "Čaršaf 150×240 cm (2×)",
       "Jastučnica 50×70 cm (2×)",
-      "Peškir 140×70 cm (2×)",
-      "Peškir 85×45 cm (2×)",
+      "Peškir 65×130 cm (2×)",
+      "Peškir 50×100 cm (2×)",
       "Stopa za noge 50×70 cm",
     ],
     boja: "Bijela",
@@ -485,13 +485,13 @@ export const PROIZVODI: Proizvod[] = [
     metaOpis:
       "Hotelski set za dva Single kreveta 15% jeftiniji: 2 seta glat damasta TC250, 4 pamučna peškira i stopa za noge. Dostava po cijeloj BiH.",
     opisDugi:
-      "Ovaj set je za sobe s dva odvojena Single kreveta koje treba opremiti odjednom i u hotelskom izgledu: apartmane za izdavanje, gostinjske sobe ili hostelske i hotelske sobe. Sadrži dva kompletna seta posteljine od glatkog bijelog damasta (svaki Slifer 140×200 cm s preklopom, čaršaf 150×240 cm i jastučnica 50×70 cm), dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nKupljeno pojedinačno, sve ovo koštalo bi 165,66 KM. U setu je 140,81 KM, 15% jeftinije. Posteljina je ista hotelska izvedba kao i zasebni glat Single set: gustoća tkanja TC250, 180 g/m², bez pruga i uzorka, s mekim sjajem i bijelom bojom koja ostaje svježa i poslije čestog pranja. Peškiri i stopa su od 100% pamuka.\n\nZa vlasnike apartmana ovo je jedna kompletna smjena tekstila za dva kreveta i kupatilo, spremna za prvog gosta, bez sastavljanja narudžbe iz više artikala.",
+      "Ovaj set je za sobe s dva odvojena Single kreveta koje treba opremiti odjednom i u hotelskom izgledu: apartmane za izdavanje, gostinjske sobe ili hostelske i hotelske sobe. Sadrži dva kompletna seta posteljine od glatkog bijelog damasta (svaki Slifer 140×200 cm s preklopom, čaršaf 150×240 cm i jastučnica 50×70 cm), dva velika peškira 65×130 cm, dva mala peškira 50×100 cm i jednu stopu za noge 50×70 cm.\n\nKupljeno pojedinačno, sve ovo koštalo bi 176,90 KM. U setu je 150,37 KM, 15% jeftinije. Posteljina je ista hotelska izvedba kao i zasebni glat Single set: gustoća tkanja TC250, 180 g/m², bez pruga i uzorka, s mekim sjajem i bijelom bojom koja ostaje svježa i poslije čestog pranja. Peškiri i stopa su od 100% pamuka.\n\nZa vlasnike apartmana ovo je jedna kompletna smjena tekstila za dva kreveta i kupatilo, spremna za prvog gosta, bez sastavljanja narudžbe iz više artikala.",
     specifikacije: [
       { kljuc: "Materijal", vrijednost: "Damast glat TC250, 180 g/m² + 100% pamuk (peškiri/stopa)" },
       {
         kljuc: "Set sadrži",
         vrijednost:
-          "2× glat Single set (Slifer 140×200 + čaršaf 150×240 + jastučnica 50×70), 2× peškir 140×70, 2× peškir 85×45, stopa za noge 50×70",
+          "2× glat Single set (Slifer 140×200 + čaršaf 150×240 + jastučnica 50×70), 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
       { kljuc: "Za krevet", vrijednost: "2× 90×200 cm" },
       { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (165,66 → 140,81 KM)" },
@@ -517,8 +517,8 @@ export const PROIZVODI: Proizvod[] = [
     // bez čaršafa na gumu) + 2× veliki + 2× mali peškir + stopa za noge. Zbir pojedinačnih
     // 138,76 KM, 15% popusta = 117,95 KM (05.12.2026 nakon glat bračni 84,90 → 92,90). Nabavna 90,80 KM → zarada 27,15 KM (30%).
     naziv: "Puni set posteljine glat — bračni krevet",
-    cijena: 117.95,
-    cijenaStara: 138.76,
+    cijena: 127.5,
+    cijenaStara: 150,
     bedz: "Ušteda 15%",
     komponente: [
       { slug: "posteljina-od-damasta-glat-bracna", kolicina: 1 },
@@ -531,8 +531,8 @@ export const PROIZVODI: Proizvod[] = [
       "Slifer 200×200 cm",
       "Čaršaf 220×240 cm",
       "Jastučnica 50×70 cm (2 kom)",
-      "Peškir 140×70 cm (2×)",
-      "Peškir 85×45 cm (2×)",
+      "Peškir 65×130 cm (2×)",
+      "Peškir 50×100 cm (2×)",
       "Stopa za noge 50×70 cm",
     ],
     boja: "Bijela",
@@ -541,13 +541,13 @@ export const PROIZVODI: Proizvod[] = [
     metaOpis:
       "Hotelski set za bračni krevet 15% jeftiniji: glat damast TC250 (Slifer, čaršaf, 2 jastučnice), 4 peškira i stopa za noge. Dostava po BiH.",
     opisDugi:
-      "Set je složen za bračnu spavaću sobu i kupatilo uz nju, u izvedbi koju hoteli biraju za svoje sobe. Sadrži bračnu posteljinu od glatkog bijelog damasta (Slifer 200×200 cm s preklopom, čaršaf 220×240 cm i dvije jastučnice 50×70 cm), dva velika peškira 140×70 cm, dva mala peškira 85×45 cm i jednu stopu za noge 50×70 cm.\n\nPojedinačno, sve ovo koštalo bi 138,76 KM. U setu je 117,95 KM, 15% jeftinije. Posteljina je ista kao zasebni glat bračni set: gustoća TC250, 180 g/m², glatka tkanina s mekim sjajem koja podnosi učestalo pranje i zadržava oblik i bjelinu. Peškiri i stopa su od 100% pamuka.\n\nOvakav set je posebno koristan vlasnicima apartmana koji žele hotelski izgled kreveta: jedna narudžba pokriva krevet, čaršaf i kupatilski tekstil, spremno za useljenje ili prvog gosta.",
+      "Set je složen za bračnu spavaću sobu i kupatilo uz nju, u izvedbi koju hoteli biraju za svoje sobe. Sadrži bračnu posteljinu od glatkog bijelog damasta (Slifer 200×200 cm s preklopom, čaršaf 220×240 cm i dvije jastučnice 50×70 cm), dva velika peškira 65×130 cm, dva mala peškira 50×100 cm i jednu stopu za noge 50×70 cm.\n\nPojedinačno, sve ovo koštalo bi 150,00 KM. U setu je 127,50 KM, 15% jeftinije. Posteljina je ista kao zasebni glat bračni set: gustoća TC250, 180 g/m², glatka tkanina s mekim sjajem koja podnosi učestalo pranje i zadržava oblik i bjelinu. Peškiri i stopa su od 100% pamuka.\n\nOvakav set je posebno koristan vlasnicima apartmana koji žele hotelski izgled kreveta: jedna narudžba pokriva krevet, čaršaf i kupatilski tekstil, spremno za useljenje ili prvog gosta.",
     specifikacije: [
       { kljuc: "Materijal", vrijednost: "Damast glat TC250, 180 g/m² + 100% pamuk (peškiri/stopa)" },
       {
         kljuc: "Set sadrži",
         vrijednost:
-          "Glat bračni set (Slifer 200×200 + čaršaf 220×240 + 2 jastučnice 50×70), 2× peškir 140×70, 2× peškir 85×45, stopa za noge 50×70",
+          "Glat bračni set (Slifer 200×200 + čaršaf 220×240 + 2 jastučnice 50×70), 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
       { kljuc: "Za krevet", vrijednost: "160×200 cm" },
       { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (138,76 → 117,95 KM)" },
@@ -568,22 +568,26 @@ export const PROIZVODI: Proizvod[] = [
   },
   {
     slug: "peskir-140x70",
-    naziv: "Peškir 140×70 cm",
-    cijena: 12.99,
+    // 16.12.2026 (korisnik): nova roba Odiseja "Ručnik CAM 500 g/m²" 65×130 (bio 65×130, Word).
+    // Nabavna 9,70 + PDV = 11,35 KM. Odiseja 15,90 (nema na stanju) → ista marža kao 50×100
+    // (28,7%) = 15,90 KM. Slug ostaje peskir-140x70 (zaliha/nabavna/narudžbe vezane za slug).
+    naziv: "Peškir 65×130 cm",
+    cijena: 15.9,
     materijal: "pamuk",
-    dimenzije: ["140x70 cm"],
+    dimenzije: ["65x130 cm"],
     boja: BOJA_PRIVREMENA,
     opisKratki:
-      "Veći peškir od 100% pamuka, dimenzija 140×70 cm — dovoljno platna da se omota oko tijela poslije tuširanja ili kupanja. Gusto tkanje dobro upija vlagu i brzo se suši, a nakon nekoliko pranja postaje još mekši na dodir.",
+      "Veći peškir od 100% pamuka, dimenzija 65×130 cm — dovoljno platna da se omota oko tijela poslije tuširanja ili kupanja. Gusto tkanje dobro upija vlagu i brzo se suši, a nakon nekoliko pranja postaje još mekši na dodir.",
     metaOpis:
-      "Veliki peškir 140×70 cm od 100% pamuka: gusto tkanje, dobro upija i brzo se suši, mekši je sa svakim pranjem. Dostava po BiH, plaćanje pouzećem.",
+      "Veliki peškir 65×130 cm od 100% pamuka: gusto tkanje, dobro upija i brzo se suši, mekši je sa svakim pranjem. Dostava po BiH, plaćanje pouzećem.",
     opisDugi:
-      "Peškir 140×70 cm je veći format iz naše pamučne linije, napravljen za upotrebu poslije tuširanja ili kupanja — dovoljno velik da se njime omota tijelo, ne samo obriše. Tkan je od 100% pamuka gušće strukture, što znači bolju upijenost vlage u odnosu na tanje, jeftinije peškire koji vlagu samo razmazuju po površini.\n\nPamučno vlakno u ovoj gramaturi drži oblik i poslije čestog pranja, pa se peškir ne razvlači niti gubi debljinu kroz vrijeme kao sintetičke ili mješovite tkanine. Jedan peškir ove veličine obično je dovoljan po osobi za tuširanje, dok manji format bolje pokriva pranje lica i ruku tokom dana. Preporučujemo sušenje na zraku radi dužeg vijeka trajanja tkanine, iako podnosi i mašinsko sušenje na nižoj temperaturi.",
+      "Peškir 65×130 cm je veći format iz naše pamučne linije, napravljen za upotrebu poslije tuširanja ili kupanja — dovoljno velik da se njime omota tijelo, ne samo obriše. Tkan je od 100% pamuka gušće strukture, što znači bolju upijenost vlage u odnosu na tanje, jeftinije peškire koji vlagu samo razmazuju po površini.\n\nPamučno vlakno u ovoj gramaturi drži oblik i poslije čestog pranja, pa se peškir ne razvlači niti gubi debljinu kroz vrijeme kao sintetičke ili mješovite tkanine. Jedan peškir ove veličine obično je dovoljan po osobi za tuširanje, dok manji format bolje pokriva pranje lica i ruku tokom dana. Preporučujemo sušenje na zraku radi dužeg vijeka trajanja tkanine, iako podnosi i mašinsko sušenje na nižoj temperaturi.",
     specifikacije: [
       { kljuc: "Materijal", vrijednost: "100% pamuk" },
-      { kljuc: "Dimenzije", vrijednost: "140×70 cm" },
+      { kljuc: "Dimenzije", vrijednost: "65×130 cm" },
+      { kljuc: "Gramatura", vrijednost: "500 g/m²" },
     ],
-    slike: generisiSlike("pamuk", ["peskiri"], BOJA_PRIVREMENA, "140x70 cm", [
+    slike: generisiSlike("pamuk", ["peskiri"], BOJA_PRIVREMENA, "65x130 cm", [
       "/images/products/peskiri-veliki.webp",
       "/images/products/peskiri-closeup-krevet.webp",
       "/images/products/peskir-detalj.webp",
@@ -593,22 +597,26 @@ export const PROIZVODI: Proizvod[] = [
   },
   {
     slug: "peskir-85x45",
-    naziv: "Peškir 85×45 cm",
-    cijena: 5.99,
+    // 16.12.2026 (korisnik): nova roba Odiseja "Ručnik CAM 500 g/m²" 50×100 (bio 50×100, Word).
+    // Nabavna 5,30 + PDV = 6,20 KM; prodajna Odiseja 8,90 − 0,20 = 8,70 KM (marža 28,7%).
+    // Slug ostaje peskir-85x45.
+    naziv: "Peškir 50×100 cm",
+    cijena: 8.7,
     materijal: "pamuk",
-    dimenzije: ["85x45 cm"],
+    dimenzije: ["50x100 cm"],
     boja: BOJA_PRIVREMENA,
     opisKratki:
-      "Manji peškir od 100% pamuka, 85×45 cm, idealan za pranje lica i ruku ili uz umivaonik. Kompaktna veličina znači brže sušenje i lakše svakodnevno pranje. Ista gusta pamučna tkanina kao i veći peškir iz naše ponude, samo u praktičnijem formatu za čestu upotrebu.",
+      "Manji peškir od 100% pamuka, 50×100 cm, idealan za pranje lica i ruku ili uz umivaonik. Kompaktna veličina znači brže sušenje i lakše svakodnevno pranje. Ista gusta pamučna tkanina kao i veći peškir iz naše ponude, samo u praktičnijem formatu za čestu upotrebu.",
     metaOpis:
-      "Mali peškir 85×45 cm od 100% pamuka za lice i ruke. Gusto tkanje, dobra upijenost i brzo sušenje. Dostava po cijeloj BiH, plaćanje pouzećem.",
+      "Mali peškir 50×100 cm od 100% pamuka za lice i ruke. Gusto tkanje, dobra upijenost i brzo sušenje. Dostava po cijeloj BiH, plaćanje pouzećem.",
     opisDugi:
-      "Peškir 85×45 cm je manji, praktičniji format namijenjen svakodnevnoj upotrebi uz umivaonik — za pranje lica, ruku ili kao dodatak većem peškiru za tijelo. Zbog manje površine suši se brže od velikih peškira, što je važno u kupatilima gdje visi na jednoj vješalici uz još nekoliko komada.\n\nIzrađen je od istog 100% pamuka gušće strukture kao i ostatak naše peškir linije, pa i pored manjih dimenzija zadržava dobru upijenost i mekoću na dodir. Kompaktna veličina ga čini pogodnim i za putovanja ili za držanje u kuhinji, ne samo u kupatilu. Kao i kod ostalih pamučnih artikala u ponudi, boja i tekstura se najbolje čuvaju pranjem na umjerenoj temperaturi, a povremeno pranje na višoj temperaturi koristi za temeljitije čišćenje.",
+      "Peškir 50×100 cm je manji, praktičniji format namijenjen svakodnevnoj upotrebi uz umivaonik — za pranje lica, ruku ili kao dodatak većem peškiru za tijelo. Zbog manje površine suši se brže od velikih peškira, što je važno u kupatilima gdje visi na jednoj vješalici uz još nekoliko komada.\n\nIzrađen je od istog 100% pamuka gušće strukture kao i ostatak naše peškir linije, pa i pored manjih dimenzija zadržava dobru upijenost i mekoću na dodir. Kompaktna veličina ga čini pogodnim i za putovanja ili za držanje u kuhinji, ne samo u kupatilu. Kao i kod ostalih pamučnih artikala u ponudi, boja i tekstura se najbolje čuvaju pranjem na umjerenoj temperaturi, a povremeno pranje na višoj temperaturi koristi za temeljitije čišćenje.",
     specifikacije: [
       { kljuc: "Materijal", vrijednost: "100% pamuk" },
-      { kljuc: "Dimenzije", vrijednost: "85×45 cm" },
+      { kljuc: "Dimenzije", vrijednost: "50×100 cm" },
+      { kljuc: "Gramatura", vrijednost: "500 g/m²" },
     ],
-    slike: generisiSlike("pamuk", ["peskiri"], BOJA_PRIVREMENA, "85x45 cm", [
+    slike: generisiSlike("pamuk", ["peskiri"], BOJA_PRIVREMENA, "50x100 cm", [
       "/images/products/peskiri-mali-85x45.webp",
       "/images/products/peskiri-mali-wc.webp",
     ]),

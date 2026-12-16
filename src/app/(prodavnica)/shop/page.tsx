@@ -40,8 +40,8 @@ type ShopPageProps = {
 const TABELA_DIMENZIJA: { dimenzija: string; vrsta: string; odgovaraZa: string }[] = [
   { dimenzija: "50×70 cm", vrsta: "Jastučnica / jastuk", odgovaraZa: "Standardni jastuk" },
   { dimenzija: "60×80 cm", vrsta: "Jastuk (veći format)", odgovaraZa: "Više prostora pod glavom" },
-  { dimenzija: "85×45 cm", vrsta: "Peškir (ručni)", odgovaraZa: "Umivaonik, ruke" },
-  { dimenzija: "140×70 cm", vrsta: "Peškir (za tijelo)", odgovaraZa: "Kupatilo, poslije tuširanja" },
+  { dimenzija: "50×100 cm", vrsta: "Peškir (ručni)", odgovaraZa: "Umivaonik, ruke" },
+  { dimenzija: "65×130 cm", vrsta: "Peškir (za tijelo)", odgovaraZa: "Kupatilo, poslije tuširanja" },
   {
     dimenzija: "140×200 cm",
     vrsta: "Posteljina (Slifer, uska linija) / jorgan",
@@ -73,7 +73,7 @@ export async function generateMetadata({ searchParams }: ShopPageProps): Promise
     ...metaStranice({
       title: "Posteljina od pamučnog damasta — sve dimenzije | Aurelia.ba",
       description:
-        "Posteljina od pamučnog damasta u dvije linije, plus čaršafi od glatkog damasta i pamučni peškiri. Dimenzije od 85×45 do 220×240 cm. Dostava po BiH.",
+        "Posteljina od pamučnog damasta u dvije linije, plus čaršafi od glatkog damasta i pamučni peškiri. Dimenzije od 50×70 do 220×240 cm. Dostava po BiH.",
       path: "/shop/",
       slika: "/og/kategorije/shop.jpg",
     }),
@@ -84,7 +84,7 @@ export async function generateMetadata({ searchParams }: ShopPageProps): Promise
     // Prilagođeno stvarnom asortimanu (products.ts): damast posteljina, peškiri, čaršafi — NE
     // ranforce/saten kako je pisalo u CLAUDE_aurelia.md §5 primjeru (ta linija još nije u ponudi).
     description:
-      "Posteljina od pamučnog damasta u dvije linije, plus čaršafi od glatkog damasta i pamučni peškiri. Dimenzije od 85×45 do 220×240 cm. Dostava po BiH.",
+      "Posteljina od pamučnog damasta u dvije linije, plus čaršafi od glatkog damasta i pamučni peškiri. Dimenzije od 50×70 do 220×240 cm. Dostava po BiH.",
     alternates: {
       // §5-03, blokirajuće pravilo: canonical UVIJEK pokazuje na čisti /shop/, bez obzira na
       // aktivne filtere ili sortiranje.
