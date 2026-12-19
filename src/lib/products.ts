@@ -382,7 +382,7 @@ export const PROIZVODI: Proizvod[] = [
         vrijednost:
           "2× posteljina uska linija (Slifer 140×200 + jastučnica), 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
-      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (133,66 → 113,61 KM)" },
+      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (144,90 → 123,17 KM)" },
     ],
     slike: generisiSlike(
       "pamučni damast",
@@ -438,7 +438,7 @@ export const PROIZVODI: Proizvod[] = [
         vrijednost:
           "Posteljina bračna (Slifer 200×200 + 2 jastučnice), čaršaf na gumu 220×240, 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
-      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (143,76 → 122,20 KM)" },
+      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (155,00 → 131,75 KM)" },
     ],
     slike: generisiSlike(
       "pamučni damast",
@@ -494,7 +494,7 @@ export const PROIZVODI: Proizvod[] = [
           "2× glat Single set (Slifer 140×200 + čaršaf 150×240 + jastučnica 50×70), 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
       { kljuc: "Za krevet", vrijednost: "2× 90×200 cm" },
-      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (165,66 → 140,81 KM)" },
+      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (176,90 → 150,37 KM)" },
     ],
     slike: generisiSlike(
       "pamučni damast",
@@ -550,7 +550,7 @@ export const PROIZVODI: Proizvod[] = [
           "Glat bračni set (Slifer 200×200 + čaršaf 220×240 + 2 jastučnice 50×70), 2× peškir 65×130, 2× peškir 50×100, stopa za noge 50×70",
       },
       { kljuc: "Za krevet", vrijednost: "160×200 cm" },
-      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (138,76 → 117,95 KM)" },
+      { kljuc: "Ušteda", vrijednost: "15% u odnosu na pojedinačnu kupovinu (150,00 → 127,50 KM)" },
     ],
     slike: generisiSlike(
       "pamučni damast",
