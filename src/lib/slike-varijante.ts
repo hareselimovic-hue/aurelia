@@ -385,5 +385,21 @@ export const VARIJANTE: Record<string, { sirine: number[]; original: number }> =
       800
     ],
     "original": 1080
+  },
+  "/images/blog/koliko-posteljine-za-apartman-presvlacenje-kreveta.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/blog/koliko-posteljine-za-apartman-slozen-komplet.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
   }
 };

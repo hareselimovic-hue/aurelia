@@ -12,6 +12,7 @@ import * as dimenzijePosteljine from "@/content/blog/dimenzije-posteljine";
 import * as odrzavanjePosteljine from "@/content/blog/odrzavanje-posteljine";
 import * as kakoBijelaPosteljina from "@/content/blog/kako-bijela-posteljina-ostaje-bijela";
 import * as kakoJeNastalaAurelia from "@/content/blog/kako-je-nastala-aurelia";
+import * as kolikoPosteljineZaApartman from "@/content/blog/koliko-posteljine-za-apartman";
 
 export type ClanakMeta = {
   slug: string; // bez dijakritike, crtice: "dimenzije-posteljine"
@@ -38,7 +39,7 @@ export type ClanakMeta = {
 
 export type Clanak = ClanakMeta & { Sadrzaj: ComponentType };
 
-const svi: Clanak[] = [dimenzijePosteljine, odrzavanjePosteljine, damastRanforSatenPerkal, kakoJeNastalaAurelia, kakoBijelaPosteljina].map((m) => ({ ...m.clanak, Sadrzaj: m.Sadrzaj }));
+const svi: Clanak[] = [dimenzijePosteljine, odrzavanjePosteljine, damastRanforSatenPerkal, kakoJeNastalaAurelia, kakoBijelaPosteljina, kolikoPosteljineZaApartman].map((m) => ({ ...m.clanak, Sadrzaj: m.Sadrzaj }));
 
 const prikaziNacrte = process.env.NODE_ENV !== "production";
 
