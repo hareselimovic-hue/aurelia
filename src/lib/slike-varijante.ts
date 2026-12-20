@@ -152,6 +152,150 @@ export const VARIJANTE: Record<string, { sirine: number[]; original: number }> =
     ],
     "original": 1600
   },
+  "/images/products/glavna-carsaf-150x240.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-carsaf-220x240.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-carsaf-na-gumu-bracni-220x240.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-jastuk-exclusive.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-jastuk-medico.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-jorgan-light-100g.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-jorgan-standard-200g.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-peskir-140x70.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-peskir-85x45.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-posteljina-od-damasta-bracna.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-posteljina-od-damasta-glat-bracna.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-posteljina-od-damasta-glat-single.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-posteljina-od-damasta-uska-linija.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-puni-set-posteljine-bracni.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-puni-set-posteljine-glat-bracni.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-puni-set-posteljine-glat-single.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-puni-set-posteljine-single.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
+  "/images/products/glavna-stopa-za-noge.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
   "/images/products/jastuk-exclusive-1-krevet.webp": {
     "sirine": [
       480,

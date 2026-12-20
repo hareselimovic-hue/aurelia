@@ -37,6 +37,10 @@ export function KarticaProizvoda({
 
   const glavnaSlika = proizvod.slike[0];
   const jePlaceholder = !glavnaSlika || glavnaSlika.url === PLACEHOLDER_IMAGE;
+  // Druga slika na hover (korisnik, 20.12.2026): glavna = složen proizvod na krem pozadini, prelazak
+  // mišem pokazuje isti proizvod u prostoru (slike[1]).
+  const hoverSlika = proizvod.slike[1];
+  const imaHover = !jePlaceholder && hoverSlika && hoverSlika.url !== PLACEHOLDER_IMAGE;
   // Predstavnik za meta liniju "materijal · dimenzija" — čisto informativan prikaz, uvijek prva
   // stavka (npr. za setove pokazuje anchor komad, "Slifer 140×200 cm (2×)").
   const dimenzija = proizvod.dimenzije[0] ?? "";
@@ -76,6 +80,19 @@ export function KarticaProizvoda({
             alt={glavnaSlika.alt}
             loading={prioritet ? undefined : "lazy"}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        )}
+        {/* display:none na uređajima bez miša — lazy slika se tada uopšte ne preuzima. */}
+        {imaHover && (
+          // eslint-disable-next-line @next/next/no-img-element -- lokalne slike, vlastiti srcSet
+          <img
+            src={hoverSlika.url}
+            srcSet={srcSetZa(hoverSlika.url)}
+            sizes={SIZES_KARTICA}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-[opacity,scale] duration-500 ease-out group-has-[a:focus-visible]:opacity-100 group-hover:scale-[1.03] group-hover:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:block"
           />
         )}
         {!proizvod.naStanju && (

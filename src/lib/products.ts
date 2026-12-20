@@ -132,12 +132,13 @@ function generisiSlike(
 
 /**
  * Slike za "puni set" proizvode (korisnik, 15.12.2026: "iste slike na svim punim setovima") —
- * isti raspored za sva 4 seta: set na krevetu s peškirima, posteljina na krevetu, detalj
+ * isti raspored za sva 4 seta: složen set (glavna, 20.12.2026), set na krevetu s peškirima, posteljina na krevetu, detalj
  * posteljine, (dodatni komad seta, npr. čaršaf na gumu), veliki peškiri, mali peškiri, stopa.
  */
-function slikeSeta(glavna: string, posteljina: string[], dodatno: string[] = []): string[] {
+function slikeSeta(glavna: string, naKrevetu: string, posteljina: string[], dodatno: string[] = []): string[] {
   return [
     glavna,
+    naKrevetu,
     ...posteljina,
     ...dodatno,
     "/images/products/peskiri-veliki.webp",
@@ -177,6 +178,7 @@ export const PROIZVODI: Proizvod[] = [
       BOJA_PRIVREMENA,
       "140x200 cm",
       [
+        "/images/products/glavna-posteljina-od-damasta-uska-linija.webp",
         "/images/products/single-1-hotel.webp",
         "/images/products/single-2-stol.webp",
         "/images/products/single-3-detalj.webp",
@@ -213,6 +215,7 @@ export const PROIZVODI: Proizvod[] = [
       BOJA_PRIVREMENA,
       "200x200 cm",
       [
+        "/images/products/glavna-posteljina-od-damasta-bracna.webp",
         "/images/products/bracna-1-hotel.webp",
         "/images/products/bracna-2-stol.webp",
         "/images/products/bracna-3-detalj.webp",
@@ -271,6 +274,7 @@ export const PROIZVODI: Proizvod[] = [
       "Bijela",
       "160x200 cm",
       [
+        "/images/products/glavna-posteljina-od-damasta-glat-bracna.webp",
         "/images/products/glat-bracna-1-hotel.webp",
         "/images/products/glat-bracna-2-stol.webp",
         "/images/products/glat-bracna-4-bocno.webp",
@@ -326,6 +330,7 @@ export const PROIZVODI: Proizvod[] = [
       "Bijela",
       "90x200 cm",
       [
+        "/images/products/glavna-posteljina-od-damasta-glat-single.webp",
         "/images/products/glat-single-1-hotel.webp",
         "/images/products/glat-single-2-stol.webp",
         "/images/products/glat-single-4-pogled.webp",
@@ -389,7 +394,7 @@ export const PROIZVODI: Proizvod[] = [
       ["posteljina", "damast", "set"],
       BOJA_PRIVREMENA,
       "140x200 cm",
-      slikeSeta("/images/products/single-peskiri-na-krevetu.webp", [
+      slikeSeta("/images/products/glavna-puni-set-posteljine-single.webp", "/images/products/single-peskiri-na-krevetu.webp", [
         "/images/products/single-1-hotel.webp",
         "/images/products/single-3-detalj.webp",
       ])
@@ -446,7 +451,7 @@ export const PROIZVODI: Proizvod[] = [
       BOJA_PRIVREMENA,
       "200x200 cm",
       slikeSeta(
-        "/images/products/bracni-peskiri-na-krevetu.webp",
+        "/images/products/glavna-puni-set-posteljine-bracni.webp", "/images/products/bracni-peskiri-na-krevetu.webp",
         ["/images/products/bracna-1-hotel.webp", "/images/products/bracna-3-detalj.webp"],
         ["/images/products/carsaf-na-gumu.webp"]
       )
@@ -502,7 +507,7 @@ export const PROIZVODI: Proizvod[] = [
       "Bijela",
       "90x200 cm",
       // 15.12.2026 (korisnik): glavna slika — dva Single kreveta s peškirima.
-      slikeSeta("/images/products/puni-set-glat-single-peskiri.webp", [
+      slikeSeta("/images/products/glavna-puni-set-posteljine-glat-single.webp", "/images/products/puni-set-glat-single-peskiri.webp", [
         "/images/products/glat-single-1-hotel.webp",
         "/images/products/glat-single-5-detalj.webp",
       ])
@@ -558,7 +563,7 @@ export const PROIZVODI: Proizvod[] = [
       "Bijela",
       "160x200 cm",
       // 15.12.2026 (korisnik): glavna slika — bračni krevet s peškirima.
-      slikeSeta("/images/products/puni-set-glat-bracni-peskiri.webp", [
+      slikeSeta("/images/products/glavna-puni-set-posteljine-glat-bracni.webp", "/images/products/puni-set-glat-bracni-peskiri.webp", [
         "/images/products/glat-bracna-1-hotel.webp",
         "/images/products/glat-bracna-5-odozgo.webp",
       ])
@@ -588,6 +593,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Gramatura", vrijednost: "500 g/m²" },
     ],
     slike: generisiSlike("pamuk", ["peskiri"], BOJA_PRIVREMENA, "65x130 cm", [
+      "/images/products/glavna-peskir-140x70.webp",
       "/images/products/peskiri-veliki.webp",
       "/images/products/peskiri-closeup-krevet.webp",
       "/images/products/peskir-detalj.webp",
@@ -617,6 +623,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Gramatura", vrijednost: "500 g/m²" },
     ],
     slike: generisiSlike("pamuk", ["peskiri"], BOJA_PRIVREMENA, "50x100 cm", [
+      "/images/products/glavna-peskir-85x45.webp",
       "/images/products/peskiri-mali-85x45.webp",
       "/images/products/peskiri-mali-wc.webp",
     ]),
@@ -643,6 +650,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Dimenzije", vrijednost: "50×70 cm" },
     ],
     slike: generisiSlike("pamuk", ["peskiri", "stopa-za-noge"], BOJA_PRIVREMENA, "50x70 cm", [
+      "/images/products/glavna-stopa-za-noge.webp",
       "/images/products/stopa-za-noge-1.webp",
     ]),
     naStanju: true,
@@ -673,6 +681,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Za krevet", vrijednost: "90×200 cm" },
     ],
     slike: generisiSlike("pamučni damast", ["carsafi"], "Bijela", "150x240 cm", [
+      "/images/products/glavna-carsaf-150x240.webp",
       "/images/products/carsaf-1.webp",
       "/images/products/carsaf-obicni.webp",
       "/images/products/carsaf-obicni-pakovanje.webp",
@@ -703,6 +712,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Za krevet", vrijednost: "160×200 cm" },
     ],
     slike: generisiSlike("pamučni damast", ["carsafi"], "Bijela", "220x240 cm", [
+      "/images/products/glavna-carsaf-220x240.webp",
       "/images/products/carsaf-1.webp",
       "/images/products/carsaf-obicni.webp",
       "/images/products/carsaf-obicni-pakovanje.webp",
@@ -730,6 +740,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Tip", vrijednost: "Čaršaf na gumu (bračni)" },
     ],
     slike: generisiSlike("pamuk", ["carsafi"], "Bijela", "220x240 cm", [
+      "/images/products/glavna-carsaf-na-gumu-bracni-220x240.webp",
       "/images/products/carsaf-na-gumu-pakovanje.webp",
       "/images/products/carsaf-na-gumu.webp",
       "/images/products/carsaf-na-gumu-detalj.webp",
@@ -763,6 +774,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Punjenje", vrijednost: "Silikonizirane poliesterske kuglice" },
     ],
     slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jastuci"], "Bijela", "50x70 cm", [
+      "/images/products/glavna-jastuk-medico.webp",
       "/images/products/jastuk-medico-1-krevet.webp",
       "/images/products/jastuk-medico-2-klupa.webp",
       "/images/products/jastuk-medico-3-ruka.webp",
@@ -795,6 +807,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Punjenje", vrijednost: "Silikonizirane poliesterske kuglice" },
     ],
     slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jastuci"], "Bijela", "50x70 cm", [
+      "/images/products/glavna-jastuk-exclusive.webp",
       "/images/products/jastuk-exclusive-1-krevet.webp",
       "/images/products/jastuk-exclusive-2-klupa.webp",
       "/images/products/jastuk-exclusive-3-jastucnica.webp",
@@ -832,6 +845,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Pranje", vrijednost: "Mašinski do 40 °C, nježni program, bez omekšivača" },
     ],
     slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jorgani"], "Bijela", "200x200 cm", [
+      "/images/products/glavna-jorgan-light-100g.webp",
       "/images/products/jorgan-light-1-bracni.webp",
       "/images/products/jorgan-light-2-single.webp",
       "/images/products/jorgan-light-3-slozen.webp",
@@ -869,6 +883,7 @@ export const PROIZVODI: Proizvod[] = [
       { kljuc: "Pranje", vrijednost: "Mašinski do 40 °C, nježni program, bez omekšivača" },
     ],
     slike: generisiSlike("mikrofiber", ["jastuci-i-jorgani", "jorgani"], "Bijela", "200x200 cm", [
+      "/images/products/glavna-jorgan-standard-200g.webp",
       "/images/products/jorgan-standard-1-bracni.webp",
       "/images/products/jorgan-standard-2-single.webp",
       "/images/products/jorgan-standard-3-slozen.webp",
