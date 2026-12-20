@@ -116,7 +116,7 @@ export default function JastuciIJorganiPage() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-4 md:gap-8">
           {proizvodi.map((proizvod, indeks) => (
-            <KarticaProizvoda key={proizvod.slug} proizvod={proizvod} prioritet={indeks < 4} />
+            <KarticaProizvoda key={proizvod.slug} proizvod={proizvod} prioritet={indeks < 4} listanje />
           ))}
         </div>
       </div>

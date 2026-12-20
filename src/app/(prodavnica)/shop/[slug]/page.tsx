@@ -424,7 +424,7 @@ export default async function ProizvodnaStranica({
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 md:gap-8">
               {slicniProizvodi.map((p) => (
-                <KarticaProizvoda key={p.slug} proizvod={p} />
+                <KarticaProizvoda key={p.slug} proizvod={p} listanje />
               ))}
             </div>
           </div>

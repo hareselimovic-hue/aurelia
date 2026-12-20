@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
 
 import { PlaceholderImage } from "@/components/placeholder-image";
@@ -28,12 +29,23 @@ import { SIZES_KARTICA, srcSetZa } from "@/lib/slike";
 export function KarticaProizvoda({
   proizvod,
   prioritet = false,
+  listanje = false,
 }: {
   proizvod: Proizvod;
   /** true za prvih 8 kartica u gridu — bez lazy loada (CLAUDE_aurelia.md §4-05). */
   prioritet?: boolean;
+  /**
+   * Na uređajima bez miša slike kartice se listaju prstom (do 3, tačkice ispod) — korisnik
+   * 20.12.2026, Baymard: 3+ slike u listi. Samo gdje je kartica preko cijele širine (shop,
+   * kategorije, slični proizvodi); NE na početnoj (red kartica se već povlači u stranu) ni blogu.
+   */
+  listanje?: boolean;
 }) {
   const { addItem } = useCart();
+  const traka = useRef<HTMLDivElement>(null);
+  const [aktivna, setAktivna] = useState(0);
+  // Druga i treća slika se preuzimaju tek kad kupac dotakne sliku (ne opterećuju shop).
+  const [ucitaj, setUcitaj] = useState(false);
 
   const glavnaSlika = proizvod.slike[0];
   const jePlaceholder = !glavnaSlika || glavnaSlika.url === PLACEHOLDER_IMAGE;
@@ -41,6 +53,14 @@ export function KarticaProizvoda({
   // mišem pokazuje isti proizvod u prostoru (slike[1]).
   const hoverSlika = proizvod.slike[1];
   const imaHover = !jePlaceholder && hoverSlika && hoverSlika.url !== PLACEHOLDER_IMAGE;
+  const zaListanje = proizvod.slike.filter((s) => s.url !== PLACEHOLDER_IMAGE).slice(0, 3);
+  const imaListanje = listanje && !jePlaceholder && zaListanje.length > 1;
+  const naSkrol = () => {
+    const el = traka.current;
+    if (!el || el.clientWidth === 0) return;
+    setUcitaj(true);
+    setAktivna(Math.round(el.scrollLeft / el.clientWidth));
+  };
   // Predstavnik za meta liniju "materijal · dimenzija" — čisto informativan prikaz, uvijek prva
   // stavka (npr. za setove pokazuje anchor komad, "Slifer 140×200 cm (2×)").
   const dimenzija = proizvod.dimenzije[0] ?? "";
@@ -72,15 +92,56 @@ export function KarticaProizvoda({
           // atributa proizvoda (generisiAlt u products.ts), nikad iz imena fajla.
           // srcSet/sizes (brzina 03.12.2026): preglednik bira 480/800/1200 px umjesto originala
           // od 1600 px (scripts/slike-varijante.ts).
-          // eslint-disable-next-line @next/next/no-img-element -- lokalne slike, vlastiti srcSet
-          <img
-            src={glavnaSlika.url}
-            srcSet={srcSetZa(glavnaSlika.url)}
-            sizes={SIZES_KARTICA}
-            alt={glavnaSlika.alt}
-            loading={prioritet ? undefined : "lazy"}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          />
+          // Listanje (mobitel): traka sa scroll-snap; na uređajima s mišem overflow-hidden i ostale
+          // ćelije sakrivene, pa se vidi samo glavna, a radi hover slika ispod.
+          <div
+            ref={traka}
+            onScroll={imaListanje ? naSkrol : undefined}
+            onTouchStart={imaListanje ? () => setUcitaj(true) : undefined}
+            className={
+              imaListanje
+                ? "flex h-full snap-x snap-mandatory overflow-hidden [scrollbar-width:none] [@media(hover:none)]:overflow-x-auto [&::-webkit-scrollbar]:hidden"
+                : "h-full"
+            }
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- lokalne slike, vlastiti srcSet */}
+            <img
+              src={glavnaSlika.url}
+              srcSet={srcSetZa(glavnaSlika.url)}
+              sizes={SIZES_KARTICA}
+              alt={glavnaSlika.alt}
+              loading={prioritet ? undefined : "lazy"}
+              className="h-full w-full shrink-0 snap-start object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            {imaListanje &&
+              zaListanje.slice(1).map((s) => (
+                <div key={s.url} className="h-full w-full shrink-0 snap-start [@media(hover:hover)]:hidden">
+                  {ucitaj && (
+                    // eslint-disable-next-line @next/next/no-img-element -- lokalne slike, vlastiti srcSet
+                    <img
+                      src={s.url}
+                      srcSet={srcSetZa(s.url)}
+                      sizes={SIZES_KARTICA}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+              ))}
+          </div>
+        )}
+        {imaListanje && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-2.5 flex justify-center gap-1.5 [@media(hover:hover)]:hidden"
+          >
+            {zaListanje.map((s, i) => (
+              <span
+                key={s.url}
+                className={`size-1.5 rounded-full shadow-[0_0_0_1px_rgb(255_255_255/0.6)] transition-colors ${i === aktivna ? "bg-foreground/70" : "bg-foreground/25"}`}
+              />
+            ))}
+          </div>
         )}
         {/* display:none na uređajima bez miša — lazy slika se tada uopšte ne preuzima. */}
         {imaHover && (
