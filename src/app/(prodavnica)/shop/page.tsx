@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { KarticaProizvoda } from "@/components/product/kartica-proizvoda";
+import { formatPrice } from "@/lib/format";
 import { getAllProducts } from "@/lib/products";
 import { metaStranice } from "@/lib/seo";
 import { VrstaFilter } from "./filters";
@@ -64,6 +65,21 @@ const TABELA_DIMENZIJA: { dimenzija: string; vrsta: string; odgovaraZa: string }
   },
 ];
 
+// SEO 24.12.2026 (GSC, zadnja 3 mj.): /shop/ cilja upit "damast posteljina" (148 pojavljivanja,
+// poz. ~6,7) + varijante "damast posteljina bih/cijena", "posteljina od damasta". Tačan izraz ide na
+// početak title-a i H1; "posteljina od damasta" ostaje u tekstu. Početna NE cilja "posteljina"
+// (korisnik: prvu stranu drže JYSK/Daphne) — zato dvije URL ne dijele ciljni izraz.
+// Najniža cijena se računa iz products.ts da title ne zastari kad se cijena promijeni.
+const NAJNIZA_CIJENA_POSTELJINE = formatPrice(
+  Math.min(
+    ...getAllProducts()
+      .filter((p) => p.kategorije.includes("posteljina"))
+      .map((p) => p.cijena)
+  )
+);
+const SHOP_TITLE = `Damast posteljina — 100% pamuk, cijene od ${NAJNIZA_CIJENA_POSTELJINE} | Aurelia.ba`;
+const SHOP_OPIS = `Damast posteljina od 100% pamuka za Single i bračni krevet: žakard i glat, kompleti i puni setovi. Cijene od ${NAJNIZA_CIJENA_POSTELJINE}, dostava po cijeloj BiH.`;
+
 export async function generateMetadata({ searchParams }: ShopPageProps): Promise<Metadata> {
   const params = normalizeSearchParams(await searchParams);
   const robots = izracunajRobots(params);
@@ -71,20 +87,13 @@ export async function generateMetadata({ searchParams }: ShopPageProps): Promise
   return {
     // OG (SEO audit 27.11.2026) — title/description/canonical ispod nadjačavaju iste vrijednosti.
     ...metaStranice({
-      title: "Posteljina od pamučnog damasta — sve dimenzije | Aurelia.ba",
-      description:
-        "Posteljina od pamučnog damasta u dvije linije, plus čaršafi od glatkog damasta i pamučni peškiri. Dimenzije od 50×70 do 220×240 cm. Dostava po BiH.",
+      title: SHOP_TITLE,
+      description: SHOP_OPIS,
       path: "/shop/",
       slika: "/og/kategorije/shop.jpg",
     }),
-    // Naslov usklađen s H1 (SEO odluka 29.08.2026): /shop/ sad ciljano cilja keyword "posteljina",
-    // ne dijeli generički "Posteljina" naslov sa početnom (koja je pomjerena na "Pamučni tekstil
-    // za hotele i apartmane" da se izbjegne kanibalizacija dva različita ciljna izraza na dvije URL).
-    title: "Posteljina od pamučnog damasta — sve dimenzije | Aurelia.ba",
-    // Prilagođeno stvarnom asortimanu (products.ts): damast posteljina, peškiri, čaršafi — NE
-    // ranforce/saten kako je pisalo u CLAUDE_aurelia.md §5 primjeru (ta linija još nije u ponudi).
-    description:
-      "Posteljina od pamučnog damasta u dvije linije, plus čaršafi od glatkog damasta i pamučni peškiri. Dimenzije od 50×70 do 220×240 cm. Dostava po BiH.",
+    title: SHOP_TITLE,
+    description: SHOP_OPIS,
     alternates: {
       // §5-03, blokirajuće pravilo: canonical UVIJEK pokazuje na čisti /shop/, bez obzira na
       // aktivne filtere ili sortiranje.
@@ -119,12 +128,43 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
     ],
   };
 
+  // §9: Shop = CollectionPage + BreadcrumbList + ItemList (dodano 24.12.2026 — kategorije su ih
+  // već imale, /shop/ nije). Lista je uvijek cijela ponuda u zadanom redoslijedu, bez obzira na
+  // filtere (filtrirane varijante ionako nose canonical na čisti /shop/).
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Damast posteljina od 100% pamuka",
+    url: `${SITE_URL}/shop/`,
+  };
+
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: [...sviProizvodi]
+      .sort((a, b) => rang(a.slug) - rang(b.slug))
+      .map((proizvod, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${SITE_URL}/shop/${proizvod.slug}/`,
+        name: proizvod.naziv,
+      })),
+  };
+
   return (
     <>
       {/* 01 — Breadcrumb (§5-01): "Početna › Shop" + BreadcrumbList schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb">
@@ -150,15 +190,16 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       {/* Kod pretrage (?q=, noindex) uvodni tekst se ne prikazuje — rezultati moraju biti odmah
           vidljivi na mobitelu. Obična /shop/ stranica (indeksirana) je netaknuta. */}
       <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8 md:pb-12">
-        <h1>Posteljina od pamučnog damasta</h1>
+        <h1>Damast posteljina od 100% pamuka</h1>
         <p
           className={`mt-4 max-w-3xl text-lg leading-relaxed text-foreground ${params.q ? "hidden" : ""}`}
         >
-          Posteljina od pamučnog damasta dolazi u dvije linije — užoj za Single krevet i bračnoj sa
-          dvije jastučnice — tkana je gusto, sa suptilnim žakardnim uzorkom i blagim prirodnim
-          sjajem. Izdržava svakodnevno pranje i korištenje bez gubitka mekoće, što je čini pouzdanim
-          izborom kako za privatna domaćinstva, tako i za apartmane i hotele kojima je stalna
-          kvaliteta ključna za goste. Uz posteljinu, u ponudi su i{" "}
+          Damast posteljina dolazi u dvije izvedbe: žakard, sa suptilnim utkanim uzorkom i blagim
+          prirodnim sjajem, i glat, glatka hotelska izvedba. Obje su od gusto tkanog pamučnog
+          damasta, za Single i bračni krevet, kao komplet ili kao puni set s peškirima. Posteljina od
+          damasta izdržava svakodnevno pranje bez gubitka mekoće, pa je pouzdan izbor za dom, ali i
+          za apartmane i hotele kojima je stalna kvaliteta ključna za goste. Uz posteljinu, u ponudi
+          su i{" "}
           <Link href="/shop/peskiri/" className="font-medium text-primary underline-offset-4 hover:underline">
             peškiri
           </Link>{" "}
@@ -251,7 +292,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 materijala koje je teško međusobno uporediti.
               </p>
               <p className="text-base leading-relaxed text-foreground">
-                Posteljina od damasta dolazi u dvije linije: uža,{" "}
+                Žakard posteljina od damasta dolazi u dvije linije: uža,{" "}
                 <Link
                   href="/shop/posteljina-od-damasta-uska-linija/"
                   className="font-medium text-primary underline-offset-4 hover:underline"
@@ -265,8 +306,22 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 >
                   Posteljina od damasta — bračna (Slifer + 2 jastučnice)
                 </Link>
-                , sa dvije jastučnice za dvoje. Obje imaju žakardno tkanje sa suptilnim uzorkom i
-                blagim prirodnim sjajem, umjesto glatke, jednolične površine.
+                , sa dvije jastučnice za dvoje. Obje imaju suptilan utkan uzorak i blagi prirodni
+                sjaj. Za glatku, hotelsku površinu tu je glat izvedba, kao komplet sa čaršafom:{" "}
+                <Link
+                  href="/shop/posteljina-od-damasta-glat-bracna/"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Posteljina od damasta glat — bračna
+                </Link>{" "}
+                i{" "}
+                <Link
+                  href="/shop/posteljina-od-damasta-glat-single/"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Posteljina od damasta glat — Single
+                </Link>
+                .
               </p>
               <p className="text-base leading-relaxed text-foreground">
                 Čaršafi pokrivaju raspon od užeg Single dušeka (
