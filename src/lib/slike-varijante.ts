@@ -523,6 +523,14 @@ export const VARIJANTE: Record<string, { sirine: number[]; original: number }> =
     ],
     "original": 2400
   },
+  "/images/blog/carsaf-na-gumu-ili-ravni-namjestanje-carsafa.webp": {
+    "sirine": [
+      480,
+      800,
+      1200
+    ],
+    "original": 1600
+  },
   "/images/blog/kako-je-nastala-aurelia-apartman.webp": {
     "sirine": [
       480,
