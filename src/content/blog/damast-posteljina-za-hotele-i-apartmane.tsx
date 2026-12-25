@@ -9,7 +9,8 @@
 // tomsguide.com; jedan tip posteljine = jednostavnija zaliha — lodgingmagazine.com/?p=65177.
 // Konkurencija: daphne.ba/hotelski-tekstil-po-zvjezdicama (damast samo spomenut, bez
 // specifikacija i pogleda domaćina), n1info.rs (samo bijela boja). Slike: Pexels 39338444
-// (Mateusz Pielech, naslovna), 2736384 (Engin Akyurt, u tekstu).
+// (Mateusz Pielech, naslovna); u tekstu naša single-3-detalj (korisnik 25.12.: naš damast je na
+// pruge — Damast Stripe, ne cvjetni žakard; Pexels 2736384 zamijenjen).
 import Link from "next/link";
 
 import type { ClanakMeta } from "@/lib/blog";
@@ -65,7 +66,7 @@ export function Sadrzaj() {
         svakog gosta, a posteljina ide na pranje mnogo češće nego u prosječnom domaćinstvu.
       </p>
       <p>
-        Kod damasta s uzorkom motiv je utkan u tkaninu na žakard razboju. Zato ostaje jasan i
+        Kod damasta s uzorkom pruge su utkane u tkaninu na žakard razboju. Zato ostaju jasne i
         nakon mnogo pranja, bez blijeđenja kakvo se viđa kod štampanih uzoraka. Naša posteljina od
         damasta s uzorkom podnosi pranje do 95°C, što ostavlja prostor i za temeljnu higijenu.
       </p>
@@ -109,11 +110,11 @@ export function Sadrzaj() {
       <figure>
         {/* eslint-disable-next-line @next/next/no-img-element -- lokalna slika */}
         <img
-          src="/images/blog/damast-posteljina-za-hotele-i-apartmane-jastucnica-uzorak.webp"
-          alt="Bijela jastučnica s utkanim uzorkom pored stone lampe u hotelskoj sobi"
+          src="/images/products/single-3-detalj.webp"
+          alt="Detalj bijele posteljine od pamučnog damasta s utkanim prugama"
           loading="lazy"
         />
-        <figcaption>Kod damasta s uzorkom motiv se vidi po sjaju tkanine, ne po boji.</figcaption>
+        <figcaption>Naš damast s uzorkom: pruge se vide po sjaju tkanine, ne po boji.</figcaption>
       </figure>
 
       <h2 id="luksuz">Gost osjeti luksuz čim uđe u sobu</h2>
@@ -149,7 +150,7 @@ export function Sadrzaj() {
         <tbody>
           <tr>
             <td>Izgled</td>
-            <td>Žakardni uzorak koji se vidi po sjaju</td>
+            <td>Utkane pruge koje se vide po sjaju</td>
             <td>Glatka tkanina bez uzorka, meki sjaj</td>
           </tr>
           <tr>
@@ -188,7 +189,7 @@ export function Sadrzaj() {
         <Link href="/shop/posteljina-od-damasta-bracna/">
           Posteljina od damasta — bračna
         </Link>{" "}
-        ima utkan žakardni uzorak. Detaljnije poređenje s drugim tkaninama je u članku{" "}
+        ima utkane pruge. Detaljnije poređenje s drugim tkaninama je u članku{" "}
         <Link href="/blog/damast-ranfor-saten-perkal/">
           Damast, ranfor, saten ili perkal: koja je razlika
         </Link>
@@ -244,7 +245,7 @@ export function Sadrzaj() {
       <details>
         <summary>Koja je razlika između damasta i glat damasta?</summary>
         <p>
-          Damast ima uzorak utkan u tkaninu, koji se vidi po sjaju. Glat damast je glatka tkanina
+          Damast s uzorkom ima pruge utkane u tkaninu, koje se vide po sjaju. Glat damast je glatka tkanina
           bez uzorka, s mekim sjajem. Oba su pogodna za česta pranja, a razlika je u izgledu.
         </p>
       </details>

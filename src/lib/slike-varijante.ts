@@ -539,14 +539,6 @@ export const VARIJANTE: Record<string, { sirine: number[]; original: number }> =
     ],
     "original": 1600
   },
-  "/images/blog/damast-posteljina-za-hotele-i-apartmane-jastucnica-uzorak.webp": {
-    "sirine": [
-      480,
-      800,
-      1200
-    ],
-    "original": 1600
-  },
   "/images/blog/kako-je-nastala-aurelia-apartman.webp": {
     "sirine": [
       480,
