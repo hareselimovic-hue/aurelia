@@ -173,7 +173,7 @@ export function Sadrzaj() {
       </ul>
       <p>
         Ravni čaršaf ima još jednu prednost: ljeti može poslužiti kao lagani pokrivač umjesto
-        popluna. Naši ravni čaršafi su od glatkog bijelog damasta, gustoće tkanja TC250 i 180 g/m²:{" "}
+        jorgana. Naši ravni čaršafi su od glatkog bijelog damasta, gustoće tkanja TC250 i 180 g/m²:{" "}
         <Link href="/shop/carsaf-150x240/">čaršaf 150×240 cm</Link> za Single krevet 90×200 i{" "}
         <Link href="/shop/carsaf-220x240/">čaršaf 220×240 cm</Link> za bračni krevet 160×200.
       </p>
